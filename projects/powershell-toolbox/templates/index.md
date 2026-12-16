@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: Dataverse PowerShell Scripting Workspace
-description: Script and automate Dataverse actions using the Rnwood.Dataverse.Data.PowerShell module inside Power Platform ToolBox.
+description: Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox.
 ---
 
 <div class="alm-home">
@@ -16,14 +16,13 @@ description: Script and automate Dataverse actions using the Rnwood.Dataverse.Da
         </div>
         <h1>Dataverse PowerShell Scripting Workspace</h1>
         <p class="alm-hero__lead">
-          Script and automate Dataverse actions using the
-          <code>Rnwood.Dataverse.Data.PowerShell</code> module inside Power Platform ToolBox.
-          Includes an interactive PowerShell 7 console, a Monaco script editor with live
-          module completion, a help browser and a GitHub script gallery.
+          Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox.
+          The workspace gives you a console, a script editor with cmdlet completion, built-in
+          cmdlet help and a script gallery, using the Dataverse environment selected in ToolBox.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
-          <a class="alm-btn alm-btn--ghost" href="screenshots/">Screenshots</a>
+          <a class="alm-btn alm-btn--ghost" href="#screenshots">See screenshots</a>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
@@ -32,25 +31,25 @@ description: Script and automate Dataverse actions using the Rnwood.Dataverse.Da
           <li>
             <a href="guide/">
               <strong>Open the user guide</strong>
-              <span>Workspace features, connections, safety and requirements.</span>
+              <span>Get started with the workspace and its main features.</span>
             </a>
           </li>
           <li>
-            <a href="guide/#how-it-works">
-              <strong>How it works</strong>
-              <span>ToolBox host, native worker, workspace and bundled module.</span>
+            <a href="guide/#connections">
+              <strong>Work with connections</strong>
+              <span>Use the environment selected in Power Platform ToolBox.</span>
             </a>
           </li>
           <li>
-            <a href="screenshots/">
-              <strong>Browse screenshots</strong>
-              <span>Console, editor, completion, gallery and XrmToolBox views.</span>
+            <a href="guide/#safety">
+              <strong>Control confirmations</strong>
+              <span>Choose when changing Dataverse data needs confirmation.</span>
             </a>
           </li>
           <li>
-            <a href="development/">
-              <strong>Development guide</strong>
-              <span>Build, test and release guidance.</span>
+            <a href="guide/#requirements">
+              <strong>Check what you need</strong>
+              <span>Power Platform ToolBox, .NET 10, PowerShell 7 and a Dataverse connection.</span>
             </a>
           </li>
         </ul>
@@ -58,27 +57,27 @@ description: Script and automate Dataverse actions using the Rnwood.Dataverse.Da
     </div>
   </section>
 
-  <section class="alm-section alm-section--tinted">
+  <section class="alm-section alm-section--tinted" id="screenshots">
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Screenshots</h2>
-        <p>The workspace, completion, script gallery and XrmToolBox host.</p>
+        <p>The workspace, completion, script gallery and XrmToolBox view.</p>
       </div>
       <div class="alm-shot-grid">
         <figure class="alm-shot-card">
-          <img src="images/screens/pptb-workspace.png" alt="Dataverse PowerShell Scripting Workspace loaded in Power Platform ToolBox" loading="lazy">
-          <figcaption>Workspace loaded in Power Platform ToolBox</figcaption>
+          <img src="images/screens/pptb-workspace.png" alt="Dataverse PowerShell Scripting Workspace open in Power Platform ToolBox" loading="lazy">
+          <figcaption>Workspace open in Power Platform ToolBox</figcaption>
         </figure>
         <figure class="alm-shot-card">
-          <img src="images/screens/pptb-completion.png" alt="PowerShell console completion popup" loading="lazy">
-          <figcaption>Console completion</figcaption>
+          <img src="images/screens/pptb-completion.png" alt="PowerShell console showing cmdlet completion suggestions" loading="lazy">
+          <figcaption>Cmdlet completion in the console</figcaption>
         </figure>
         <figure class="alm-shot-card">
-          <img src="images/screens/pptb-gallery.png" alt="GitHub script gallery with search, tags and script cards" loading="lazy">
-          <figcaption>Script gallery</figcaption>
+          <img src="images/screens/pptb-gallery.png" alt="Script gallery with search, tags and script cards" loading="lazy">
+          <figcaption>Browse and share scripts in the gallery</figcaption>
         </figure>
         <figure class="alm-shot-card">
-          <img src="images/screens/xrmtoolbox-connected.png" alt="XrmToolBox workspace connected to a Dataverse environment" loading="lazy">
+          <img src="images/screens/xrmtoolbox-connected.png" alt="Workspace connected to a Dataverse environment in XrmToolBox" loading="lazy">
           <figcaption>Connected workspace in XrmToolBox</figcaption>
         </figure>
       </div>
@@ -88,38 +87,37 @@ description: Script and automate Dataverse actions using the Rnwood.Dataverse.Da
   <section class="alm-section">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>What the workspace provides</h2>
-        <p>An interactive PowerShell workspace hosted inside Power Platform ToolBox.</p>
+        <h2>What you can do</h2>
+        <p>Script Dataverse from inside Power Platform ToolBox.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/">
-          <strong>PowerShell 7 console</strong>
-          <span>Multiple tabs with Ctrl+Space completion and automatic Dataverse connection.</span>
+          <strong>Run scripts in a console</strong>
+          <span>Work in multiple console tabs with cmdlet completion.</span>
         </a>
         <a class="alm-link-card" href="guide/">
-          <strong>Script editor</strong>
-          <span>Monaco editor with live module completion, Run, Open and Save.</span>
+          <strong>Write and run scripts</strong>
+          <span>Edit scripts with completion, then run them in a fresh console.</span>
         </a>
         <a class="alm-link-card" href="guide/">
-          <strong>Help browser</strong>
-          <span>Syntax, parameters and examples that follow the editor cursor.</span>
+          <strong>Look up cmdlet help</strong>
+          <span>See syntax, parameters and examples for the selected cmdlet.</span>
         </a>
         <a class="alm-link-card" href="guide/">
-          <strong>Script gallery</strong>
-          <span>Search, tag, vote, comment on and load community scripts.</span>
+          <strong>Use the script gallery</strong>
+          <span>Search, load, share, vote on and comment on community scripts.</span>
         </a>
         <a class="alm-link-card" href="guide/#safety">
-          <strong>Safety controls</strong>
-          <span>Confirmation levels for mutating Dataverse commands.</span>
+          <strong>Choose confirmation levels</strong>
+          <span>Decide when changing Dataverse data needs confirmation.</span>
         </a>
-        <a class="alm-link-card" href="screenshots/">
-          <strong>Screenshot inventory</strong>
-          <span>All documented screens and states.</span>
+        <a class="alm-link-card" href="#screenshots">
+          <strong>View the screenshots</strong>
+          <span>See the workspace, console, gallery and XrmToolBox view.</span>
         </a>
       </div>
       <p class="alm-help-line">
-        Read the <a href="guide/">user guide</a>, browse <a href="screenshots/">screenshots</a>,
-        or view the <a href="https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins" target="_blank" rel="noopener">GitHub repository</a>.
+        Read the <a href="guide/">user guide</a> for connections, safety controls and requirements.
       </p>
     </div>
   </section>

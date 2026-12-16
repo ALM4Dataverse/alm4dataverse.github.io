@@ -16,40 +16,40 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         </div>
         <h1>ALM4Dataverse Setup and Dashboard</h1>
         <p class="alm-hero__lead">
-          Set up ALM4Dataverse projects and open their project dashboard inside Power
-          Platform ToolBox or XrmToolBox. Both hosts share the same setup wizard, preview
-          flow and verified setup worker.
+          Install ALM4Dataverse Setup and Dashboard in Power Platform ToolBox or XrmToolBox.
+          Run the setup wizard for a Dataverse application repository, review changes before
+          applying them, and open the project dashboard.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
-          <a class="alm-btn alm-btn--ghost" href="development/">Development guide</a>
+          <a class="alm-btn alm-btn--ghost" href="#screenshots">See screenshots</a>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
         <h2>Start here</h2>
         <ul>
           <li>
-            <a href="guide/">
-              <strong>Install and choose a host</strong>
+            <a href="guide/#hosts">
+              <strong>Install the tool</strong>
               <span>Use Power Platform ToolBox Desktop or XrmToolBox on Windows.</span>
             </a>
           </li>
           <li>
             <a href="guide/#review-changes-before-applying">
               <strong>Review changes before applying</strong>
-              <span>Preview pending changes and confirm the affected environments and actions.</span>
+              <span>See what setup will change and confirm the affected environments.</span>
             </a>
           </li>
           <li>
-            <a href="guide/#screenshots">
-              <strong>See the screenshots</strong>
-              <span>Setup preview, confirmation, results and the embedded dashboard.</span>
+            <a href="guide/#review-changes-before-applying">
+              <strong>Understand the results</strong>
+              <span>See what completed, failed or still needs attention.</span>
             </a>
           </li>
           <li>
-            <a href="launcher-integration/">
-              <strong>Launcher integration</strong>
-              <span>How the shared launcher works inside each host.</span>
+            <a href="#screenshots">
+              <strong>Browse screenshots</strong>
+              <span>Setup, preview, confirmation and dashboard examples.</span>
             </a>
           </li>
         </ul>
@@ -57,7 +57,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
     </div>
   </section>
 
-  <section class="alm-section alm-section--tinted">
+  <section class="alm-section alm-section--tinted" id="screenshots">
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Screenshots</h2>
@@ -65,20 +65,20 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
       </div>
       <div class="alm-shot-grid">
         <figure class="alm-shot-card">
-          <img src="images/setup-launcher.png" alt="ALM4Dataverse Setup and Dashboard main page with the pinned release" loading="lazy">
+          <img src="images/setup-launcher.png" alt="ALM4Dataverse Setup and Dashboard main page with the selected ALM4Dataverse version" loading="lazy">
           <figcaption>ALM4Dataverse Setup and Dashboard main page</figcaption>
         </figure>
         <figure class="alm-shot-card">
           <img src="images/xrmtoolbox-tools-list.png" alt="ALM4Dataverse Setup and Dashboard in the XrmToolBox tools list" loading="lazy">
-          <figcaption>Task in the XrmToolBox tools list</figcaption>
+          <figcaption>Open the tool from the XrmToolBox tools list</figcaption>
         </figure>
         <figure class="alm-shot-card">
           <img src="images/xrmtoolbox-launcher.png" alt="XrmToolBox launcher with a demo repository selected" loading="lazy">
-          <figcaption>XrmToolBox launcher with a demo repository</figcaption>
+          <figcaption>Choose a repository in the XrmToolBox launcher</figcaption>
         </figure>
         <figure class="alm-shot-card">
           <img src="images/xrmtoolbox-wizard.png" alt="The ALM4Dataverse setup wizard embedded in XrmToolBox" loading="lazy">
-          <figcaption>The setup wizard embedded in XrmToolBox</figcaption>
+          <figcaption>Run the setup wizard inside XrmToolBox</figcaption>
         </figure>
       </div>
     </div>
@@ -87,38 +87,37 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
   <section class="alm-section">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>What the tool provides</h2>
-        <p>Setup review and project dashboard access for ALM4Dataverse projects.</p>
+        <h2>What you can do</h2>
+        <p>Set up your application repository and review its progress from one tool.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/#hosts">
-          <strong>Power Platform ToolBox Desktop</strong>
-          <span>Install from the ToolBox marketplace and run the setup wizard in the browser host.</span>
+          <strong>Use Power Platform ToolBox Desktop</strong>
+          <span>Install the tool from the ToolBox marketplace and follow the setup steps.</span>
         </a>
         <a class="alm-link-card" href="guide/#hosts">
-          <strong>XrmToolBox on Windows</strong>
+          <strong>Use XrmToolBox on Windows</strong>
           <span>Install ALM4Dataverse Setup and Dashboard from the XrmToolBox Tool Library.</span>
         </a>
         <a class="alm-link-card" href="guide/#review-changes-before-applying">
-          <strong>Preview and confirm</strong>
-          <span>See planned changes, affected environments, warnings and results before applying.</span>
+          <strong>Preview changes first</strong>
+          <span>Review planned changes before anything is applied.</span>
         </a>
-        <a class="alm-link-card" href="guide/#screenshots">
-          <strong>Project dashboard</strong>
-          <span>Open the dashboard and review setup screenshots.</span>
+        <a class="alm-link-card" href="guide/#review-changes-before-applying">
+          <strong>Confirm and apply</strong>
+          <span>Confirm the repository, environments and planned actions.</span>
         </a>
-        <a class="alm-link-card" href="development/">
-          <strong>Development and maintenance</strong>
-          <span>Build, test, architecture and release guidance.</span>
+        <a class="alm-link-card" href="guide/#review-changes-before-applying">
+          <strong>Check the results</strong>
+          <span>See completed, failed, skipped and unconfirmed actions.</span>
         </a>
-        <a class="alm-link-card" href="releasing/">
-          <strong>Releasing</strong>
-          <span>Release steps and package publishing.</span>
+        <a class="alm-link-card" href="#screenshots">
+          <strong>View the screenshots</strong>
+          <span>See setup and dashboard examples from both apps.</span>
         </a>
       </div>
       <p class="alm-help-line">
-        Use the <strong>Docs</strong> selector in the header for another release, or read
-        the <a href="https://github.com/alm4dataverse/ALM4Dataverse-ToolboxPlugins" target="_blank" rel="noopener">GitHub repository</a>.
+        Read the <a href="guide/">user guide</a> for installation, setup and troubleshooting.
       </p>
     </div>
   </section>

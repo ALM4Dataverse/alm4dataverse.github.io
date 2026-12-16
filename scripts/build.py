@@ -852,7 +852,7 @@ def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
         nav.append({"User guide": "guide.md"})
         used.add("guide.md")
     guides = group(
-        "Development and maintenance",
+        "For maintainers",
         pages(
             "launcher-integration.md",
             "development.md",
@@ -874,10 +874,10 @@ def build_powershell_toolbox_nav(staged_docs: Path) -> list[Any]:
         nav.append({"User guide": "guide.md"})
         used.add("guide.md")
     guides = group(
-        "Documentation",
+        "For maintainers",
         pages(
-            "screenshots.md",
             "development.md",
+            "screenshots.md",
         ),
     )
     if guides:

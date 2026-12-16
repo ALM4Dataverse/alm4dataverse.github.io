@@ -112,10 +112,6 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
           <strong>PowerShell reference</strong>
           <span>Cmdlets and functions for interactive and custom workflows.</span>
         </a>
-        <a class="alm-doc-link" href="dev/">
-          <strong>Developer guide</strong>
-          <span>Engine architecture, transformations and release process.</span>
-        </a>
       </div>
       <p class="alm-help-line">
         Read the full documentation map in the <a href="overview/">documentation overview</a>,
