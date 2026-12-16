@@ -22,7 +22,8 @@ assembles one GitHub Pages artifact.
 
 For each project:
 
-- `/stable/` is the latest stable release.
+- `/stable/` is the latest stable release. Projects without a stable release yet redirect
+  `/stable/` to `/latest/`.
 - `/latest/` is the `main` documentation preview.
 - `/vX.Y.Z/` is an immutable release path for recent tags.
 - `/` for ALM4Dataverse (and `/powershell/` for the module) redirects to that project's

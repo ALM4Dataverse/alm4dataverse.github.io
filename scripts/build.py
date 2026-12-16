@@ -1607,9 +1607,36 @@ def assemble_site(args: argparse.Namespace) -> None:
             )
             unversioned += 1
 
+    stable_aliases = 0
+    for project_id in PROJECT_ORDER:
+        project_info = project_versions.get(project_id)
+        if not project_info or project_info.get("stable"):
+            continue
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix if prefix else output_dir
+        fallback_dir = prefix_dir / "latest"
+        if not fallback_dir.exists():
+            continue
+        for latest_index in sorted(fallback_dir.rglob("index.html")):
+            relative = latest_index.relative_to(fallback_dir)
+            destination = prefix_dir / "stable" / relative
+            if destination.exists():
+                continue
+            target_path = (fallback_dir / relative).parent
+            relative_url = os.path.relpath(target_path, destination.parent).replace("\\", "/") + "/"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(
+                redirect_html(relative_url, title=str(project["site_name"]) + " documentation"),
+                encoding="utf-8",
+                newline="\n",
+            )
+            stable_aliases += 1
+
     print(
         f"Assembled {len(copied)} documentation versions into {output_dir} "
-        f"(default redirect: {default_version}, {unversioned} unversioned fallback pages)."
+        f"(default redirect: {default_version}, {unversioned} unversioned fallback pages, "
+        f"{stable_aliases} stable fallback aliases)."
     )
 
 
