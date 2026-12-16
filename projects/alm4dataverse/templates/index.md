@@ -197,6 +197,24 @@ description: Source-controlled application lifecycle management for Microsoft Da
   </section>
 
   <section class="alm-section alm-section--tinted">
+    <div class="alm-section__inner alm-showcase">
+      <div class="alm-showcase__copy">
+        <h2>Project dashboard</h2>
+        <p><strong>Preview.</strong> Open the dashboard from guided setup or run <code>.\setup-github.ps1 -Dashboard</code> or <code>.\setup-azdo.ps1 -Dashboard</code>. See each configured branch as an operations lane with recent commits, ordered environments, running jobs, deployment state and pending approvals. Switch to the release coverage view to compare builds across deployment environments.</p>
+        <ul class="alm-checklist">
+          <li>Approve pending deployments and start read-only COMPARE runs</li>
+          <li>Deploy a build for promotion or rollback</li>
+          <li>Open branch and environment editors directly from the dashboard</li>
+        </ul>
+        <a class="alm-link-arrow" href="setup/automated-setup/#project-dashboard-preview">Read about the project dashboard &rarr;</a>
+      </div>
+      <div class="alm-shot-frame alm-shot-frame--natural">
+        <img src="setup/screenshots/github-dashboard.png" alt="Preview project dashboard showing branch lanes, recent commits, environments, jobs, deployments, approvals and release actions" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="alm-section">
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Reference</h2>

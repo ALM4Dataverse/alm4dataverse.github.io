@@ -74,6 +74,25 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
     </div>
   </section>
 
+  <section class="alm-section">
+    <div class="alm-section__inner">
+      <div class="alm-section__header">
+        <h2>See it in action</h2>
+        <p>Follow a running migration in the dependency graph and inspect captured rows in the local dashboard.</p>
+      </div>
+      <div class="alm-shot-grid">
+        <figure class="alm-shot-card">
+          <img src="assets/dashboard-graph-selected.png" alt="Running migration graph with selected step and captured row details" loading="lazy">
+          <figcaption>Follow a running migration in the dependency graph</figcaption>
+        </figure>
+        <figure class="alm-shot-card">
+          <img src="assets/dashboard-table-view.png" alt="Running migration table with per-step status, row counts, batches and throughput" loading="lazy">
+          <figcaption>Monitor step progress, batches and throughput</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">

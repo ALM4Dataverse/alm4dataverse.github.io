@@ -53,6 +53,24 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout ALM4Dataverse ToolBox plugins documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/ALM4Dataverse-ToolboxPlugins
+          ref: main
+          path: source-alm4dataverse-toolbox
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout PowerShell ToolBox plugins documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins
+          ref: main
+          path: source-powershell-toolbox
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -100,8 +118,26 @@ jobs:
             --selector-version latest \
             --ref main \
             --site-url https://alm4dataverse.github.io/azdo-extensions/latest/
+          python scripts/build.py build \
+            --project alm4dataverse-toolbox \
+            --source-root source-alm4dataverse-toolbox \
+            --output-dir build/alm4dataverse-toolbox/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/alm4dataverse-toolbox/latest/
+          python scripts/build.py build \
+            --project powershell-toolbox \
+            --source-root source-powershell-toolbox \
+            --output-dir build/powershell-toolbox/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/powershell-toolbox/latest/
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
+          test -f build/alm4dataverse-toolbox/latest/index.html
+          test -f build/powershell-toolbox/latest/index.html

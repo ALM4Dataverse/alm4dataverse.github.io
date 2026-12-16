@@ -23,7 +23,14 @@ from typing import Any
 from urllib.parse import unquote
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
-PROJECT_ORDER = ["alm4dataverse", "powershell", "migration4dataverse", "azdo-extensions"]
+PROJECT_ORDER = [
+    "alm4dataverse",
+    "powershell",
+    "migration4dataverse",
+    "azdo-extensions",
+    "alm4dataverse-toolbox",
+    "powershell-toolbox",
+]
 PROJECTS: dict[str, dict[str, Any]] = {
     "alm4dataverse": {
         "id": "alm4dataverse",
@@ -74,6 +81,34 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "has_compatibility": False,
         "logo_path": "images/extension-icon.png",
         "favicon_path": "images/extension-icon.png",
+    },
+    "alm4dataverse-toolbox": {
+        "id": "alm4dataverse-toolbox",
+        "site_name": "ALM4Dataverse Setup and Dashboard",
+        "switcher_title": "ALM4Dataverse ToolBox",
+        "prefix": "alm4dataverse-toolbox",
+        "repository": "alm4dataverse/ALM4Dataverse-ToolboxPlugins",
+        "docs_path": "docs",
+        "root_readme_source": "README.md",
+        "root_readme_target": "guide.md",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "min_version": "1.30.0",
+        "has_compatibility": False,
+        "logo_path": "docs/images/xrmtoolbox-icon.png",
+        "favicon_path": "docs/images/xrmtoolbox-icon.png",
+    },
+    "powershell-toolbox": {
+        "id": "powershell-toolbox",
+        "site_name": "Dataverse PowerShell ToolBox Plugins",
+        "switcher_title": "PowerShell ToolBox",
+        "prefix": "powershell-toolbox",
+        "repository": "alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins",
+        "docs_path": "docs",
+        "root_readme_source": "README.md",
+        "root_readme_target": "guide.md",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "pptb/powershell-workspace/public/icon/module.svg",
     },
 }
 ALERT_TYPES = {
@@ -148,11 +183,14 @@ def discover_stable_tags(project_id: str, source_repo: str) -> list[tuple[tuple[
                 match = re.search(r"refs/tags/(.+)$", line.strip())
                 if match:
                     tags.append(match.group(1))
+    min_version = parse_version(str(project.get("min_version", ""))) if project.get("min_version") else ()
     by_slug: dict[str, str] = {}
     for tag in tags:
         if not pattern.fullmatch(tag):
             continue
         slug = normalize_version_slug(project_id, tag)
+        if min_version and parse_version(slug) < min_version:
+            continue
         # A repository can carry both vX.Y.Z and X.Y.Z tags for the same release.
         # Prefer the unprefixed release tag when both exist.
         if slug not in by_slug or (by_slug[slug].startswith("v") and not tag.startswith("v")):
@@ -289,6 +327,18 @@ def rewrite_links(
         if staged_docs is None:
             return None
         normalized = decoded_target.replace("\\", "/")
+        if project_id in {"alm4dataverse-toolbox", "powershell-toolbox"}:
+            without_prefix = normalized[2:] if normalized.startswith("./") else normalized
+            if without_prefix.startswith("docs/"):
+                target_rel = without_prefix[len("docs/") :]
+                target_path = staged_docs / target_rel
+                if target_path.exists():
+                    rewritten = staged_relative_link(target_rel)
+                    if has_query:
+                        rewritten += f"?{query}"
+                    if has_fragment:
+                        rewritten += f"#{fragment}"
+                    return rewritten
         if project_id in {"powershell", "migration4dataverse"}:
             resolved = (page_dir / decoded_target).resolve()
             try:
@@ -795,6 +845,49 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    if "guide.md" in files:
+        nav.append({"User guide": "guide.md"})
+        used.add("guide.md")
+    guides = group(
+        "Development and maintenance",
+        pages(
+            "launcher-integration.md",
+            "development.md",
+            "releasing.md",
+        ),
+    )
+    if guides:
+        nav.append(guides)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
+
+
+def build_powershell_toolbox_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    if "guide.md" in files:
+        nav.append({"User guide": "guide.md"})
+        used.add("guide.md")
+    guides = group(
+        "Documentation",
+        pages(
+            "screenshots.md",
+            "development.md",
+        ),
+    )
+    if guides:
+        nav.append(guides)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
+
+
 def build_azdo_extensions_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1215,6 +1308,11 @@ def build_site(args: argparse.Namespace) -> None:
             for readme in list(staged_docs.rglob("readme.md")):
                 readme.rename(readme.with_name("index.md"))
 
+        if project.get("root_readme_source"):
+            root_readme_source = source_root / str(project["root_readme_source"])
+            if root_readme_source.is_file():
+                shutil.copy2(root_readme_source, staged_docs / str(project["root_readme_target"]))
+
         if project_id == "powershell":
             cmdlet_source = source_root / "Rnwood.Dataverse.Data.PowerShell" / "docs"
             if cmdlet_source.is_dir():
@@ -1226,21 +1324,20 @@ def build_site(args: argparse.Namespace) -> None:
                 generate_cmdlet_index(cmdlet_dir)
 
         assets_dir = staged_docs / "assets"
-        if project_id != "migration4dataverse":
-            shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
-        else:
-            # Migration4Dataverse already has a docs/assets folder for screenshots;
-            # keep those images and add the shared site assets alongside them.
-            shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
+        shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
         (assets_dir / "images").mkdir(parents=True, exist_ok=True)
+        logo_name = "assets/images/logo.png"
         logo_source = source_root / str(project.get("logo_path", "logo.png"))
         if logo_source.exists():
-            shutil.copy2(logo_source, assets_dir / "images/logo.png")
+            logo_extension = logo_source.suffix.lower() or ".png"
+            logo_name = f"assets/images/logo{logo_extension}"
+            shutil.copy2(logo_source, assets_dir / "images" / f"logo{logo_extension}")
         favicon_name = "assets/images/favicon.svg"
         favicon_source = source_root / str(project.get("favicon_path", ""))
         if project.get("favicon_path") and favicon_source.exists():
-            shutil.copy2(favicon_source, assets_dir / "images/favicon.png")
-            favicon_name = "assets/images/favicon.png"
+            favicon_extension = favicon_source.suffix.lower() or ".png"
+            favicon_name = f"assets/images/favicon{favicon_extension}"
+            shutil.copy2(favicon_source, assets_dir / "images" / f"favicon{favicon_extension}")
         if compatibility is not None:
             shutil.copy2(temp_dir / "compatibility.json", assets_dir / "compatibility.json")
 
@@ -1284,6 +1381,8 @@ def build_site(args: argparse.Namespace) -> None:
             "powershell": build_powershell_nav,
             "migration4dataverse": build_migration4dataverse_nav,
             "azdo-extensions": build_azdo_extensions_nav,
+            "alm4dataverse-toolbox": build_alm4dataverse_toolbox_nav,
+            "powershell-toolbox": build_powershell_toolbox_nav,
         }
         nav = nav_builders[project_id](staged_docs)
         versions = prepare_versions(args.versions_file or None, version)
@@ -1320,7 +1419,7 @@ def build_site(args: argparse.Namespace) -> None:
         config["edit_uri"] = f"edit/{ref}/{project_docs_path}/"
         config["nav"] = nav
         config["theme"]["custom_dir"] = str(site_root / "overrides")
-        config["theme"]["logo"] = "assets/images/logo.png"
+        config["theme"]["logo"] = logo_name
         config["theme"]["favicon"] = favicon_name
         config["extra"] = {
             "current_version": args.selector_version or version,

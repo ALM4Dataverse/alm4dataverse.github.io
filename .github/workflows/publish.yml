@@ -22,6 +22,8 @@ env:
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
   MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
+  ALM4DATAVERSE_TOOLBOX_REPOSITORY: alm4dataverse/ALM4Dataverse-ToolboxPlugins
+  POWERSHELL_TOOLBOX_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins
 
 jobs:
   prepare:
@@ -61,10 +63,27 @@ jobs:
             --source-repo "https://github.com/${AZDO_EXTENSIONS_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/azdo-extensions.json
+          python3 scripts/build.py versions \
+            --project alm4dataverse-toolbox \
+            --source-repo "https://github.com/${ALM4DATAVERSE_TOOLBOX_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/alm4dataverse-toolbox.json
+          python3 scripts/build.py versions \
+            --project powershell-toolbox \
+            --source-repo "https://github.com/${POWERSHELL_TOOLBOX_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/powershell-toolbox.json
           python3 - <<'PY' > builds.json
           import json
           builds = []
-          for project in ("alm4dataverse", "powershell", "migration4dataverse", "azdo-extensions"):
+          for project in (
+              "alm4dataverse",
+              "powershell",
+              "migration4dataverse",
+              "azdo-extensions",
+              "alm4dataverse-toolbox",
+              "powershell-toolbox",
+          ):
               with open(f"manifests/{project}.json", encoding="utf-8") as handle:
                   builds.extend(json.load(handle)["builds"])
           print(json.dumps(builds, separators=(",", ":")))
@@ -154,6 +173,8 @@ jobs:
             powershell) project_base="${pages_base}powershell/" ;;
             migration4dataverse) project_base="${pages_base}migration4dataverse/" ;;
             azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;
+            alm4dataverse-toolbox) project_base="${pages_base}alm4dataverse-toolbox/" ;;
+            powershell-toolbox) project_base="${pages_base}powershell-toolbox/" ;;
             *) echo "Unknown documentation project: ${DOCS_PROJECT}" >&2; exit 1 ;;
           esac
           args=(

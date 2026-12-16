@@ -699,6 +699,39 @@
   object-position: top center;
 }
 
+.alm-shot-frame--natural img {
+  height: auto;
+  object-fit: contain;
+}
+
+.alm-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.alm-shot-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--alm-border);
+  border-radius: var(--alm-radius);
+  background: var(--alm-card);
+}
+
+.alm-shot-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.alm-shot-card figcaption {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--alm-border);
+  color: var(--alm-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
 /* Reference links */
 .alm-doc-links {
   display: grid;
@@ -1050,7 +1083,8 @@ table.alm-range-table {
   .alm-steps,
   .alm-link-grid,
   .alm-platform-grid,
-  .alm-doc-links {
+  .alm-doc-links,
+  .alm-shot-grid {
     grid-template-columns: 1fr;
   }
 
