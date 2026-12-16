@@ -39,6 +39,12 @@ instructions for the site live here.
   version; source links point to the matching release tag.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
+- Search-engine indexing is limited to each project's current stable documentation (or `/latest/`
+  until a project has a stable release). `/latest/` and older release builds must keep
+  `noindex, follow`, and the assembled site must publish one root canonical `sitemap.xml`,
+  `robots.txt` and custom `404.html`. Keep per-page meta descriptions, titles, social cards,
+  canonical URLs, redirect handling and structured data in sync when changing the theme or
+  build/assemble logic.
 - Package metadata and generated release-note links in source repositories must point at the
   matching versioned docs path, not a floating URL. Update the build/theme/template/workflow code,
   README and tests together when changing publishing behavior.

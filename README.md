@@ -33,6 +33,17 @@ For each project:
 - Unversioned documentation URLs redirect to the matching `/stable/` page.
 - Older release documentation shows a notice linking to the current stable documentation
   and its GitHub release.
+- Search engines only index each project's current stable documentation. `/latest/` and
+  older release paths are served with `noindex, follow`, so users can still open shared links
+  without those copies competing with the stable pages.
+- The assembled site publishes one root `/robots.txt`, one root `/sitemap.xml` listing only
+  canonical indexable pages, and a custom root `404.html` linking to each project. Redirect
+  pages use absolute canonical URLs and are marked `noindex`.
+- Every page has a unique meta description (from frontmatter `description` or derived from
+  the first useful paragraph), duplicate-free titles, Open Graph and Twitter metadata, and
+  structured `JSON-LD` data. Add repository variables `GOOGLE_SITE_VERIFICATION` and
+  `BING_SITE_VERIFICATION` to emit the matching Search Console and Bing Webmaster
+  verification tags.
 - Links between documentation pages stay in the selected version. Source links point to
   the matching release tag.
 - Toolbox pages link to the version of the main project documentation that the toolbox

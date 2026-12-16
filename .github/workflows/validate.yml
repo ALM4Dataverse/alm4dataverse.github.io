@@ -141,3 +141,69 @@ jobs:
           test -f build/azdo-extensions/latest/index.html
           test -f build/alm4dataverse-toolbox/latest/index.html
           test -f build/powershell-toolbox/latest/index.html
+          test ! -e build/alm4dataverse/latest/sitemap.xml
+          test ! -e build/alm4dataverse/latest/sitemap.xml.gz
+          mkdir -p validate-versions validate-manifests
+          for project in alm4dataverse powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox; do
+            mkdir -p "validate-versions/${project}"
+            cp -R "build/${project}/latest" "validate-versions/${project}/latest"
+            printf '{"project":"%s","stable":null,"builds":[{"version":"latest"}],"selector":[{"version":"latest"}]}\n' "${project}" > "validate-manifests/${project}.json"
+          done
+          python scripts/build.py assemble \
+            --versions-dir validate-versions \
+            --manifests-dir validate-manifests \
+            --output-dir build/site \
+            --site-url https://alm4dataverse.github.io/
+          test -f build/site/robots.txt
+          test -f build/site/sitemap.xml
+          test -f build/site/404.html
+          python - <<'PY'
+          import json
+          import re
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          site = Path("build/site")
+          projects = (
+              "alm4dataverse",
+              "powershell",
+              "migration4dataverse",
+              "azdo-extensions",
+              "alm4dataverse-toolbox",
+              "powershell-toolbox",
+          )
+          descriptions = set()
+          for project in projects:
+              index = site / ("" if project == "alm4dataverse" else project) / "latest" / "index.html"
+              text = index.read_text(encoding="utf-8")
+              description = re.search(r'<meta name="description" content="([^"]+)"', text)
+              assert description, f"missing description in {index}"
+              descriptions.add(description.group(1))
+              assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/', text), f"non-absolute canonical in {index}"
+              for property_name in ("og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image"):
+                  assert f'property="{property_name}"' in text, f"missing {property_name} in {index}"
+              for name in ("twitter:card", "twitter:title", "twitter:description", "twitter:image"):
+                  assert f'name="{name}"' in text, f"missing {name} in {index}"
+              title = re.search(r"<title>([^<]+)</title>", text)
+              assert title and title.group(1).strip(), f"missing title in {index}"
+              assert not re.fullmatch(r"(.+) - \1", title.group(1).strip()), f"duplicated title in {index}"
+              json_ld = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', text, re.DOTALL)
+              assert json_ld, f"missing JSON-LD in {index}"
+              data = json.loads(json_ld.group(1))
+              assert data["@context"] == "https://schema.org"
+          assert len(descriptions) == len(projects), "project landing descriptions should be unique"
+
+          robots = (site / "robots.txt").read_text(encoding="utf-8")
+          assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots
+          sitemap = ET.parse(site / "sitemap.xml").getroot()
+          namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          locations = [item.text for item in sitemap.findall("s:url/s:loc", namespace)]
+          assert locations and all(location.startswith("https://alm4dataverse.github.io/") for location in locations)
+          root_redirect = (site / "index.html").read_text(encoding="utf-8")
+          assert '<meta name="robots" content="noindex, follow">' in root_redirect
+          assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/', root_redirect)
+          alias_redirect = (site / "powershell-toolbox" / "stable" / "index.html").read_text(encoding="utf-8")
+          assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/powershell-toolbox/latest/"', alias_redirect)
+          assert "<title>Page not found - ALM4Dataverse documentation</title>" in (site / "404.html").read_text(encoding="utf-8")
+          print("SEO validation passed.")
+          PY
