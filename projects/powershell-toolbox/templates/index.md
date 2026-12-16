@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: Dataverse PowerShell Scripting Workspace
-description: Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox.
+description: Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox or XrmToolBox on Windows.
 ---
 
 <div class="alm-home">
@@ -19,6 +19,7 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
           Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox.
           The workspace gives you a console, a script editor with cmdlet completion, built-in
           cmdlet help and a script gallery, using the Dataverse environment selected in ToolBox.
+          It is also available as an XrmToolBox plugin on Windows.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
@@ -49,7 +50,7 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
           <li>
             <a href="guide/#requirements">
               <strong>Check what you need</strong>
-              <span>Power Platform ToolBox, .NET 10, PowerShell 7 and a Dataverse connection.</span>
+              <span>Power Platform ToolBox Desktop 1.2.8 or later, .NET 10, PowerShell 7 and a Dataverse connection.</span>
             </a>
           </li>
         </ul>
@@ -103,7 +104,7 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
           <strong>Look up cmdlet help</strong>
           <span>See syntax, parameters and examples for the selected cmdlet.</span>
         </a>
-        <a class="alm-link-card" href="guide/">
+        <a class="alm-link-card" href="guide/#script-gallery">
           <strong>Use the script gallery</strong>
           <span>Search, load, share, vote on and comment on community scripts.</span>
         </a>

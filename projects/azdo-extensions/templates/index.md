@@ -69,15 +69,15 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
           <strong>Workload identity federation</strong>
           <span>Passwordless authentication using Microsoft Entra workload identity federation.</span>
         </a>
-        <a class="alm-link-card" href="guide/#managedserviceidentity">
+        <a class="alm-link-card" href="guide/#managed-service-identity">
           <strong>Managed service identity</strong>
           <span>Passwordless authentication using an Azure-hosted managed identity.</span>
         </a>
         <a class="alm-link-card" href="guide/#output-variables">
           <strong>Output variables</strong>
-          <span>Standard connection variables for environment URL, application and tenant.</span>
+          <span>Standard connection variables for the environment URL, application (client) ID and tenant ID.</span>
         </a>
-        <a class="alm-link-card" href="guide/#using-output-variables">
+        <a class="alm-link-card" href="guide/#using-with-defaultazurecredential">
           <strong>Azure SDK integration</strong>
           <span>Set <code>AZURE_</code> environment variables for Azure CLI, Az and .NET.</span>
         </a>
