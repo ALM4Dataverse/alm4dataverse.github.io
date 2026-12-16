@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{#-
+  Show a notice when an immutable release documentation version is older
+  than the project's current stable release.
+-#}
+{% block announce %}
+  {% if config.extra.newer_stable %}
+    <div class="alm-newer-stable" role="status">
+      <span>
+        You're viewing the docs for version {{ config.extra.viewed_version }}.
+        A newer stable version of {{ config.extra.project_title }} ({{ config.extra.newer_stable.version }}) is available.
+      </span>
+      <span class="alm-newer-stable__links">
+        <a href="{{ base_url }}/../{{ config.extra.newer_stable.version }}/">Read {{ config.extra.newer_stable.version }} docs</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="{{ config.extra.newer_stable.release_url }}">GitHub release</a>
+      </span>
+    </div>
+  {% endif %}
+{% endblock %}

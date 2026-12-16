@@ -29,6 +29,8 @@ For each project:
 - `/` for ALM4Dataverse (and `/powershell/` for the module) redirects to that project's
   `/stable/` path.
 - Unversioned documentation URLs redirect to the matching `/stable/` page.
+- Older release documentation shows a notice linking to the current stable documentation
+  and its GitHub release.
 - Links between documentation pages stay in the selected version. Source links point to
   the matching release tag.
 - Toolbox pages link to the version of the main project documentation that the toolbox

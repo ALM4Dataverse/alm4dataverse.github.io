@@ -275,6 +275,16 @@ def project_title(profile: dict[str, Any]) -> str:
     return str(profile["label"])
 
 
+def read_version_manifest(manifest_path: str | None) -> dict[str, Any]:
+    if not manifest_path:
+        return {}
+    path = Path(manifest_path)
+    if not path.is_file():
+        return {}
+    loaded = read_json(path)
+    return loaded if isinstance(loaded, dict) else {}
+
+
 def prepare_versions(manifest_path: str | None, fallback_version: str) -> list[dict[str, str]]:
     if manifest_path:
         loaded = read_json(Path(manifest_path))
@@ -1461,8 +1471,32 @@ def build_site(args: argparse.Namespace) -> None:
             "powershell-toolbox": build_powershell_toolbox_nav,
         }
         nav = nav_builders[project_id](staged_docs)
+        version_manifest = read_version_manifest(args.versions_file or None)
         versions = prepare_versions(args.versions_file or None, version)
         public_versions = [{"version": item["version"], "title": item["title"]} for item in versions]
+        selector_version = args.selector_version or version
+        newer_stable = None
+        stable_version = str(version_manifest.get("stable") or "")
+        if (
+            stable_version
+            and selector_version not in {"stable", "latest"}
+            and version not in {"stable", "latest"}
+            and stable_version != version
+            and parse_version(stable_version) > parse_version(version)
+        ):
+            stable_build = next(
+                (
+                    item
+                    for item in version_manifest.get("builds", [])
+                    if str(item.get("version")) == stable_version
+                ),
+                {},
+            )
+            stable_tag = str(stable_build.get("ref") or stable_version)
+            newer_stable = {
+                "version": stable_version,
+                "release_url": f"https://github.com/{repository}/releases/tag/{stable_tag}",
+            }
         public_profiles = (
             [
                 {"id": str(profile["id"]), "title": project_title(profile)}
@@ -1498,7 +1532,10 @@ def build_site(args: argparse.Namespace) -> None:
         config["theme"]["logo"] = logo_name
         config["theme"]["favicon"] = favicon_name
         config["extra"] = {
-            "current_version": args.selector_version or version,
+            "current_version": selector_version,
+            "viewed_version": version,
+            "newer_stable": newer_stable,
+            "project_title": str(project["switcher_title"]),
             "versions": public_versions,
             "profiles": public_profiles,
             "projects": public_projects,

@@ -52,6 +52,39 @@
   --alm-border-strong: rgba(110, 224, 179, 0.3);
 }
 
+/* Outdated documentation notice */
+.md-banner:has(.alm-newer-stable) {
+  background: #0a3d2e;
+  color: #ffffff;
+}
+
+.alm-newer-stable {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.7rem;
+  padding: 0.35rem 0;
+  color: #e8f7f0;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.alm-newer-stable__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.alm-newer-stable a {
+  color: #ffffff;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Header */
 .md-header {
   background: #0a3d2e;
