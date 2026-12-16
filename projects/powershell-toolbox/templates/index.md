@@ -125,8 +125,8 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>Further details for this version</h2>
-        <p>Scripting guidance and cmdlet details in the PowerShell module documentation.</p>
+        <h2>More about scripting</h2>
+        <p>Guidance and cmdlet details in the Dataverse PowerShell {{MAIN_DOCS_VERSION}} documentation.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/getting-started/quickstart/">

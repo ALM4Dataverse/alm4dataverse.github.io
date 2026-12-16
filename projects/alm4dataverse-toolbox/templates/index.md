@@ -125,8 +125,8 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>Further details for this version</h2>
-        <p>Setup, dashboard and configuration details in the ALM4Dataverse documentation.</p>
+        <h2>More about setup and the dashboard</h2>
+        <p>Details in the ALM4Dataverse {{MAIN_DOCS_VERSION}} documentation.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/setup/automated-setup/">

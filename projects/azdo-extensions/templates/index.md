@@ -81,18 +81,13 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
           <strong>Azure SDK integration</strong>
           <span>Set <code>AZURE_</code> environment variables for Azure CLI, Az and .NET.</span>
         </a>
-        <a class="alm-link-card" href="guide/#building-the-extension">
-          <strong>Build the extension</strong>
-          <span>Install dependencies, compile TypeScript and package the extension.</span>
-        </a>
         <a class="alm-link-card" href="marketplace-overview/">
           <strong>Marketplace overview</strong>
           <span>Summary of features and usage for the extension listing.</span>
         </a>
       </div>
       <p class="alm-help-line">
-        More details are in the <a href="guide/">extension guide</a> and the
-        <a href="https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions" target="_blank" rel="noopener">GitHub repository</a>.
+        More details are in the <a href="guide/">extension guide</a>.
       </p>
     </div>
   </section>

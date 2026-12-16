@@ -729,28 +729,52 @@ def nav_builder(staged_docs: Path):
     return files, used, page_link, pages, group
 
 
-def main_project_docs_base(project_id: str, version: str) -> str:
-    if re.fullmatch(r"v\d+\.\d+\.\d+(?:\.\d+)?", version):
-        version_segment = version
-    elif version == "latest":
-        version_segment = "latest"
-    else:
-        version_segment = "stable"
+def normalize_main_docs_version(value: str) -> str:
+    value = value.strip()
+    if not re.fullmatch(r"v?\d+\.\d+\.\d+(?:\.\d+)?", value):
+        raise RuntimeError(f"Unsupported targeted documentation version: {value!r}")
+    return "v" + value.lstrip("v")
+
+
+def toolbox_target_version(project_id: str, source_root: Path) -> str:
     if project_id == "alm4dataverse-toolbox":
-        return f"https://alm4dataverse.github.io/{version_segment}"
+        pin_path = source_root / "pptb/setup/pinned-release.json"
+        if not pin_path.is_file():
+            raise RuntimeError(f"Toolbox release pin not found: {pin_path}")
+        pin = read_json(pin_path)
+        return normalize_main_docs_version(str(pin.get("tag") or pin.get("version") or ""))
     if project_id == "powershell-toolbox":
-        return f"https://alm4dataverse.github.io/powershell/{version_segment}"
+        build_script = source_root / "scripts/build.ps1"
+        if not build_script.is_file():
+            raise RuntimeError(f"Toolbox module version source not found: {build_script}")
+        match = re.search(
+            r"\[string\]\s*\$ModuleVersion\s*=\s*['\"]([^'\"]+)['\"]",
+            build_script.read_text(encoding="utf-8-sig"),
+        )
+        if not match:
+            raise RuntimeError(f"Could not read the default ModuleVersion from {build_script}")
+        return normalize_main_docs_version(match.group(1))
+    return ""
+
+
+def main_project_docs_base(project_id: str, source_root: Path) -> str:
+    target_version = toolbox_target_version(project_id, source_root)
+    if project_id == "alm4dataverse-toolbox":
+        return f"https://alm4dataverse.github.io/{target_version}"
+    if project_id == "powershell-toolbox":
+        return f"https://alm4dataverse.github.io/powershell/{target_version}"
     return ""
 
 
 def related_docs_banner(project_id: str, docs_base: str) -> str:
+    target_version = docs_base.rsplit("/", 1)[-1]
     if project_id == "alm4dataverse-toolbox":
         links = (
             f'<a href="{docs_base}/setup/automated-setup/">Setup guide</a>'
             f' &middot; <a href="{docs_base}/setup/automated-setup/#project-dashboard-preview">Project dashboard</a>'
             f' &middot; <a href="{docs_base}/config/alm-config/">Configuration reference</a>'
         )
-        label = "More about setup and the dashboard in the ALM4Dataverse documentation for this version:"
+        label = f"More about setup and the dashboard in the ALM4Dataverse {target_version} documentation:"
     elif project_id == "powershell-toolbox":
         links = (
             f'<a href="{docs_base}/getting-started/quickstart/">Quick start</a>'
@@ -758,7 +782,7 @@ def related_docs_banner(project_id: str, docs_base: str) -> str:
             f' &middot; <a href="{docs_base}/core-concepts/creating-updating/">Creating and updating records</a>'
             f' &middot; <a href="{docs_base}/cmdlets/">Cmdlet reference</a>'
         )
-        label = "More about scripting with the module in the PowerShell module documentation for this version:"
+        label = f"More about scripting with the module in the Dataverse PowerShell {target_version} documentation:"
     else:
         return ""
     return (
@@ -1311,9 +1335,13 @@ def build_site(args: argparse.Namespace) -> None:
             compatibility = read_json(compatibility_output)
             compatibility_map = read_json(project_dir / "compatibility-map.json").get("pages", {})
 
-        main_docs_base = main_project_docs_base(project_id, version)
-        template_index = (project_dir / "templates/index.md").read_text(encoding="utf-8").replace(
-            "{{MAIN_DOCS_BASE}}", main_docs_base
+        main_docs_base = main_project_docs_base(project_id, source_root)
+        main_docs_version = main_docs_base.rsplit("/", 1)[-1] if main_docs_base else ""
+        template_index = (
+            (project_dir / "templates/index.md")
+            .read_text(encoding="utf-8")
+            .replace("{{MAIN_DOCS_BASE}}", main_docs_base)
+            .replace("{{MAIN_DOCS_VERSION}}", main_docs_version)
         )
         template_compatibility = (
             (project_dir / "templates/compatibility.md").read_text(encoding="utf-8")

@@ -31,6 +31,10 @@ For each project:
 - Unversioned documentation URLs redirect to the matching `/stable/` page.
 - Links between documentation pages stay in the selected version. Source links point to
   the matching release tag.
+- Toolbox pages link to the version of the main project documentation that the toolbox
+  targets. ALM4Dataverse ToolBox reads `pptb/setup/pinned-release.json`; PowerShell
+  ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
+  future version changes.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a
