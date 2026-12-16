@@ -124,6 +124,10 @@
   max-width: 11rem;
 }
 
+.alm-mobile-controls {
+  display: none;
+}
+
 .alm-select option {
   background: #ffffff;
   color: #0a3d2e;
@@ -238,6 +242,7 @@
 .alm-hero__brand img {
   display: block;
   width: 12.5rem;
+  max-width: 100%;
   height: auto;
 }
 
@@ -248,6 +253,7 @@
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
 .alm-hero h1.alm-hero__title--long {
@@ -939,12 +945,42 @@ table.alm-range-table {
     display: none;
   }
 
-  .alm-control__label {
+  .alm-header-controls {
     display: none;
   }
 
-  .alm-control {
-    padding: 0.16rem 0.4rem;
+  .alm-mobile-controls {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+    padding: 0.65rem 0 0.9rem;
+    border-bottom: 1px solid var(--alm-border);
+    background: var(--md-default-bg-color);
+  }
+
+  .alm-mobile-control {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: var(--alm-text);
+    font-size: 0.68rem;
+    font-weight: 650;
+  }
+
+  .alm-mobile-select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.42rem 0.5rem;
+    border: 1px solid var(--alm-border);
+    border-radius: 6px;
+    background: var(--alm-card);
+    color: var(--alm-text);
+    font: inherit;
+    font-size: 0.76rem;
   }
 }
 
@@ -988,12 +1024,33 @@ table.alm-range-table {
     gap: 0.35rem;
   }
 
-  .alm-select {
-    max-width: 5.5rem;
-    font-size: 0.58rem;
+  .alm-hero h1 {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
+  }
+
+  .alm-hero h1.alm-hero__title--long {
+    font-size: clamp(1.45rem, 6.6vw, 1.85rem);
   }
 
   .md-header__title {
     display: none;
+  }
+
+  .alm-range-table-wrap {
+    overflow-x: visible;
+  }
+
+  .md-typeset table.alm-range-table {
+    font-size: 0.68rem;
+  }
+
+  .md-typeset table.alm-range-table th,
+  .md-typeset table.alm-range-table td {
+    padding: 0.55rem 0.4rem;
+  }
+
+  .md-typeset table.alm-range-table th,
+  .alm-range-status {
+    white-space: normal;
   }
 }

@@ -8,28 +8,22 @@
     : window.location.href;
   var compatibilityUrl = new URL('../compatibility.json', scriptUrl).href;
 
-  function initVersionSelector() {
-    var select = document.getElementById('alm-version-select');
-    if (!select) {
-      return;
-    }
-    select.addEventListener('change', function () {
-      if (select.value) {
-        window.location.href = select.value;
-      }
+  function bindNavigationSelects(selector) {
+    document.querySelectorAll(selector).forEach(function (select) {
+      select.addEventListener('change', function () {
+        if (select.value) {
+          window.location.href = select.value;
+        }
+      });
     });
   }
 
+  function initVersionSelector() {
+    bindNavigationSelects('#alm-version-select, #alm-version-select-mobile');
+  }
+
   function initProjectSelector() {
-    var select = document.getElementById('alm-project-select');
-    if (!select) {
-      return;
-    }
-    select.addEventListener('change', function () {
-      if (select.value) {
-        window.location.href = select.value;
-      }
-    });
+    bindNavigationSelects('#alm-project-select, #alm-project-select-mobile');
   }
 
   function getProfile(compatibility, profileId) {
@@ -63,10 +57,11 @@
 
   function applyProfile(compatibility, profileId) {
     var profile = getProfile(compatibility, profileId);
-    var profileSelect = document.getElementById('alm-profile-select');
-    if (profileSelect && profileSelect.value !== (profileId || '')) {
-      profileSelect.value = profileId || '';
-    }
+    document.querySelectorAll('#alm-profile-select, #alm-profile-select-mobile').forEach(function (select) {
+      if (select.value !== (profileId || '')) {
+        select.value = profileId || '';
+      }
+    });
 
     var note = document.getElementById('alm-profile-note');
     if (note) {
@@ -186,8 +181,8 @@
   }
 
   function initProfileSelector() {
-    var select = document.getElementById('alm-profile-select');
-    if (!select) {
+    var selects = Array.from(document.querySelectorAll('#alm-profile-select, #alm-profile-select-mobile'));
+    if (selects.length === 0) {
       return;
     }
 
@@ -198,7 +193,9 @@
       saved = '';
     }
     if (saved) {
-      select.value = saved;
+      selects.forEach(function (select) {
+        select.value = saved;
+      });
     }
 
     fetch(compatibilityUrl)
@@ -209,19 +206,21 @@
         return response.json();
       })
       .then(function (compatibility) {
-        applyProfile(compatibility, select.value);
-        select.addEventListener('change', function () {
-          var profileId = select.value;
-          try {
-            if (profileId) {
-              window.localStorage.setItem(storageKey, profileId);
-            } else {
-              window.localStorage.removeItem(storageKey);
+        applyProfile(compatibility, selects[0].value);
+        selects.forEach(function (select) {
+          select.addEventListener('change', function () {
+            var profileId = select.value;
+            try {
+              if (profileId) {
+                window.localStorage.setItem(storageKey, profileId);
+              } else {
+                window.localStorage.removeItem(storageKey);
+              }
+            } catch (error) {
+              /* Storage can be unavailable in restricted browser contexts. */
             }
-          } catch (error) {
-            /* Storage can be unavailable in restricted browser contexts. */
-          }
-          applyProfile(compatibility, profileId);
+            applyProfile(compatibility, profileId);
+          });
         });
       })
       .catch(function () {

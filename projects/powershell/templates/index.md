@@ -52,6 +52,12 @@ description: A PowerShell module for connecting to Microsoft Dataverse to query 
               <span>Supported PowerShell versions and companion module guidance.</span>
             </a>
           </li>
+          <li>
+            <a href="cmdlets/">
+              <strong>Find a cmdlet</strong>
+              <span>Reference documentation for all module cmdlets.</span>
+            </a>
+          </li>
         </ul>
       </aside>
     </div>
@@ -87,6 +93,10 @@ description: A PowerShell module for connecting to Microsoft Dataverse to query 
         <a class="alm-link-card" href="use-cases/ci-cd-pipelines/">
           <strong>Use in CI/CD pipelines</strong>
           <span>Automate Dataverse operations in deployment pipelines.</span>
+        </a>
+        <a class="alm-link-card" href="cmdlets/">
+          <strong>Cmdlet reference</strong>
+          <span>Browse all cmdlets, syntax, parameters and examples.</span>
         </a>
       </div>
     </div>

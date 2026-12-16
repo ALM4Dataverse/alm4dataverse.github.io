@@ -228,7 +228,15 @@ def prepare_versions(manifest_path: str | None, fallback_version: str) -> list[d
     return [{"version": fallback_version, "title": fallback_version}]
 
 
-def rewrite_links(text: str, rel_path: str, source_root: Path, repository: str, ref: str) -> str:
+def rewrite_links(
+    text: str,
+    rel_path: str,
+    source_root: Path,
+    repository: str,
+    ref: str,
+    staged_docs: Path | None = None,
+    project_id: str = "",
+) -> str:
     docs_root = (source_root / "docs").resolve()
     source_resolved = source_root.resolve()
     page_dir = (docs_root / rel_path).parent
@@ -241,6 +249,50 @@ def rewrite_links(text: str, rel_path: str, source_root: Path, repository: str, 
             return None
         kind = "tree" if resolved.is_dir() else "blob"
         return f"https://github.com/{repository}/{kind}/{ref}/{relative_repo.as_posix()}"
+
+    def staged_relative_link(target_rel: str) -> str:
+        current_dir = Path(rel_path).parent
+        return os.path.relpath(target_rel, current_dir).replace("\\", "/")
+
+    def project_link_rewrite(decoded_target: str, fragment: str, query: str, has_query: bool, has_fragment: bool) -> str | None:
+        if project_id != "powershell" or staged_docs is None:
+            return None
+        normalized = decoded_target.replace("\\", "/")
+        if rel_path.startswith("cmdlets/") and not normalized.startswith(("../", "/")):
+            target_file = staged_docs / "cmdlets" / normalized
+            if target_file.exists():
+                return normalized
+        marker = "Rnwood.Dataverse.Data.PowerShell/docs/"
+        if marker in normalized:
+            rest = normalized.split(marker, 1)[1].lstrip("/")
+            target_rel = f"cmdlets/{rest}" if rest else "cmdlets/"
+            if not rest:
+                target_rel = "cmdlets/index.md"
+            rewritten = staged_relative_link(target_rel)
+            if has_query:
+                rewritten += f"?{query}"
+            if has_fragment:
+                rewritten += f"#{fragment}"
+            return rewritten
+        if rel_path.startswith("cmdlets/") and normalized.startswith("../../docs/"):
+            rest = normalized[len("../../docs/") :]
+            target_rel = rest or "index.md"
+            rewritten = staged_relative_link(target_rel)
+            if has_query:
+                rewritten += f"?{query}"
+            if has_fragment:
+                rewritten += f"#{fragment}"
+            return rewritten
+        if rel_path.startswith("cmdlets/") and normalized.startswith("../../README.md"):
+            resolved = (source_resolved / "README.md").resolve()
+            url = remote_url(resolved)
+            if url:
+                if has_query:
+                    url += f"?{query}"
+                if has_fragment:
+                    url += f"#{fragment}"
+                return url
+        return None
 
     def replace(match: re.Match[str]) -> str:
         prefix, target, suffix = match.groups()
@@ -260,6 +312,15 @@ def rewrite_links(text: str, rel_path: str, source_root: Path, repository: str, 
         if not path_only:
             return match.group(0)
         decoded = unquote(path_only)
+        rewritten_project_link = project_link_rewrite(
+            decoded,
+            fragment,
+            query,
+            bool(query_separator),
+            bool(hash_separator),
+        )
+        if rewritten_project_link is not None:
+            return f"{prefix}{rewritten_project_link}{title}{suffix}"
         resolved = (page_dir / decoded).resolve()
         try:
             resolved.relative_to(docs_root)
@@ -290,7 +351,15 @@ def rewrite_links(text: str, rel_path: str, source_root: Path, repository: str, 
     return link_pattern.sub(replace, text)
 
 
-def transform_markdown(text: str, rel_path: str, source_root: Path, repository: str, ref: str) -> str:
+def transform_markdown(
+    text: str,
+    rel_path: str,
+    source_root: Path,
+    repository: str,
+    ref: str,
+    staged_docs: Path | None = None,
+    project_id: str = "",
+) -> str:
     lines = text.splitlines()
     output: list[str] = []
     index = 0
@@ -346,11 +415,15 @@ def transform_markdown(text: str, rel_path: str, source_root: Path, repository: 
                 body_lines.pop()
             output.append(f"!!! {alert_type}")
             for body_line in body_lines:
-                rewritten_body = rewrite_links(body_line, rel_path, source_root, repository, ref)
+                rewritten_body = rewrite_links(
+                    body_line, rel_path, source_root, repository, ref, staged_docs, project_id
+                )
                 output.append("    " + rewritten_body if rewritten_body else "    ")
             continue
 
-        output.append(rewrite_links(line, rel_path, source_root, repository, ref))
+        output.append(
+            rewrite_links(line, rel_path, source_root, repository, ref, staged_docs, project_id)
+        )
         index += 1
 
     if in_fence:
@@ -753,6 +826,44 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+def cmdlet_synopsis(path: Path) -> str:
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    for index, line in enumerate(lines):
+        if line.strip().upper() == "## SYNOPSIS":
+            for next_line in lines[index + 1 :]:
+                stripped = next_line.strip()
+                if stripped and not stripped.startswith("#"):
+                    return stripped.replace("|", "\\|")
+    return ""
+
+
+def generate_cmdlet_index(cmdlet_dir: Path) -> None:
+    files = sorted(
+        path for path in cmdlet_dir.glob("*.md") if path.name != "index.md"
+    )
+    groups: dict[str, list[Path]] = {}
+    for path in files:
+        verb = path.stem.split("-", 1)[0]
+        groups.setdefault(verb, []).append(path)
+    lines = [
+        "# Cmdlet reference",
+        "",
+        "Reference documentation for the cmdlets in `Rnwood.Dataverse.Data.PowerShell`.",
+        "Choose a cmdlet from the navigation or browse the groups below.",
+        "",
+    ]
+    for verb in sorted(groups, key=str.lower):
+        lines.append(f"## {verb}")
+        lines.append("")
+        for path in groups[verb]:
+            title = path.stem
+            synopsis = cmdlet_synopsis(path)
+            suffix = f" - {synopsis}" if synopsis else ""
+            lines.append(f"- [`{title}`]({path.name}){suffix}")
+        lines.append("")
+    (cmdlet_dir / "index.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
 def build_powershell_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -817,6 +928,29 @@ def build_powershell_nav(staged_docs: Path) -> list[Any]:
     )
     if advanced:
         nav.append(advanced)
+
+    cmdlet_files = sorted(
+        rel
+        for rel in files
+        if rel.startswith("cmdlets/") and rel != "cmdlets/index.md"
+    )
+    if cmdlet_files or "cmdlets/index.md" in files:
+        verb_groups: dict[str, list[str]] = {}
+        for rel in cmdlet_files:
+            filename = Path(rel).name
+            verb = Path(filename).stem.split("-", 1)[0]
+            verb_groups.setdefault(verb, []).append(rel)
+        cmdlet_group = group(
+            "Cmdlet reference",
+            pages("cmdlets/index.md"),
+            *[
+                group(verb, pages(*sorted(verb_groups[verb])))
+                for verb in sorted(verb_groups, key=str.lower)
+            ],
+        )
+        if cmdlet_group:
+            nav.append(cmdlet_group)
+
     reference = group("Reference", pages("Metadata-CRUD-Examples.md"))
     if reference:
         nav.append(reference)
@@ -879,6 +1013,15 @@ def build_site(args: argparse.Namespace) -> None:
             for readme in list(staged_docs.rglob("readme.md")):
                 readme.rename(readme.with_name("index.md"))
 
+            cmdlet_source = source_root / "Rnwood.Dataverse.Data.PowerShell" / "docs"
+            if cmdlet_source.is_dir():
+                cmdlet_dir = staged_docs / "cmdlets"
+                shutil.copytree(cmdlet_source, cmdlet_dir)
+                placeholder = cmdlet_dir / "Rnwood.Dataverse.Data.PowerShell.md"
+                if placeholder.exists():
+                    placeholder.unlink()
+                generate_cmdlet_index(cmdlet_dir)
+
         assets_dir = staged_docs / "assets"
         shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
         (assets_dir / "images").mkdir(parents=True, exist_ok=True)
@@ -911,7 +1054,15 @@ def build_site(args: argparse.Namespace) -> None:
             if rel_path in {"index.md", "compatibility.md"}:
                 continue
             original = markdown_path.read_text(encoding="utf-8-sig")
-            transformed = transform_markdown(original, rel_path, source_root, repository, ref)
+            transformed = transform_markdown(
+                original,
+                rel_path,
+                source_root,
+                repository,
+                ref,
+                staged_docs,
+                project_id,
+            )
             if compatibility is not None:
                 page_capabilities = list(compatibility_map.get(rel_path, []))
                 depth = len(Path(rel_path).parts) - 1

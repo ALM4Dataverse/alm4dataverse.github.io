@@ -1,0 +1,64 @@
+{#-
+  This file is a Material for MkDocs override that adds the project, docs
+  version and product version selectors inside the mobile navigation drawer.
+-#}
+{% import "partials/nav-item.html" as item with context %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+<nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    {{ config.site_name }}
+  </label>
+  {% if config.repo_url %}
+    <div class="md-nav__source">
+      {% include "partials/source.html" %}
+    </div>
+  {% endif %}
+  {% if config.extra.projects %}
+    <div class="alm-mobile-controls">
+      <label class="alm-mobile-control">
+        <span>Project</span>
+        <select class="alm-mobile-select" id="alm-project-select-mobile" aria-label="Documentation project">
+          {% for project in config.extra.projects %}
+            <option value="{{ base_url }}/{{ config.extra.site_root_relative }}/{{ project.stable_path }}" {% if project.id == config.extra.current_project %}selected{% endif %}>{{ project.title }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if config.extra.versions %}
+        <label class="alm-mobile-control">
+          <span>Docs version</span>
+          <select class="alm-mobile-select" id="alm-version-select-mobile" aria-label="Documentation version">
+            {% for version in config.extra.versions %}
+              <option value="{{ base_url }}/../{{ version.version }}/" {% if version.version == config.extra.current_version %}selected{% endif %}>{{ version.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      {% if config.extra.profiles %}
+        <label class="alm-mobile-control">
+          <span>Your version</span>
+          <select class="alm-mobile-select" id="alm-profile-select-mobile" aria-label="Your ALM4Dataverse version">
+            <option value="">All versions</option>
+            {% for profile in config.extra.profiles %}
+              <option value="{{ profile.id }}">{{ profile.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+    </div>
+  {% endif %}
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>
