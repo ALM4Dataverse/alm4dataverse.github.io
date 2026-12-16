@@ -811,7 +811,7 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
         nav.extend(overview)
     start = group(
         "Start here",
-        pages("cli.md", "configuration.md"),
+        pages("cli.md", "configuration.md", "upgrade-notes.md"),
     )
     if start:
         nav.append(start)
@@ -825,6 +825,7 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
             "concepts/recovery-and-replay.md",
             "concepts/connections-and-callbacks.md",
             "concepts/binary-values-and-sidecars.md",
+            "concepts/sql-transforms.md",
         ),
     )
     if concepts:
@@ -902,6 +903,7 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
             "dev/index.md",
             "dev/engine-overview.md",
             "dev/architecture.md",
+            "dev/dashboard.md",
             "dev/releasing.md",
             "dev/transformations/index.md",
             "dev/transformations/append.md",
@@ -1007,6 +1009,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/launcher-integration.md",
                 "setup/apply-committed-config.md",
                 "setup/shared-repository-updates.md",
+                "setup/platform-pricing-and-limits.md",
             ),
         ),
         group(
@@ -1073,6 +1076,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/writing-hooks.md",
                 "usage/managed-identities.md",
                 "usage/security-assignments.md",
+                "setup/project-dashboard.md",
             ),
         ),
         group("Upgrading", pages("usage/updating.md", "usage/upgrade-notes.md")),

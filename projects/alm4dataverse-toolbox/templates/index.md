@@ -29,7 +29,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         <h2>Start here</h2>
         <ul>
           <li>
-            <a href="guide/#hosts">
+            <a href="guide/#install">
               <strong>Install the tool</strong>
               <span>Use Power Platform ToolBox Desktop or XrmToolBox on Windows.</span>
             </a>
@@ -41,7 +41,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
             </a>
           </li>
           <li>
-            <a href="guide/#review-changes-before-applying">
+            <a href="guide/#setup-results">
               <strong>Understand the results</strong>
               <span>See what completed, failed or still needs attention.</span>
             </a>
@@ -77,8 +77,16 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
           <figcaption>Choose a repository in the XrmToolBox launcher</figcaption>
         </figure>
         <figure class="alm-shot-card">
+          <img src="images/setup-wizard-in-ppbt.png" alt="The ALM4Dataverse setup wizard embedded in Power Platform ToolBox" loading="lazy">
+          <figcaption>Run the setup wizard inside Power Platform ToolBox</figcaption>
+        </figure>
+        <figure class="alm-shot-card">
           <img src="images/xrmtoolbox-wizard.png" alt="The ALM4Dataverse setup wizard embedded in XrmToolBox" loading="lazy">
           <figcaption>Run the setup wizard inside XrmToolBox</figcaption>
+        </figure>
+        <figure class="alm-shot-card">
+          <img src="images/project-dashboard-preview.png" alt="ALM4Dataverse project dashboard preview showing branch lanes, environments, deployments and approvals" loading="lazy">
+          <figcaption>Open the project dashboard for a configured repository</figcaption>
         </figure>
       </div>
     </div>
@@ -91,11 +99,11 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         <p>Set up your application repository and review its progress from one tool.</p>
       </div>
       <div class="alm-link-grid">
-        <a class="alm-link-card" href="guide/#hosts">
+        <a class="alm-link-card" href="guide/#install">
           <strong>Use Power Platform ToolBox Desktop</strong>
           <span>Install the tool from the ToolBox marketplace and follow the setup steps.</span>
         </a>
-        <a class="alm-link-card" href="guide/#hosts">
+        <a class="alm-link-card" href="guide/#install">
           <strong>Use XrmToolBox on Windows</strong>
           <span>Install ALM4Dataverse Setup and Dashboard from the XrmToolBox Tool Library.</span>
         </a>
@@ -103,11 +111,11 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
           <strong>Preview changes first</strong>
           <span>Review planned changes before anything is applied.</span>
         </a>
-        <a class="alm-link-card" href="guide/#review-changes-before-applying">
+        <a class="alm-link-card" href="guide/#confirm-and-apply">
           <strong>Confirm and apply</strong>
           <span>Confirm the repository, environments and planned actions.</span>
         </a>
-        <a class="alm-link-card" href="guide/#review-changes-before-applying">
+        <a class="alm-link-card" href="guide/#setup-results">
           <strong>Check the results</strong>
           <span>See completed, failed, skipped and unconfirmed actions.</span>
         </a>

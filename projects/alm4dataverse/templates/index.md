@@ -137,7 +137,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
       <div class="alm-version-list">
         <div class="alm-version-row">
           <span>Core workflow</span>
-          <strong>All listed versions</strong>
+          <strong>Every supported version (v1.26.1 or later)</strong>
         </div>
         <div class="alm-version-row">
           <span>Classic Power Pages sites and SharePoint PnP templates</span>
@@ -182,7 +182,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner alm-showcase">
       <div class="alm-showcase__copy">
         <h2>Set up in the browser or the console</h2>
-        <p>Guided setup asks for the choices it needs, shows the files it will change, and generates your workflows or pipelines. Pass <code>-Console</code> to use the terminal menu instead.</p>
+        <p>Guided setup asks for the choices it needs, shows the files it will change, and generates your workflows or pipelines. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code> to use the terminal menu instead.</p>
         <ul class="alm-checklist">
           <li>Preview generated changes before applying them</li>
           <li>Works with new and existing repositories</li>

@@ -18,8 +18,9 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
         <p class="alm-hero__lead">
           A flexible, fast migration engine optimized for Microsoft Dataverse. Describe a
           migration in a readable <code>.m4d</code> file and run it with the self-contained
-          <code>m4d</code> CLI. Connectors cover Dataverse, local files, databases, cloud
-          storage, HTTP and other business systems.
+          <code>m4d</code> CLI. Connectors cover Dataverse, local files (CSV, JSON Lines,
+          Parquet and Excel), SQL databases, cloud object storage, HTTP/OData, business
+          systems and custom PowerShell callbacks.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="cli/">Standalone CLI guide</a>
@@ -54,9 +55,9 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
             </a>
           </li>
           <li>
-            <a href="reference/">
-              <strong>PowerShell reference</strong>
-              <span>Cmdlets, functions and advanced migration options.</span>
+            <a href="cmdlets/migration-dashboard/">
+              <strong>Monitor and recover a run</strong>
+              <span>Follow progress in the local dashboard, inspect failed rows and queue recovery.</span>
             </a>
           </li>
         </ul>
@@ -109,8 +110,8 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
           <span>Dataverse, files, SQL databases, cloud storage and more.</span>
         </a>
         <a class="alm-doc-link" href="reference/">
-          <strong>PowerShell reference</strong>
-          <span>Cmdlets and functions for interactive and custom workflows.</span>
+          <strong>Advanced PowerShell reference</strong>
+          <span>Cmdlets, functions and callback contracts for interactive and custom workflows.</span>
         </a>
       </div>
       <p class="alm-help-line">
