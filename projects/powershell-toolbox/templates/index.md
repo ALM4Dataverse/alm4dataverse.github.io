@@ -121,4 +121,39 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
       </p>
     </div>
   </section>
+
+  <section class="alm-section alm-section--tinted">
+    <div class="alm-section__inner">
+      <div class="alm-section__header">
+        <h2>Further details for this version</h2>
+        <p>Scripting guidance and cmdlet details in the PowerShell module documentation.</p>
+      </div>
+      <div class="alm-link-grid">
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/getting-started/quickstart/">
+          <strong>Quick start</strong>
+          <span>Connect and run your first Dataverse queries and updates.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/getting-started/authentication/">
+          <strong>Authentication</strong>
+          <span>Choose how scripts sign in to Dataverse.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/querying/">
+          <strong>Querying records</strong>
+          <span>Filter, page, sort and query Dataverse records.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/creating-updating/">
+          <strong>Creating and updating records</strong>
+          <span>Create, update and upsert records.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/error-handling/">
+          <strong>Error handling and batches</strong>
+          <span>Retry, batching and error handling guidance.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/cmdlets/">
+          <strong>Cmdlet reference</strong>
+          <span>Syntax, parameters and examples for every cmdlet.</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </div>

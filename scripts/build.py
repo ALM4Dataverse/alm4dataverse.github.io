@@ -729,6 +729,46 @@ def nav_builder(staged_docs: Path):
     return files, used, page_link, pages, group
 
 
+def main_project_docs_base(project_id: str, version: str) -> str:
+    if re.fullmatch(r"v\d+\.\d+\.\d+(?:\.\d+)?", version):
+        version_segment = version
+    elif version == "latest":
+        version_segment = "latest"
+    else:
+        version_segment = "stable"
+    if project_id == "alm4dataverse-toolbox":
+        return f"https://alm4dataverse.github.io/{version_segment}"
+    if project_id == "powershell-toolbox":
+        return f"https://alm4dataverse.github.io/powershell/{version_segment}"
+    return ""
+
+
+def related_docs_banner(project_id: str, docs_base: str) -> str:
+    if project_id == "alm4dataverse-toolbox":
+        links = (
+            f'<a href="{docs_base}/setup/automated-setup/">Setup guide</a>'
+            f' &middot; <a href="{docs_base}/setup/automated-setup/#project-dashboard-preview">Project dashboard</a>'
+            f' &middot; <a href="{docs_base}/config/alm-config/">Configuration reference</a>'
+        )
+        label = "More about setup and the dashboard in the ALM4Dataverse documentation for this version:"
+    elif project_id == "powershell-toolbox":
+        links = (
+            f'<a href="{docs_base}/getting-started/quickstart/">Quick start</a>'
+            f' &middot; <a href="{docs_base}/core-concepts/querying/">Querying records</a>'
+            f' &middot; <a href="{docs_base}/core-concepts/creating-updating/">Creating and updating records</a>'
+            f' &middot; <a href="{docs_base}/cmdlets/">Cmdlet reference</a>'
+        )
+        label = "More about scripting with the module in the PowerShell module documentation for this version:"
+    else:
+        return ""
+    return (
+        '<div class="alm-related-docs">'
+        f'<span>{label}</span> '
+        f"{links}"
+        "</div>\n"
+    )
+
+
 def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1271,7 +1311,10 @@ def build_site(args: argparse.Namespace) -> None:
             compatibility = read_json(compatibility_output)
             compatibility_map = read_json(project_dir / "compatibility-map.json").get("pages", {})
 
-        template_index = (project_dir / "templates/index.md").read_text(encoding="utf-8")
+        main_docs_base = main_project_docs_base(project_id, version)
+        template_index = (project_dir / "templates/index.md").read_text(encoding="utf-8").replace(
+            "{{MAIN_DOCS_BASE}}", main_docs_base
+        )
         template_compatibility = (
             (project_dir / "templates/compatibility.md").read_text(encoding="utf-8")
             if project["has_compatibility"]
@@ -1374,6 +1417,11 @@ def build_site(args: argparse.Namespace) -> None:
                 depth = len(Path(rel_path).parts) - 1
                 banner = page_banner_html(page_capabilities, compatibility, "../" * depth)
                 transformed = inject_banner(transformed, banner)
+            maintainer_pages = {"development.md", "releasing.md", "launcher-integration.md", "screenshots.md"}
+            if main_docs_base and rel_path not in maintainer_pages:
+                transformed = inject_banner(
+                    transformed, related_docs_banner(project_id, main_docs_base)
+                )
             markdown_path.write_text(transformed, encoding="utf-8", newline="\n")
 
         nav_builders = {

@@ -121,4 +121,27 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
       </p>
     </div>
   </section>
+
+  <section class="alm-section alm-section--tinted">
+    <div class="alm-section__inner">
+      <div class="alm-section__header">
+        <h2>Further details for this version</h2>
+        <p>Setup, dashboard and configuration details in the ALM4Dataverse documentation.</p>
+      </div>
+      <div class="alm-link-grid">
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/setup/automated-setup/">
+          <strong>Setup guide</strong>
+          <span>How guided setup works for GitHub Actions and Azure DevOps.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/setup/automated-setup/#project-dashboard-preview">
+          <strong>Project dashboard</strong>
+          <span>What the dashboard shows and how to use it.</span>
+        </a>
+        <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/config/alm-config/">
+          <strong>Configuration reference</strong>
+          <span>Every setting in <code>alm-config.psd1</code>.</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </div>

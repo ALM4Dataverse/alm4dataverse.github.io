@@ -927,6 +927,21 @@ table.alm-range-table {
   font-weight: 600;
 }
 
+.alm-related-docs {
+  margin: 0.4rem 0 1.4rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--alm-border);
+  border-radius: 6px;
+  background: var(--alm-surface);
+  color: var(--alm-muted);
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+.alm-related-docs a {
+  font-weight: 650;
+}
+
 /* Page version banner */
 .alm-compat-banner {
   display: flex;
