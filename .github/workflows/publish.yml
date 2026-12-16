@@ -20,6 +20,8 @@ concurrency:
 env:
   ALM4DATAVERSE_REPOSITORY: alm4dataverse/alm4dataverse
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
+  MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
+  AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
 
 jobs:
   prepare:
@@ -49,10 +51,20 @@ jobs:
             --source-repo "https://github.com/${POWERSHELL_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/powershell.json
+          python3 scripts/build.py versions \
+            --project migration4dataverse \
+            --source-repo "https://github.com/${MIGRATION4DATAVERSE_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/migration4dataverse.json
+          python3 scripts/build.py versions \
+            --project azdo-extensions \
+            --source-repo "https://github.com/${AZDO_EXTENSIONS_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/azdo-extensions.json
           python3 - <<'PY' > builds.json
           import json
           builds = []
-          for project in ("alm4dataverse", "powershell"):
+          for project in ("alm4dataverse", "powershell", "migration4dataverse", "azdo-extensions"):
               with open(f"manifests/{project}.json", encoding="utf-8") as handle:
                   builds.extend(json.load(handle)["builds"])
           print(json.dumps(builds, separators=(",", ":")))
@@ -137,11 +149,13 @@ jobs:
           else
             pages_base="https://${owner}.github.io/${repo_lower}/"
           fi
-          if [ "${DOCS_PROJECT}" = "powershell" ]; then
-            project_base="${pages_base}powershell/"
-          else
-            project_base="${pages_base}"
-          fi
+          case "${DOCS_PROJECT}" in
+            alm4dataverse) project_base="${pages_base}" ;;
+            powershell) project_base="${pages_base}powershell/" ;;
+            migration4dataverse) project_base="${pages_base}migration4dataverse/" ;;
+            azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;
+            *) echo "Unknown documentation project: ${DOCS_PROJECT}" >&2; exit 1 ;;
+          esac
           args=(
             build
             --project "${DOCS_PROJECT}"

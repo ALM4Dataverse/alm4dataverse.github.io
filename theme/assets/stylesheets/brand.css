@@ -144,6 +144,25 @@
   white-space: nowrap;
 }
 
+.alm-callout {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--alm-border);
+  border-radius: 8px;
+  background: var(--alm-card);
+  color: var(--alm-text);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.alm-callout--warning {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.alm-callout strong {
+  font-weight: 700;
+}
+
 /* Shared Material adjustments */
 .md-typeset h1,
 .md-typeset h2,
@@ -241,9 +260,9 @@
 
 .alm-hero__brand img {
   display: block;
-  width: 12.5rem;
+  width: auto;
+  height: 3.2rem;
   max-width: 100%;
-  height: auto;
 }
 
 .alm-hero h1 {

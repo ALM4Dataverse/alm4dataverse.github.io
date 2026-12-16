@@ -35,6 +35,24 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout Migration4Dataverse documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/Migration4Dataverse
+          ref: main
+          path: source-migration4dataverse
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout Azure DevOps extensions documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/ALM4Dataverse-AzDOExtensions
+          ref: main
+          path: source-azdo-extensions
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -66,6 +84,24 @@ jobs:
             --selector-version latest \
             --ref main \
             --site-url https://alm4dataverse.github.io/powershell/latest/
+          python scripts/build.py build \
+            --project migration4dataverse \
+            --source-root source-migration4dataverse \
+            --output-dir build/migration4dataverse/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/migration4dataverse/latest/
+          python scripts/build.py build \
+            --project azdo-extensions \
+            --source-root source-azdo-extensions \
+            --output-dir build/azdo-extensions/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/azdo-extensions/latest/
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/powershell/latest/index.html
+          test -f build/migration4dataverse/latest/index.html
+          test -f build/azdo-extensions/latest/index.html

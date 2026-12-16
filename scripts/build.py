@@ -23,7 +23,7 @@ from typing import Any
 from urllib.parse import unquote
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
-PROJECT_ORDER = ["alm4dataverse", "powershell"]
+PROJECT_ORDER = ["alm4dataverse", "powershell", "migration4dataverse", "azdo-extensions"]
 PROJECTS: dict[str, dict[str, Any]] = {
     "alm4dataverse": {
         "id": "alm4dataverse",
@@ -34,6 +34,7 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "docs_path": "docs",
         "tag_pattern": r"^v\d+\.\d+\.\d+(?:\.\d+)?$",
         "has_compatibility": True,
+        "logo_path": "logo.png",
     },
     "powershell": {
         "id": "powershell",
@@ -44,6 +45,35 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "docs_path": "docs",
         "tag_pattern": r"^(?:v)?\d+\.\d+\.\d+$",
         "has_compatibility": False,
+        "logo_path": "logo.png",
+        "favicon_path": "icon_32.png",
+        "rename_readmes": True,
+        "root_readme_page": None,
+    },
+    "migration4dataverse": {
+        "id": "migration4dataverse",
+        "site_name": "Migration4Dataverse",
+        "switcher_title": "Migration4Dataverse",
+        "prefix": "migration4dataverse",
+        "repository": "alm4dataverse/Migration4Dataverse",
+        "docs_path": "docs",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "assets/logo.png",
+        "rename_readmes": True,
+        "root_readme_page": "overview.md",
+    },
+    "azdo-extensions": {
+        "id": "azdo-extensions",
+        "site_name": "Azure DevOps Extensions",
+        "switcher_title": "Azure DevOps Extensions",
+        "prefix": "azdo-extensions",
+        "repository": "alm4dataverse/ALM4Dataverse-AzDOExtensions",
+        "docs_path": "",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "images/extension-icon.png",
+        "favicon_path": "images/extension-icon.png",
     },
 }
 ALERT_TYPES = {
@@ -141,12 +171,13 @@ def build_versions_manifest(project_id: str, source_repo: str, limit: int) -> di
     recent = tags[: max(0, limit)]
     stable_slug = recent[0][2] if recent else None
 
+    latest_title = "Main (preview)" if stable_slug else "Latest (main)"
     builds: list[dict[str, Any]] = [
         {
             "project": project_id,
             "sourceRepository": project["repository"],
             "version": "latest",
-            "title": "Main (preview)",
+            "title": latest_title,
             "ref": "main",
             "selectorVersion": "latest",
         }
@@ -154,7 +185,7 @@ def build_versions_manifest(project_id: str, source_repo: str, limit: int) -> di
     selector: list[dict[str, str]] = []
     if stable_slug:
         selector.append({"version": "stable", "title": f"Latest stable ({stable_slug})"})
-    selector.append({"version": "latest", "title": "Main (preview)"})
+    selector.append({"version": "latest", "title": latest_title})
     for index, (_, tag, slug) in enumerate(recent):
         selector_version = "stable" if index == 0 else slug
         builds.append(
@@ -255,9 +286,32 @@ def rewrite_links(
         return os.path.relpath(target_rel, current_dir).replace("\\", "/")
 
     def project_link_rewrite(decoded_target: str, fragment: str, query: str, has_query: bool, has_fragment: bool) -> str | None:
-        if project_id != "powershell" or staged_docs is None:
+        if staged_docs is None:
             return None
         normalized = decoded_target.replace("\\", "/")
+        if project_id in {"powershell", "migration4dataverse"}:
+            resolved = (page_dir / decoded_target).resolve()
+            try:
+                rel_docs = resolved.relative_to(docs_root).as_posix()
+            except ValueError:
+                rel_docs = ""
+            if rel_docs:
+                if rel_docs == "README.md" and project_id == "migration4dataverse":
+                    target_rel = "overview.md"
+                elif rel_docs.lower().endswith("readme.md"):
+                    parent = Path(rel_docs).parent.as_posix()
+                    target_rel = f"{parent}/index.md" if parent != "." else "index.md"
+                else:
+                    target_rel = ""
+                if target_rel and (staged_docs / target_rel).exists():
+                    rewritten = staged_relative_link(target_rel)
+                    if has_query:
+                        rewritten += f"?{query}"
+                    if has_fragment:
+                        rewritten += f"#{fragment}"
+                    return rewritten
+        if project_id != "powershell":
+            return None
         if rel_path.startswith("cmdlets/") and not normalized.startswith(("../", "/")):
             target_file = staged_docs / "cmdlets" / normalized
             if target_file.exists():
@@ -623,6 +677,137 @@ def nav_builder(staged_docs: Path):
         return {label: children} if children else {}
 
     return files, used, page_link, pages, group
+
+
+def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    overview = pages("overview.md")
+    if overview:
+        nav.extend(overview)
+    start = group(
+        "Start here",
+        pages("cli.md", "configuration.md"),
+    )
+    if start:
+        nav.append(start)
+    concepts = group(
+        "Concepts",
+        pages(
+            "concepts/index.md",
+            "concepts/migration-basics.md",
+            "concepts/dependencies.md",
+            "concepts/batching.md",
+            "concepts/recovery-and-replay.md",
+            "concepts/connections-and-callbacks.md",
+            "concepts/binary-values-and-sidecars.md",
+        ),
+    )
+    if concepts:
+        nav.append(concepts)
+    connectors = group(
+        "Connectors",
+        pages(
+            "connectors/file-formats.md",
+            "connectors/binary-files.md",
+            "connectors/sql-databases.md",
+            "connectors/object-storage.md",
+            "connectors/http.md",
+            "connectors/mongodb.md",
+        ),
+        group(
+            "Sources",
+            pages(
+                "connectors/sources/index.md",
+                "connectors/sources/dataverse.md",
+                "connectors/sources/sqlite.md",
+                "connectors/sources/duckdb.md",
+                "connectors/sources/csv.md",
+                "connectors/sources/jsonl.md",
+                "connectors/sources/parquet.md",
+                "connectors/sources/excel.md",
+                "connectors/sources/salesforce.md",
+                "connectors/sources/sharepoint.md",
+                "connectors/sources/hubspot.md",
+                "connectors/sources/zendesk.md",
+                "connectors/sources/servicenow.md",
+                "connectors/sources/custom.md",
+            ),
+        ),
+        group(
+            "Targets",
+            pages(
+                "connectors/targets/index.md",
+                "connectors/targets/dataverse.md",
+                "connectors/targets/sqlite.md",
+                "connectors/targets/duckdb.md",
+                "connectors/targets/csv.md",
+                "connectors/targets/jsonl.md",
+                "connectors/targets/parquet.md",
+                "connectors/targets/sharepoint.md",
+                "connectors/targets/custom.md",
+            ),
+        ),
+    )
+    if connectors:
+        nav.append(connectors)
+    powershell_reference = group(
+        "PowerShell reference",
+        pages(
+            "reference.md",
+            "cmdlets/index.md",
+            "cmdlets/invoke-migration.md",
+            "cmdlets/new-migration-file.md",
+            "cmdlets/get-migration-run.md",
+            "cmdlets/get-migration-component.md",
+            "cmdlets/complete-migration-batch.md",
+            "cmdlets/set-migration-run-status.md",
+            "cmdlets/migration-inspection-and-recovery.md",
+            "cmdlets/migration-dashboard.md",
+            "cmdlets/migration-database-server.md",
+            "cmdlets/clear-migration-target-tuning.md",
+            "cmdlets/new-migration-job-store.md",
+            "cmdlets/new-migration-binary-value.md",
+        ),
+    )
+    if powershell_reference:
+        nav.append(powershell_reference)
+    developer = group(
+        "Developer",
+        pages(
+            "dev/index.md",
+            "dev/engine-overview.md",
+            "dev/architecture.md",
+            "dev/releasing.md",
+            "dev/transformations/index.md",
+            "dev/transformations/append.md",
+            "dev/transformations/filter.md",
+            "dev/transformations/merge.md",
+            "dev/transformations/sort.md",
+            "dev/transformations/transform.md",
+        ),
+    )
+    if developer:
+        nav.append(developer)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
+
+
+def build_azdo_extensions_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    if "guide.md" in files:
+        nav.append({"Extension guide": "guide.md"})
+        used.add("guide.md")
+    if "marketplace-overview.md" in files:
+        nav.append({"Marketplace overview": "marketplace-overview.md"})
+        used.add("marketplace-overview.md")
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
 
 
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
@@ -1001,19 +1186,36 @@ def build_site(args: argparse.Namespace) -> None:
         )
 
         staged_docs = temp_dir / "docs"
-        shutil.copytree(source_root / project_docs_path, staged_docs)
+        if project_docs_path:
+            shutil.copytree(source_root / project_docs_path, staged_docs)
+        else:
+            staged_docs.mkdir(parents=True, exist_ok=True)
+            if project_id == "azdo-extensions":
+                for source_name, target_name in (
+                    ("README.md", "guide.md"),
+                    ("overview.md", "marketplace-overview.md"),
+                ):
+                    source_file = source_root / source_name
+                    if source_file.is_file():
+                        shutil.copy2(source_file, staged_docs / target_name)
+                images_source = source_root / "images"
+                if images_source.is_dir():
+                    shutil.copytree(images_source, staged_docs / "images")
 
-        if project_id == "powershell":
-            # Section README pages become folder index pages; the root README is
-            # replaced by the project landing template below.
+        if project.get("rename_readmes"):
             root_readme = staged_docs / "README.md"
             if root_readme.exists():
-                root_readme.unlink()
+                root_page = project.get("root_readme_page")
+                if root_page:
+                    root_readme.rename(staged_docs / str(root_page))
+                else:
+                    root_readme.unlink()
             for readme in list(staged_docs.rglob("README.md")):
                 readme.rename(readme.with_name("index.md"))
             for readme in list(staged_docs.rglob("readme.md")):
                 readme.rename(readme.with_name("index.md"))
 
+        if project_id == "powershell":
             cmdlet_source = source_root / "Rnwood.Dataverse.Data.PowerShell" / "docs"
             if cmdlet_source.is_dir():
                 cmdlet_dir = staged_docs / "cmdlets"
@@ -1024,14 +1226,20 @@ def build_site(args: argparse.Namespace) -> None:
                 generate_cmdlet_index(cmdlet_dir)
 
         assets_dir = staged_docs / "assets"
-        shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
+        if project_id != "migration4dataverse":
+            shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
+        else:
+            # Migration4Dataverse already has a docs/assets folder for screenshots;
+            # keep those images and add the shared site assets alongside them.
+            shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
         (assets_dir / "images").mkdir(parents=True, exist_ok=True)
-        logo_source = source_root / "logo.png"
+        logo_source = source_root / str(project.get("logo_path", "logo.png"))
         if logo_source.exists():
             shutil.copy2(logo_source, assets_dir / "images/logo.png")
         favicon_name = "assets/images/favicon.svg"
-        if project_id == "powershell" and (source_root / "icon_32.png").exists():
-            shutil.copy2(source_root / "icon_32.png", assets_dir / "images/favicon.png")
+        favicon_source = source_root / str(project.get("favicon_path", ""))
+        if project.get("favicon_path") and favicon_source.exists():
+            shutil.copy2(favicon_source, assets_dir / "images/favicon.png")
             favicon_name = "assets/images/favicon.png"
         if compatibility is not None:
             shutil.copy2(temp_dir / "compatibility.json", assets_dir / "compatibility.json")
@@ -1071,11 +1279,13 @@ def build_site(args: argparse.Namespace) -> None:
                 transformed = inject_banner(transformed, banner)
             markdown_path.write_text(transformed, encoding="utf-8", newline="\n")
 
-        nav = (
-            build_alm4dataverse_nav(staged_docs)
-            if project_id == "alm4dataverse"
-            else build_powershell_nav(staged_docs)
-        )
+        nav_builders = {
+            "alm4dataverse": build_alm4dataverse_nav,
+            "powershell": build_powershell_nav,
+            "migration4dataverse": build_migration4dataverse_nav,
+            "azdo-extensions": build_azdo_extensions_nav,
+        }
+        nav = nav_builders[project_id](staged_docs)
         versions = prepare_versions(args.versions_file or None, version)
         public_versions = [{"version": item["version"], "title": item["title"]} for item in versions]
         public_profiles = (
@@ -1230,19 +1440,21 @@ def assemble_site(args: argparse.Namespace) -> None:
         project = PROJECTS[project_id]
         prefix = str(project["prefix"])
         prefix_dir = output_dir / prefix if prefix else output_dir
-        stable_dir = prefix_dir / "stable"
-        if not stable_dir.exists():
+        fallback_dir = prefix_dir / "stable"
+        if not fallback_dir.exists():
+            fallback_dir = prefix_dir / "latest"
+        if not fallback_dir.exists():
             continue
-        for stable_index in sorted(stable_dir.rglob("index.html")):
-            relative = stable_index.relative_to(stable_dir)
+        for stable_index in sorted(fallback_dir.rglob("index.html")):
+            relative = stable_index.relative_to(fallback_dir)
             destination = prefix_dir / relative
             if destination.exists():
                 continue
-            target_path = (stable_dir / relative).parent
+            target_path = (fallback_dir / relative).parent
             relative_url = os.path.relpath(target_path, destination.parent).replace("\\", "/") + "/"
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(
-                redirect_html(relative_url, title=str(project["site_name"]) + " documentation (stable)"),
+                redirect_html(relative_url, title=str(project["site_name"]) + " documentation"),
                 encoding="utf-8",
                 newline="\n",
             )
