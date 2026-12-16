@@ -287,11 +287,28 @@
   line-height: 1.65;
 }
 
+.alm-hero__faq {
+  margin: 1.25rem 0 0;
+  color: #b6d4c7;
+  font-size: 0.82rem;
+}
+
+.alm-hero__faq a {
+  color: var(--alm-mint-300) !important;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .alm-hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 1.6rem;
+  margin-top: 0.85rem;
+}
+
+.alm-hero__faq + .alm-hero__actions {
+  margin-top: 0.75rem;
 }
 
 .alm-btn {

@@ -20,6 +20,10 @@ description: Source-controlled application lifecycle management for Microsoft Da
           Azure DevOps or GitHub Actions. Export maker changes, build a numbered deployment
           package, and deploy that same package to each environment.
         </p>
+        <p class="alm-hero__faq">
+          Not sure which platform?
+          <a href="faqs/#should-i-use-azure-devops-or-github">Read the GitHub or Azure DevOps FAQ</a>
+        </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
           <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/">Azure DevOps quickstart</a>
