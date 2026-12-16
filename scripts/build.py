@@ -1,0 +1,1154 @@
+#!/usr/bin/env python3
+"""Build and assemble the multi-project ALM4Dataverse documentation site.
+
+The site repository owns the shared theme, navigation and build tooling while
+each product documentation source stays in its own repository. Project pages
+are built from a source checkout at a specific release ref, with links pinned
+to that ref and shared documentation links kept within the selected version.
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote
+
+SITE_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ORDER = ["alm4dataverse", "powershell"]
+PROJECTS: dict[str, dict[str, Any]] = {
+    "alm4dataverse": {
+        "id": "alm4dataverse",
+        "site_name": "ALM4Dataverse",
+        "switcher_title": "ALM4Dataverse",
+        "prefix": "",
+        "repository": "alm4dataverse/alm4dataverse",
+        "docs_path": "docs",
+        "tag_pattern": r"^v\d+\.\d+\.\d+(?:\.\d+)?$",
+        "has_compatibility": True,
+    },
+    "powershell": {
+        "id": "powershell",
+        "site_name": "Dataverse PowerShell",
+        "switcher_title": "Dataverse PowerShell",
+        "prefix": "powershell",
+        "repository": "alm4dataverse/Rnwood.Dataverse.Data.PowerShell",
+        "docs_path": "docs",
+        "tag_pattern": r"^(?:v)?\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+    },
+}
+ALERT_TYPES = {
+    "NOTE": "note",
+    "TIP": "tip",
+    "IMPORTANT": "info",
+    "WARNING": "warning",
+    "CAUTION": "danger",
+}
+
+
+def run(args: list[str], cwd: Path | None = None, env: dict[str, str] | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        args,
+        cwd=str(cwd) if cwd else None,
+        env=env,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if check and result.returncode != 0:
+        raise RuntimeError(
+            f"Command failed ({result.returncode}): {' '.join(args)}\n{result.stdout}\n{result.stderr}"
+        )
+    return result
+
+
+def read_json(path: Path) -> Any:
+    with path.open("r", encoding="utf-8-sig") as handle:
+        return json.load(handle)
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        json.dump(value, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def parse_version(value: str) -> tuple[int, ...]:
+    parts = value.lstrip("v").split(".")
+    numbers: list[int] = []
+    for part in parts:
+        try:
+            numbers.append(int(part))
+        except ValueError:
+            return ()
+    return tuple(numbers)
+
+
+def normalize_version_slug(project_id: str, tag: str) -> str:
+    if project_id == "powershell":
+        return "v" + tag.lstrip("v")
+    return tag
+
+
+def discover_stable_tags(project_id: str, source_repo: str) -> list[tuple[tuple[int, ...], str, str]]:
+    project = PROJECTS[project_id]
+    pattern = re.compile(str(project["tag_pattern"]))
+    source_path = Path(source_repo)
+    tags: list[str] = []
+    if source_path.exists():
+        result = run(["git", "-C", str(source_path), "tag", "--list"], check=False)
+        if result.returncode == 0:
+            tags = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    else:
+        result = run(["git", "ls-remote", "--tags", "--refs", source_repo], check=False)
+        if result.returncode == 0:
+            for line in result.stdout.splitlines():
+                match = re.search(r"refs/tags/(.+)$", line.strip())
+                if match:
+                    tags.append(match.group(1))
+    by_slug: dict[str, str] = {}
+    for tag in tags:
+        if not pattern.fullmatch(tag):
+            continue
+        slug = normalize_version_slug(project_id, tag)
+        # A repository can carry both vX.Y.Z and X.Y.Z tags for the same release.
+        # Prefer the unprefixed release tag when both exist.
+        if slug not in by_slug or (by_slug[slug].startswith("v") and not tag.startswith("v")):
+            by_slug[slug] = tag
+    discovered: list[tuple[tuple[int, ...], str, str]] = []
+    for slug, tag in by_slug.items():
+        version = parse_version(slug)
+        if version:
+            discovered.append((version, tag, slug))
+    return discovered
+
+
+def build_versions_manifest(project_id: str, source_repo: str, limit: int) -> dict[str, Any]:
+    project = PROJECTS[project_id]
+    tags = sorted(discover_stable_tags(project_id, source_repo), key=lambda item: item[0], reverse=True)
+    recent = tags[: max(0, limit)]
+    stable_slug = recent[0][2] if recent else None
+
+    builds: list[dict[str, Any]] = [
+        {
+            "project": project_id,
+            "sourceRepository": project["repository"],
+            "version": "latest",
+            "title": "Main (preview)",
+            "ref": "main",
+            "selectorVersion": "latest",
+        }
+    ]
+    selector: list[dict[str, str]] = []
+    if stable_slug:
+        selector.append({"version": "stable", "title": f"Latest stable ({stable_slug})"})
+    selector.append({"version": "latest", "title": "Main (preview)"})
+    for index, (_, tag, slug) in enumerate(recent):
+        selector_version = "stable" if index == 0 else slug
+        builds.append(
+            {
+                "project": project_id,
+                "sourceRepository": project["repository"],
+                "version": slug,
+                "title": slug,
+                "ref": tag,
+                "selectorVersion": selector_version,
+            }
+        )
+        if index > 0:
+            selector.append({"version": slug, "title": slug})
+    return {
+        "project": project_id,
+        "sourceRepository": project["repository"],
+        "stable": stable_slug,
+        "selector": selector,
+        "builds": builds,
+    }
+
+
+def export_compatibility(site_root: Path, catalog_root: Path, output_path: Path) -> Path:
+    profiles_script = catalog_root / "setup/common/version-profiles.ps1"
+    export_script = site_root / "scripts/Export-DocsVersionProfiles.ps1"
+    pwsh = shutil.which("pwsh") or shutil.which("powershell")
+    if not pwsh:
+        raise RuntimeError("PowerShell is required to export the version profile catalog.")
+    run(
+        [
+            pwsh,
+            "-NoLogo",
+            "-NoProfile",
+            "-File",
+            str(export_script),
+            "-ProfilesPath",
+            str(profiles_script),
+            "-OutputPath",
+            str(output_path),
+        ]
+    )
+    return output_path
+
+
+def project_title(profile: dict[str, Any]) -> str:
+    if profile.get("floating"):
+        return "Latest (main / stable)"
+    return str(profile["label"])
+
+
+def prepare_versions(manifest_path: str | None, fallback_version: str) -> list[dict[str, str]]:
+    if manifest_path:
+        loaded = read_json(Path(manifest_path))
+        if isinstance(loaded, dict):
+            if "selector" in loaded:
+                loaded = loaded["selector"]
+            elif "versions" in loaded:
+                loaded = loaded["versions"]
+        if isinstance(loaded, list):
+            versions = []
+            for item in loaded:
+                versions.append(
+                    {
+                        "version": str(item["version"]),
+                        "title": str(item.get("title", item["version"])),
+                    }
+                )
+            if versions:
+                return versions
+    return [{"version": fallback_version, "title": fallback_version}]
+
+
+def rewrite_links(text: str, rel_path: str, source_root: Path, repository: str, ref: str) -> str:
+    docs_root = (source_root / "docs").resolve()
+    source_resolved = source_root.resolve()
+    page_dir = (docs_root / rel_path).parent
+    link_pattern = re.compile(r"(!?\[[^\]]*\]\()([^)]+)(\))")
+
+    def remote_url(resolved: Path) -> str | None:
+        try:
+            relative_repo = resolved.relative_to(source_resolved)
+        except ValueError:
+            return None
+        kind = "tree" if resolved.is_dir() else "blob"
+        return f"https://github.com/{repository}/{kind}/{ref}/{relative_repo.as_posix()}"
+
+    def replace(match: re.Match[str]) -> str:
+        prefix, target, suffix = match.groups()
+        stripped = target.strip()
+        if not stripped or stripped.startswith(("http://", "https://", "mailto:", "#", "//", "data:")):
+            return match.group(0)
+        if stripped.startswith("<") and stripped.endswith(">"):
+            stripped = stripped[1:-1]
+        title = ""
+        if " " in stripped:
+            candidate, remainder = stripped.split(" ", 1)
+            if remainder.strip().startswith('"') or remainder.strip().startswith("'"):
+                stripped = candidate
+                title = " " + remainder.strip()
+        path_part, hash_separator, fragment = stripped.partition("#")
+        path_only, query_separator, query = path_part.partition("?")
+        if not path_only:
+            return match.group(0)
+        decoded = unquote(path_only)
+        resolved = (page_dir / decoded).resolve()
+        try:
+            resolved.relative_to(docs_root)
+            if resolved.exists():
+                return match.group(0)
+        except ValueError:
+            pass
+        # Some imported documentation trees use repository-root paths without enough
+        # parent segments. Try that form before leaving a link untouched.
+        if not resolved.exists():
+            candidate = (source_resolved / decoded.lstrip("/")).resolve()
+            url = remote_url(candidate)
+            if url:
+                if query_separator:
+                    url += f"?{query}"
+                if hash_separator:
+                    url += f"#{fragment}"
+                return f"{prefix}{url}{title}{suffix}"
+        url = remote_url(resolved)
+        if not url:
+            return match.group(0)
+        if query_separator:
+            url += f"?{query}"
+        if hash_separator:
+            url += f"#{fragment}"
+        return f"{prefix}{url}{title}{suffix}"
+
+    return link_pattern.sub(replace, text)
+
+
+def transform_markdown(text: str, rel_path: str, source_root: Path, repository: str, ref: str) -> str:
+    lines = text.splitlines()
+    output: list[str] = []
+    index = 0
+    in_fence = False
+    fence_marker = ""
+    fence_lang = ""
+    fence_lines: list[str] = []
+    alert_pattern = re.compile(r"^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$")
+
+    while index < len(lines):
+        line = lines[index]
+        fence_match = re.match(r"^(\s*)(`{3,}|~{3,})(.*)$", line)
+        if not in_fence and fence_match:
+            in_fence = True
+            fence_marker = fence_match.group(2)
+            fence_lang = fence_match.group(3).strip().lower()
+            fence_lines = [line]
+            index += 1
+            continue
+        if in_fence:
+            fence_lines.append(line)
+            closing = re.match(r"^\s*" + re.escape(fence_marker[0]) + r"{" + str(len(fence_marker)) + r",}\s*$", line)
+            if closing:
+                in_fence = False
+                original = "\n".join(fence_lines)
+                if fence_lang == "mermaid":
+                    body = "\n".join(fence_lines[1:-1])
+                    output.append('<pre class="mermaid">' + html.escape(body, quote=False) + "</pre>")
+                else:
+                    output.append(original)
+                fence_lines = []
+            index += 1
+            continue
+
+        alert_match = alert_pattern.match(line)
+        if alert_match:
+            alert_type = ALERT_TYPES[alert_match.group(1)]
+            body_lines: list[str] = []
+            index += 1
+            while index < len(lines):
+                next_line = lines[index]
+                quote_match = re.match(r"^>\s?(.*)$", next_line)
+                if quote_match:
+                    body_lines.append(quote_match.group(1))
+                    index += 1
+                    continue
+                if next_line.strip() == "" and index + 1 < len(lines) and re.match(r"^>\s?", lines[index + 1]):
+                    body_lines.append("")
+                    index += 1
+                    continue
+                break
+            while body_lines and not body_lines[-1].strip():
+                body_lines.pop()
+            output.append(f"!!! {alert_type}")
+            for body_line in body_lines:
+                rewritten_body = rewrite_links(body_line, rel_path, source_root, repository, ref)
+                output.append("    " + rewritten_body if rewritten_body else "    ")
+            continue
+
+        output.append(rewrite_links(line, rel_path, source_root, repository, ref))
+        index += 1
+
+    if in_fence:
+        output.append("\n".join(fence_lines))
+    return "\n".join(output) + "\n"
+
+
+def display_label(value: str) -> str:
+    return value[:1].upper() + value[1:] if value else value
+
+
+def capability_ranges(capability: dict[str, Any]) -> list[str]:
+    ranges = capability.get("ranges")
+    if isinstance(ranges, list) and ranges:
+        labels = [str(item.get("label", "")).strip() for item in ranges if isinstance(item, dict)]
+        labels = [label for label in labels if label]
+        if labels:
+            return labels
+    first = capability.get("firstSupported")
+    return [f"{first}+"] if first else ["Not available"]
+
+
+def generate_compatibility_page(
+    compatibility: dict[str, Any],
+    template: str,
+    repository: str,
+    ref: str,
+    profiles_available_in_source: bool,
+) -> str:
+    profiles = compatibility.get("profiles", [])
+    capabilities = compatibility.get("capabilities", [])
+    pinned_profiles = sorted(
+        [profile for profile in profiles if not profile.get("floating")],
+        key=lambda item: parse_version(str(item.get("label", "v0"))),
+    )
+    visible_capabilities = [capability for capability in capabilities if capability.get("id") != "core"]
+    feature_capabilities = sorted(
+        [capability for capability in visible_capabilities if not capability.get("core")],
+        key=lambda item: (parse_version(str(item.get("firstSupported") or "v99")), item.get("label", "")),
+    )
+    core_capabilities = sorted(
+        [capability for capability in visible_capabilities if capability.get("core")],
+        key=lambda item: item.get("label", ""),
+    )
+
+    rows: list[str] = []
+    for capability in feature_capabilities:
+        capability_id = html.escape(str(capability["id"]))
+        label = html.escape(display_label(str(capability["label"])))
+        range_badges = "".join(
+            f'<span class="alm-range-pill">{html.escape(label_text)}</span>'
+            for label_text in capability_ranges(capability)
+        )
+        rows.append(
+            f'<tr data-capability="{capability_id}">'
+            f'<td class="alm-range-table__name">{label}</td>'
+            f'<td class="alm-range-table__versions">{range_badges}</td>'
+            f'<td class="alm-range-table__status"><span class="alm-range-status" data-status-for="{capability_id}">&ndash;</span></td>'
+            "</tr>"
+        )
+    content = [
+        '<div class="alm-range-table-wrap">',
+        '<table class="alm-range-table">',
+        '<thead><tr><th scope="col">Feature</th><th scope="col">Available in</th><th scope="col">In your version</th></tr></thead>',
+        "<tbody>",
+        *rows,
+        "</tbody>",
+        "</table>",
+        "</div>",
+    ]
+    if core_capabilities:
+        core_labels = [display_label(str(item["label"])) for item in core_capabilities]
+        core_ranges: list[str] = []
+        for capability in core_capabilities:
+            for label_text in capability_ranges(capability):
+                if label_text not in core_ranges:
+                    core_ranges.append(label_text)
+        core_range_label = " / ".join(core_ranges) if core_ranges else "all listed versions"
+        content.extend(
+            [
+                '<div class="alm-core-card">',
+                '<div class="alm-core-card__head">',
+                "<h3>Included in every listed version</h3>",
+                f'<span class="alm-range-pill alm-range-pill--core">{html.escape(core_range_label)}</span>',
+                "</div>",
+                "<p>These features are available in every supported version:</p>",
+                '<div class="alm-core-list">',
+                *[f'<span class="alm-core-chip">{html.escape(label)}</span>' for label in core_labels],
+                "</div>",
+                "</div>",
+            ]
+        )
+    profiles_ref = ref if profiles_available_in_source else "main"
+    profiles_url = f"https://github.com/{repository}/blob/{profiles_ref}/setup/common/version-profiles.ps1"
+    rendered = template.replace("{{COMPATIBILITY_CONTENT}}", "\n".join(content))
+    return rendered.replace("{{VERSION_PROFILES_URL}}", profiles_url)
+
+
+def format_list(items: list[str]) -> str:
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    if len(items) == 2:
+        return f"{items[0]} or {items[1]}"
+    return ", ".join(items[:-1]) + f" or {items[-1]}"
+
+
+def page_banner_html(capabilities_for_page: list[str], compatibility: dict[str, Any], relative_prefix: str) -> str:
+    capability_by_id = {item["id"]: item for item in compatibility.get("capabilities", [])}
+    mapped = [capability_by_id[item] for item in capabilities_for_page if item in capability_by_id]
+    non_core = [item for item in mapped if not item.get("core")]
+    if not non_core:
+        return ""
+    highest_first = max((item.get("firstSupported") or "" for item in non_core), key=lambda value: parse_version(value))
+    labels = [display_label(str(item["label"])) for item in non_core]
+    first_versions = sorted({str(item.get("firstSupported")) for item in non_core if item.get("firstSupported")})
+    profiles = compatibility.get("profiles", [])
+    pinned = [profile for profile in profiles if not profile.get("floating")]
+    if len(non_core) == 1:
+        requirement_text = f"Available in {first_versions[0]} and later."
+    else:
+        requirement_text = f"{format_list(labels)} are available from {format_list(first_versions)}."
+    unavailable_profiles = [
+        str(profile["label"])
+        for profile in pinned
+        if not all(item["id"] in profile.get("capabilities", []) for item in non_core)
+    ]
+    unavailable_text = f" Not available in {format_list(unavailable_profiles)}." if unavailable_profiles else ""
+    link_href = f"{relative_prefix}compatibility/"
+    return (
+        f'<div class="alm-compat-banner" data-capabilities="{html.escape(",".join(str(item["id"]) for item in non_core))}">\n'
+        '  <span class="alm-compat-banner__icon" aria-hidden="true">i</span>\n'
+        '  <div class="alm-compat-banner__body">\n'
+        f'    <div class="alm-compat-banner__title">Requires ALM4Dataverse {html.escape(highest_first)} or later</div>\n'
+        f'    <div class="alm-compat-banner__text">{html.escape(requirement_text + unavailable_text)} '
+        f'<a href="{link_href}">See version support</a>.</div>\n'
+        "  </div>\n"
+        "</div>\n"
+    )
+
+
+def inject_banner(text: str, banner: str) -> str:
+    if not banner:
+        return text
+    if text.startswith("---\n"):
+        end = text.find("\n---\n", 4)
+        if end != -1:
+            return text[: end + 5] + "\n" + banner + "\n" + text[end + 5 :]
+    return banner + "\n" + text
+
+
+def first_heading(path: Path) -> str:
+    try:
+        with path.open("r", encoding="utf-8-sig") as handle:
+            for line in handle:
+                if line.startswith("# "):
+                    return line[2:].strip()
+    except OSError:
+        pass
+    return path.stem.replace("-", " ").title()
+
+
+def nav_builder(staged_docs: Path):
+    files = {
+        rel
+        for path in staged_docs.rglob("*.md")
+        for rel in [path.relative_to(staged_docs).as_posix()]
+        if rel not in {"index.md", "compatibility.md"} and path.name != "AGENTS.md"
+    }
+    titles = {rel: first_heading(staged_docs / rel) for rel in files}
+    used: set[str] = set()
+
+    def page_link(rel_path: str) -> dict[str, str]:
+        if rel_path not in files:
+            return {}
+        used.add(rel_path)
+        return {titles[rel_path]: rel_path}
+
+    def pages(*rel_paths: str) -> list[dict[str, str]]:
+        results: list[dict[str, str]] = []
+        for rel_path in rel_paths:
+            link = page_link(rel_path)
+            if link:
+                results.append(link)
+        return results
+
+    def group(label: str, *items: Any) -> dict[str, Any]:
+        children: list[Any] = []
+        for item in items:
+            if not item:
+                continue
+            if isinstance(item, list):
+                children.extend(entry for entry in item if entry)
+            else:
+                children.append(item)
+        return {label: children} if children else {}
+
+    return files, used, page_link, pages, group
+
+
+def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    getting_started = group(
+        "Getting started",
+        pages("getting-started/quickstart-github.md", "getting-started/quickstart-azdo.md"),
+        group(
+            "Concepts",
+            pages(
+                "concepts/application-repository.md",
+                "concepts/glossary.md",
+                "concepts/responsibilities.md",
+            ),
+        ),
+    )
+    if getting_started:
+        nav.append(getting_started)
+    if (staged_docs / "compatibility.md").exists():
+        nav.append({"Version support": "compatibility.md"})
+    setup = group(
+        "Setup",
+        group(
+            "Setup options",
+            pages(
+                "setup/automated-setup.md",
+                "setup/console-setup.md",
+                "setup/alternative-launch-options.md",
+                "setup/launcher-integration.md",
+                "setup/apply-committed-config.md",
+                "setup/shared-repository-updates.md",
+            ),
+        ),
+        group(
+            "GitHub Actions",
+            pages("setup/github-setup.md", "setup/github-manual-setup.md", "setup/github-variables.md"),
+        ),
+        group(
+            "Azure DevOps",
+            pages(
+                "setup/azdo-automated-setup.md",
+                "setup/azdo-manual-setup.md",
+                "setup/azdo-organisation-requirements.md",
+            ),
+        ),
+        group(
+            "Authentication and providers",
+            pages("setup/authentication-options.md", "setup/provider-limitations.md"),
+        ),
+        group(
+            "Solutions and data",
+            pages(
+                "setup/solutions-and-solution-checker.md",
+                "setup/component-mappings.md",
+                "setup/data-configuration.md",
+                "setup/d365-apps.md",
+                "setup/classic-power-pages.md",
+                "setup/sharepoint-pnp.md",
+            ),
+        ),
+        group(
+            "Delivery and runtime",
+            pages(
+                "setup/assets-and-hooks.md",
+                "setup/infrastructure-modules.md",
+                "setup/dataverse-runtime-values.md",
+                "setup/configuration-settings.md",
+                "setup/security-assignments.md",
+                "setup/runtime-dependencies.md",
+                "setup/build-export-tuning.md",
+                "setup/advanced-settings.md",
+            ),
+        ),
+    )
+    if setup:
+        nav.append(setup)
+    usage = group(
+        "Usage",
+        group(
+            "Core workflow",
+            pages(
+                "usage/exporting-changes.md",
+                "usage/building-releases.md",
+                "usage/deploying.md",
+                "usage/importing-changes.md",
+                "usage/branching-strategies.md",
+            ),
+        ),
+        group(
+            "Features",
+            pages(
+                "usage/adding-dataverse-components.md",
+                "usage/adding-azure-resources.md",
+                "usage/versioning-configuration-data.md",
+                "usage/writing-hooks.md",
+                "usage/managed-identities.md",
+                "usage/security-assignments.md",
+            ),
+        ),
+        group("Upgrading", pages("usage/updating.md", "usage/upgrade-notes.md")),
+    )
+    if usage:
+        nav.append(usage)
+    cli = group(
+        "CLI",
+        pages("cli/overview.md", "cli/agents.md"),
+        group(
+            "Session and setup",
+            pages(
+                "cli/setup.md",
+                "cli/version.md",
+                "cli/help.md",
+                "cli/schema.md",
+                "cli/completion.md",
+                "cli/target.md",
+                "cli/context.md",
+                "cli/auth.md",
+                "cli/doctor.md",
+            ),
+        ),
+        group(
+            "Repository",
+            pages("cli/repo.md", "cli/provider.md", "cli/shared.md", "cli/publication.md", "cli/cloud.md"),
+        ),
+        group(
+            "Configuration",
+            pages(
+                "cli/branch.md",
+                "cli/environment.md",
+                "cli/identity.md",
+                "cli/value.md",
+                "cli/solution.md",
+                "cli/solution-check.md",
+                "cli/d365-app.md",
+                "cli/classic-pages.md",
+                "cli/data.md",
+                "cli/asset.md",
+                "cli/hook.md",
+                "cli/sharepoint.md",
+                "cli/infrastructure-module.md",
+                "cli/setting.md",
+                "cli/runner.md",
+                "cli/tuning.md",
+                "cli/runtime.md",
+                "cli/deployment.md",
+                "cli/config.md",
+            ),
+        ),
+        group("Lifecycle", pages("cli/change-set.md", "cli/plan.md", "cli/apply.md", "cli/result.md")),
+        group(
+            "Operations",
+            pages(
+                "cli/generate.md",
+                "cli/export.md",
+                "cli/build.md",
+                "cli/compare.md",
+                "cli/deploy.md",
+                "cli/run.md",
+                "cli/approval.md",
+                "cli/dashboard.md",
+            ),
+        ),
+    )
+    if cli:
+        nav.append(cli)
+    reference = group(
+        "Reference",
+        pages(
+            "config/alm-config.md",
+            "config/pipelines.md",
+            "config/git-tags.md",
+            "config/github-secrets.md",
+            "config/azdo-environment-service-connection.md",
+            "config/azdo-environment-variable-group.md",
+            "config/example-hooks/data-import-export.md",
+        ),
+    )
+    if reference:
+        nav.append(reference)
+    help_group = group("Help", pages("faqs.md", "usage/troubleshooting.md"))
+    if help_group:
+        nav.append(help_group)
+    maintainers = group(
+        "Maintainers",
+        pages("maintainers.md"),
+        group(
+            "Development",
+            pages(
+                "development/powershell.md",
+                "development/setup-e2e.md",
+                "development/platform-cli-plan.md",
+            ),
+        ),
+    )
+    if maintainers:
+        nav.append(maintainers)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{titles[rel]: rel} for rel in leftovers]})
+    return nav
+
+
+def build_powershell_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    getting_started = group(
+        "Getting started",
+        pages(
+            "getting-started/index.md",
+            "getting-started/installation.md",
+            "getting-started/quickstart.md",
+            "getting-started/authentication.md",
+            "getting-started/module-compatibility.md",
+        ),
+    )
+    if getting_started:
+        nav.append(getting_started)
+    core_concepts = group(
+        "Core concepts",
+        pages(
+            "core-concepts/index.md",
+            "core-concepts/connections.md",
+            "core-concepts/querying.md",
+            "core-concepts/creating-updating.md",
+            "core-concepts/deleting.md",
+            "core-concepts/file-attachments.md",
+            "core-concepts/web-resources.md",
+            "core-concepts/metadata.md",
+            "core-concepts/table-icons.md",
+            "core-concepts/organization-settings.md",
+            "core-concepts/form-management.md",
+            "core-concepts/view-management.md",
+            "core-concepts/canvas-app-management.md",
+            "core-concepts/app-module-management.md",
+            "core-concepts/app-module-component-management.md",
+            "core-concepts/solution-management.md",
+            "core-concepts/solution-component-management.md",
+            "core-concepts/dependency-management.md",
+            "core-concepts/plugin-management.md",
+            "core-concepts/record-access-management.md",
+            "core-concepts/environment-variables-connection-references.md",
+            "core-concepts/error-handling.md",
+            "core-concepts/dataverse-sdk-assembly-isolation.md",
+        ),
+    )
+    if core_concepts:
+        nav.append(core_concepts)
+    use_cases = group(
+        "Use cases",
+        pages(
+            "use-cases/index.md",
+            "use-cases/ci-cd-pipelines.md",
+            "use-cases/data-export.md",
+            "use-cases/data-import.md",
+            "use-cases/mass-updates.md",
+            "use-cases/source-control.md",
+        ),
+    )
+    if use_cases:
+        nav.append(use_cases)
+    advanced = group(
+        "Advanced",
+        pages("advanced/index.md", "advanced/parallelization.md"),
+    )
+    if advanced:
+        nav.append(advanced)
+    reference = group("Reference", pages("Metadata-CRUD-Examples.md"))
+    if reference:
+        nav.append(reference)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{titles[rel]: rel} for rel in leftovers]})
+    return nav
+
+
+def site_root_relative(project: dict[str, Any]) -> str:
+    depth = 1 + (len(str(project["prefix"]).split("/")) if project.get("prefix") else 0)
+    return "/".join([".."] * depth)
+
+
+def build_site(args: argparse.Namespace) -> None:
+    project_id = args.project
+    project = PROJECTS[project_id]
+    site_root = Path(args.site_root).resolve() if args.site_root else SITE_ROOT
+    source_root = Path(args.source_root).resolve()
+    catalog_root = Path(args.catalog_root).resolve() if args.catalog_root else source_root
+    output_dir = Path(args.output_dir).resolve()
+    version = args.version
+    ref = args.ref or ("main" if version == "latest" else version)
+    repository = args.repository or str(project["repository"])
+    prefix = str(project["prefix"])
+    project_base = f"{prefix}/" if prefix else ""
+    site_url = args.site_url or f"https://alm4dataverse.github.io/{project_base}{version}/"
+    project_dir = site_root / "projects" / project_id
+    project_docs_path = str(project["docs_path"])
+
+    temp_dir = Path(tempfile.mkdtemp(prefix="alm4docs-"))
+    try:
+        compatibility: dict[str, Any] | None = None
+        compatibility_map: dict[str, list[str]] = {}
+        if project["has_compatibility"]:
+            compatibility_output = Path(args.compatibility_json) if args.compatibility_json else temp_dir / "compatibility.json"
+            if not args.compatibility_json:
+                export_compatibility(site_root, catalog_root, compatibility_output)
+            compatibility = read_json(compatibility_output)
+            compatibility_map = read_json(project_dir / "compatibility-map.json").get("pages", {})
+
+        template_index = (project_dir / "templates/index.md").read_text(encoding="utf-8")
+        template_compatibility = (
+            (project_dir / "templates/compatibility.md").read_text(encoding="utf-8")
+            if project["has_compatibility"]
+            else ""
+        )
+
+        staged_docs = temp_dir / "docs"
+        shutil.copytree(source_root / project_docs_path, staged_docs)
+
+        if project_id == "powershell":
+            # Section README pages become folder index pages; the root README is
+            # replaced by the project landing template below.
+            root_readme = staged_docs / "README.md"
+            if root_readme.exists():
+                root_readme.unlink()
+            for readme in list(staged_docs.rglob("README.md")):
+                readme.rename(readme.with_name("index.md"))
+            for readme in list(staged_docs.rglob("readme.md")):
+                readme.rename(readme.with_name("index.md"))
+
+        assets_dir = staged_docs / "assets"
+        shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
+        (assets_dir / "images").mkdir(parents=True, exist_ok=True)
+        logo_source = source_root / "logo.png"
+        if logo_source.exists():
+            shutil.copy2(logo_source, assets_dir / "images/logo.png")
+        favicon_name = "assets/images/favicon.svg"
+        if project_id == "powershell" and (source_root / "icon_32.png").exists():
+            shutil.copy2(source_root / "icon_32.png", assets_dir / "images/favicon.png")
+            favicon_name = "assets/images/favicon.png"
+        if compatibility is not None:
+            shutil.copy2(temp_dir / "compatibility.json", assets_dir / "compatibility.json")
+
+        (staged_docs / "index.md").write_text(template_index, encoding="utf-8", newline="\n")
+        if compatibility is not None:
+            (staged_docs / "compatibility.md").write_text(
+                generate_compatibility_page(
+                    compatibility,
+                    template_compatibility,
+                    repository,
+                    ref,
+                    (source_root / "setup/common/version-profiles.ps1").is_file(),
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+
+        for markdown_path in sorted(staged_docs.rglob("*.md")):
+            rel_path = markdown_path.relative_to(staged_docs).as_posix()
+            if rel_path in {"index.md", "compatibility.md"}:
+                continue
+            original = markdown_path.read_text(encoding="utf-8-sig")
+            transformed = transform_markdown(original, rel_path, source_root, repository, ref)
+            if compatibility is not None:
+                page_capabilities = list(compatibility_map.get(rel_path, []))
+                depth = len(Path(rel_path).parts) - 1
+                banner = page_banner_html(page_capabilities, compatibility, "../" * depth)
+                transformed = inject_banner(transformed, banner)
+            markdown_path.write_text(transformed, encoding="utf-8", newline="\n")
+
+        nav = (
+            build_alm4dataverse_nav(staged_docs)
+            if project_id == "alm4dataverse"
+            else build_powershell_nav(staged_docs)
+        )
+        versions = prepare_versions(args.versions_file or None, version)
+        public_versions = [{"version": item["version"], "title": item["title"]} for item in versions]
+        public_profiles = (
+            [
+                {"id": str(profile["id"]), "title": project_title(profile)}
+                for profile in compatibility.get("profiles", [])
+            ]
+            if compatibility is not None
+            else []
+        )
+        public_projects = []
+        for pid in PROJECT_ORDER:
+            project_config = PROJECTS[pid]
+            stable_path = "/".join(filter(None, [str(project_config["prefix"]), "stable"])) + "/"
+            public_projects.append(
+                {
+                    "id": pid,
+                    "title": str(project_config["switcher_title"]),
+                    "stable_path": stable_path,
+                }
+            )
+
+        import yaml
+
+        config = yaml.safe_load((site_root / "mkdocs.yml").read_text(encoding="utf-8"))
+        config["site_name"] = str(project["site_name"])
+        config["site_dir"] = str(output_dir)
+        config["docs_dir"] = str(staged_docs)
+        config["site_url"] = site_url.rstrip("/") + "/"
+        config["repo_url"] = f"https://github.com/{repository}"
+        config["repo_name"] = repository
+        config["edit_uri"] = f"edit/{ref}/{project_docs_path}/"
+        config["nav"] = nav
+        config["theme"]["custom_dir"] = str(site_root / "overrides")
+        config["theme"]["logo"] = "assets/images/logo.png"
+        config["theme"]["favicon"] = favicon_name
+        config["extra"] = {
+            "current_version": args.selector_version or version,
+            "versions": public_versions,
+            "profiles": public_profiles,
+            "projects": public_projects,
+            "current_project": project_id,
+            "site_root_relative": site_root_relative(project),
+        }
+        config_path = temp_dir / "mkdocs.yml"
+        config_path.write_text(
+            yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
+            encoding="utf-8",
+            newline="\n",
+        )
+
+        if output_dir.exists():
+            shutil.rmtree(output_dir)
+        output_dir.parent.mkdir(parents=True, exist_ok=True)
+        env = os.environ.copy()
+        env["PYTHONUTF8"] = "1"
+        result = run(
+            [sys.executable, "-m", "mkdocs", "build", "--clean", "-f", str(config_path), "-d", str(output_dir)],
+            cwd=temp_dir,
+            env=env,
+            check=False,
+        )
+        warnings = [line for line in (result.stdout + "\n" + result.stderr).splitlines() if "WARNING" in line or "ERROR" in line]
+        for warning in warnings:
+            print(warning, file=sys.stderr)
+        if result.returncode != 0:
+            raise RuntimeError("MkDocs build failed.\n" + result.stdout + "\n" + result.stderr)
+        print(
+            f"Built {project_id} documentation '{version}' into {output_dir} "
+            f"({len(nav)} navigation sections, {len(warnings)} warnings)."
+        )
+        if args.keep_work_dir:
+            print(f"Staging workspace kept at {temp_dir}")
+    finally:
+        if not args.keep_work_dir:
+            shutil.rmtree(temp_dir, ignore_errors=True)
+
+
+def redirect_html(target: str, title: str = "ALM4Dataverse documentation") -> str:
+    return (
+        "<!doctype html>\n"
+        '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        f"<title>{html.escape(title)}</title>\n"
+        f'<meta http-equiv="refresh" content="0; url={html.escape(target)}">\n'
+        f'<link rel="canonical" href="{html.escape(target)}">\n'
+        "</head>\n<body>\n"
+        f'<p>Redirecting to <a href="{html.escape(target)}">{html.escape(title)}</a>.</p>\n'
+        "</body>\n</html>\n"
+    )
+
+
+def assemble_site(args: argparse.Namespace) -> None:
+    versions_dir = Path(args.versions_dir).resolve()
+    manifests_dir = Path(args.manifests_dir).resolve()
+    output_dir = Path(args.output_dir).resolve()
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    copied: list[str] = []
+    project_versions: dict[str, Any] = {}
+    for project_id in PROJECT_ORDER:
+        project = PROJECTS[project_id]
+        manifest_path = manifests_dir / f"{project_id}.json"
+        if not manifest_path.exists():
+            if args.allow_missing:
+                continue
+            raise RuntimeError(f"Documentation manifest not found: {manifest_path}")
+        manifest = read_json(manifest_path)
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix if prefix else output_dir
+        prefix_dir.mkdir(parents=True, exist_ok=True)
+        project_source_dir = versions_dir / project_id
+
+        for item in manifest.get("builds", []):
+            version = str(item["version"])
+            source = project_source_dir / version
+            if not source.exists():
+                if args.allow_missing:
+                    continue
+                raise RuntimeError(f"Built documentation directory not found: {source}")
+            destination = prefix_dir / version
+            if not destination.exists():
+                shutil.copytree(source, destination)
+            copied.append(f"{prefix}{version}")
+        stable_version = manifest.get("stable")
+        if stable_version:
+            stable_source = project_source_dir / str(stable_version)
+            if not stable_source.exists():
+                if not args.allow_missing:
+                    raise RuntimeError(f"Built stable documentation directory not found: {stable_source}")
+            elif not (prefix_dir / "stable").exists():
+                shutil.copytree(stable_source, prefix_dir / "stable")
+                copied.append(f"{prefix}stable")
+        project_versions[project_id] = {
+            "stable": stable_version,
+            "versions": manifest.get("selector", []),
+        }
+
+    if not copied:
+        raise RuntimeError("No built documentation versions were found.")
+
+    write_json(output_dir / "versions.json", {"projects": project_versions})
+    (output_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    default_version = "stable" if (output_dir / "stable").exists() else copied[0]
+    root_redirect = redirect_html(f"./{default_version}/")
+    (output_dir / "index.html").write_text(root_redirect, encoding="utf-8", newline="\n")
+
+    unversioned = 0
+    for project_id in PROJECT_ORDER:
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix if prefix else output_dir
+        stable_dir = prefix_dir / "stable"
+        if not stable_dir.exists():
+            continue
+        for stable_index in sorted(stable_dir.rglob("index.html")):
+            relative = stable_index.relative_to(stable_dir)
+            destination = prefix_dir / relative
+            if destination.exists():
+                continue
+            target_path = (stable_dir / relative).parent
+            relative_url = os.path.relpath(target_path, destination.parent).replace("\\", "/") + "/"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(
+                redirect_html(relative_url, title=str(project["site_name"]) + " documentation (stable)"),
+                encoding="utf-8",
+                newline="\n",
+            )
+            unversioned += 1
+
+    print(
+        f"Assembled {len(copied)} documentation versions into {output_dir} "
+        f"(default redirect: {default_version}, {unversioned} unversioned fallback pages)."
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    versions_parser = subparsers.add_parser("versions", help="List recent stable documentation versions as JSON.")
+    versions_parser.add_argument("--project", choices=PROJECT_ORDER, required=True)
+    versions_parser.add_argument("--source-repo", required=True, help="Git URL or local checkout of the documentation source repository.")
+    versions_parser.add_argument("--limit", type=int, default=10)
+    versions_parser.add_argument("--output")
+
+    build_parser = subparsers.add_parser("build", help="Build one project documentation version.")
+    build_parser.add_argument("--project", choices=PROJECT_ORDER, required=True)
+    build_parser.add_argument("--source-root", required=True)
+    build_parser.add_argument("--catalog-root", default="")
+    build_parser.add_argument("--site-root", default=str(SITE_ROOT))
+    build_parser.add_argument("--output-dir", required=True)
+    build_parser.add_argument("--version", default="latest")
+    build_parser.add_argument("--selector-version", default="")
+    build_parser.add_argument("--ref", default="")
+    build_parser.add_argument("--repository", default="")
+    build_parser.add_argument("--site-url", default="")
+    build_parser.add_argument("--versions-file", default="")
+    build_parser.add_argument("--compatibility-json", default="")
+    build_parser.add_argument("--keep-work-dir", action="store_true")
+
+    assemble_parser = subparsers.add_parser("assemble", help="Assemble built project versions into one Pages site.")
+    assemble_parser.add_argument("--versions-dir", required=True)
+    assemble_parser.add_argument("--manifests-dir", required=True)
+    assemble_parser.add_argument("--output-dir", required=True)
+    assemble_parser.add_argument("--allow-missing", action="store_true")
+
+    args = parser.parse_args(argv)
+    if args.command == "versions":
+        manifest = build_versions_manifest(args.project, args.source_repo, args.limit)
+        if args.output:
+            write_json(Path(args.output), manifest)
+        else:
+            print(json.dumps(manifest))
+        return 0
+    if args.command == "build":
+        build_site(args)
+        return 0
+    if args.command == "assemble":
+        assemble_site(args)
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,272 @@
+/* ALM4Dataverse docs behavior: version/profile selectors and compatibility badges. */
+(function () {
+  'use strict';
+
+  var storageKey = 'alm4d-docs-profile';
+  var scriptUrl = document.currentScript && document.currentScript.src
+    ? document.currentScript.src
+    : window.location.href;
+  var compatibilityUrl = new URL('../compatibility.json', scriptUrl).href;
+
+  function initVersionSelector() {
+    var select = document.getElementById('alm-version-select');
+    if (!select) {
+      return;
+    }
+    select.addEventListener('change', function () {
+      if (select.value) {
+        window.location.href = select.value;
+      }
+    });
+  }
+
+  function initProjectSelector() {
+    var select = document.getElementById('alm-project-select');
+    if (!select) {
+      return;
+    }
+    select.addEventListener('change', function () {
+      if (select.value) {
+        window.location.href = select.value;
+      }
+    });
+  }
+
+  function getProfile(compatibility, profileId) {
+    if (!compatibility || !Array.isArray(compatibility.profiles)) {
+      return null;
+    }
+    return compatibility.profiles.find(function (profile) {
+      return profile.id === profileId;
+    }) || null;
+  }
+
+  function capabilityLabel(compatibility, capabilityId) {
+    var capability = (compatibility.capabilities || []).find(function (item) {
+      return item.id === capabilityId;
+    });
+    return capability ? capability.label : capabilityId;
+  }
+
+  function joinLabels(labels) {
+    if (labels.length === 0) {
+      return '';
+    }
+    if (labels.length === 1) {
+      return labels[0];
+    }
+    if (labels.length === 2) {
+      return labels[0] + ' and ' + labels[1];
+    }
+    return labels.slice(0, -1).join(', ') + ' and ' + labels[labels.length - 1];
+  }
+
+  function applyProfile(compatibility, profileId) {
+    var profile = getProfile(compatibility, profileId);
+    var profileSelect = document.getElementById('alm-profile-select');
+    if (profileSelect && profileSelect.value !== (profileId || '')) {
+      profileSelect.value = profileId || '';
+    }
+
+    var note = document.getElementById('alm-profile-note');
+    if (note) {
+      note.textContent = profile
+        ? 'Showing features for ALM4Dataverse ' + profile.label + '.'
+        : 'Showing all versions.';
+    }
+
+    document.querySelectorAll('.alm-range-table tr[data-capability]').forEach(function (row) {
+      var capabilityId = row.getAttribute('data-capability');
+      var status = row.querySelector('.alm-range-status');
+      if (!status) {
+        return;
+      }
+      if (!profile || !Array.isArray(profile.capabilities)) {
+        status.textContent = '\u2013';
+        status.className = 'alm-range-status';
+        return;
+      }
+      var supported = profile.capabilities.indexOf(capabilityId) !== -1;
+      var capability = (compatibility.capabilities || []).find(function (item) {
+        return item.id === capabilityId;
+      });
+      if (supported) {
+        status.textContent = 'Available';
+        status.className = 'alm-range-status alm-range-status--ok';
+      } else {
+        status.textContent = capability && capability.firstSupported
+          ? 'Needs ' + capability.firstSupported + ' or later'
+          : 'Not available';
+        status.className = 'alm-range-status alm-range-status--blocked';
+      }
+    });
+
+    document.querySelectorAll('.alm-compat-banner').forEach(function (banner) {
+      var capabilities = (banner.getAttribute('data-capabilities') || '')
+        .split(',')
+        .map(function (item) { return item.trim(); })
+        .filter(Boolean);
+      var title = banner.querySelector('.alm-compat-banner__title');
+      var text = banner.querySelector('.alm-compat-banner__text');
+      if (!title || !text) {
+        return;
+      }
+      if (!banner.dataset.defaultTitle) {
+        banner.dataset.defaultTitle = title.textContent;
+        banner.dataset.defaultText = text.innerHTML;
+      }
+
+      banner.classList.remove('alm-compat-banner--ok', 'alm-compat-banner--blocked');
+
+      if (!profile) {
+        title.textContent = banner.dataset.defaultTitle;
+        text.innerHTML = banner.dataset.defaultText;
+        banner.querySelector('.alm-compat-banner__icon').textContent = 'i';
+        return;
+      }
+
+      if (!compatibility || !Array.isArray(profile.capabilities)) {
+        return;
+      }
+
+      var unsupported = capabilities.filter(function (capability) {
+        return profile.capabilities.indexOf(capability) === -1;
+      });
+      var labels = joinLabels(capabilities.map(function (capability) {
+        return capabilityLabel(compatibility, capability);
+      }));
+
+      if (unsupported.length === 0) {
+        banner.classList.add('alm-compat-banner--ok');
+        title.textContent = 'Available in ALM4Dataverse ' + profile.label;
+        text.innerHTML = 'This page covers ' + labels + ', which is available in this version. '
+          + '<a href="' + relativeCompatibilityLink(text) + '">See version support</a>.';
+        banner.querySelector('.alm-compat-banner__icon').textContent = '\u2713';
+        return;
+      }
+
+      var firstSupported = null;
+      unsupported.forEach(function (capabilityId) {
+        var capability = (compatibility.capabilities || []).find(function (item) {
+          return item.id === capabilityId;
+        });
+        if (capability && capability.firstSupported) {
+          if (!firstSupported || compareVersions(capability.firstSupported, firstSupported) > 0) {
+            firstSupported = capability.firstSupported;
+          }
+        }
+      });
+      banner.classList.add('alm-compat-banner--blocked');
+      title.textContent = 'Not available in ALM4Dataverse ' + profile.label;
+      text.innerHTML = 'Needs ALM4Dataverse ' + (firstSupported || 'a newer version')
+        + ' or later. <a href="' + relativeCompatibilityLink(text) + '">See version support</a>.';
+      banner.querySelector('.alm-compat-banner__icon').textContent = '!';
+    });
+  }
+
+  function relativeCompatibilityLink(textElement) {
+    var link = textElement.querySelector('a');
+    if (link) {
+      return link.getAttribute('href');
+    }
+    return '../compatibility/';
+  }
+
+  function compareVersions(a, b) {
+    var left = a.replace(/^v/, '').split('.').map(Number);
+    var right = b.replace(/^v/, '').split('.').map(Number);
+    var length = Math.max(left.length, right.length);
+    for (var index = 0; index < length; index += 1) {
+      var difference = (left[index] || 0) - (right[index] || 0);
+      if (difference !== 0) {
+        return difference;
+      }
+    }
+    return 0;
+  }
+
+  function initProfileSelector() {
+    var select = document.getElementById('alm-profile-select');
+    if (!select) {
+      return;
+    }
+
+    var saved = '';
+    try {
+      saved = window.localStorage.getItem(storageKey) || '';
+    } catch (error) {
+      saved = '';
+    }
+    if (saved) {
+      select.value = saved;
+    }
+
+    fetch(compatibilityUrl)
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error('Could not load compatibility data: ' + response.status);
+        }
+        return response.json();
+      })
+      .then(function (compatibility) {
+        applyProfile(compatibility, select.value);
+        select.addEventListener('change', function () {
+          var profileId = select.value;
+          try {
+            if (profileId) {
+              window.localStorage.setItem(storageKey, profileId);
+            } else {
+              window.localStorage.removeItem(storageKey);
+            }
+          } catch (error) {
+            /* Storage can be unavailable in restricted browser contexts. */
+          }
+          applyProfile(compatibility, profileId);
+        });
+      })
+      .catch(function () {
+        /* The static banners remain useful when compatibility data cannot be loaded. */
+      });
+  }
+
+  function initMermaid() {
+    var diagrams = document.querySelectorAll('.mermaid');
+    if (!diagrams.length) {
+      return;
+    }
+    import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs')
+      .then(function (module) {
+        var mermaid = module.default;
+        var dark = document.documentElement.getAttribute('data-md-color-scheme') === 'slate'
+          || document.body.getAttribute('data-md-color-scheme') === 'slate';
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: dark ? 'dark' : 'base',
+          themeVariables: {
+            primaryColor: '#e6faf2',
+            primaryTextColor: '#102a23',
+            primaryBorderColor: '#1d9a6c',
+            lineColor: '#147a58'
+          }
+        });
+        mermaid.run({ nodes: diagrams });
+      })
+      .catch(function () {
+        /* Leave the diagram source readable if the CDN is unavailable. */
+      });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      initProjectSelector();
+      initVersionSelector();
+      initProfileSelector();
+      initMermaid();
+    });
+  } else {
+    initProjectSelector();
+    initVersionSelector();
+    initProfileSelector();
+    initMermaid();
+  }
+})();

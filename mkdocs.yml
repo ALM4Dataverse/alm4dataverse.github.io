@@ -1,0 +1,66 @@
+site_name: ALM4Dataverse
+site_description: Source-controlled application lifecycle management for Microsoft Dataverse with Azure DevOps or GitHub Actions.
+site_url: https://alm4dataverse.github.io/alm4dataverse/
+repo_url: https://github.com/ALM4Dataverse/ALM4Dataverse
+repo_name: ALM4Dataverse/ALM4Dataverse
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  font: false
+  logo: assets/images/logo.png
+  favicon: assets/images/favicon.svg
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - content.tooltips
+  palette:
+    - scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - assets/stylesheets/brand.css
+
+extra_javascript:
+  - assets/javascripts/site.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+plugins:
+  - search

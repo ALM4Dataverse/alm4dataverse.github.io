@@ -1,0 +1,70 @@
+# ALM4Dataverse documentation site
+
+This repository builds and publishes the documentation site at
+[alm4dataverse.github.io](https://alm4dataverse.github.io/). It contains only the shared
+site theme and build tooling. Product documentation stays in its source repository:
+
+| Project | Source repository | Published path |
+| --- | --- | --- |
+| ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
+| Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
+
+## How publishing works
+
+The [Publish Documentation workflow](.github/workflows/publish.yml) runs on pushes to
+`main`, on a schedule four times a day, and on manual dispatch. It polls the public
+source repositories for recent stable tags, builds each version in a matrix, and
+assembles one GitHub Pages artifact.
+
+For each project:
+
+- `/stable/` is the latest stable release.
+- `/latest/` is the `main` documentation preview.
+- `/vX.Y.Z/` is an immutable release path for recent tags.
+- `/` for ALM4Dataverse (and `/powershell/` for the module) redirects to that project's
+  `/stable/` path.
+- Unversioned documentation URLs redirect to the matching `/stable/` page.
+- Links between documentation pages stay in the selected version. Source links point to
+  the matching release tag.
+
+The ALM4Dataverse project also exports compatibility information from
+`setup/common/version-profiles.ps1`. Its feature pages show the versions that support a
+feature, and the header **Your version** selector compares a selected ALM4Dataverse
+version with those ranges. The PowerShell module documentation has its own **Docs**
+version selector but no compatibility selector.
+
+## Local preview
+
+From PowerShell 7.2 or newer (or a shell with Python 3 and Git):
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe scripts/build.py versions --project alm4dataverse --source-repo https://github.com/alm4dataverse/alm4dataverse.git --limit 10 --output artifacts/manifests/alm4dataverse.json
+.venv/Scripts/python.exe scripts/build.py versions --project powershell --source-repo https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell.git --limit 10 --output artifacts/manifests/powershell.json
+```
+
+Build one version from a local source checkout:
+
+```powershell
+.venv/Scripts/python.exe scripts/build.py build `
+  --project alm4dataverse `
+  --source-root ..\alm4dataverse `
+  --catalog-root ..\alm4dataverse `
+  --output-dir artifacts/build/alm4dataverse/latest `
+  --version latest `
+  --selector-version latest `
+  --ref main `
+  --versions-file artifacts/manifests/alm4dataverse.json `
+  --site-url http://localhost:8000/latest/
+```
+
+Use `--project powershell` with the module checkout for the module section. Then
+assemble the built versions with `scripts/build.py assemble --versions-dir
+artifacts/build --manifests-dir artifacts/manifests --output-dir artifacts/site
+--allow-missing` and serve `artifacts/site` with a static file server.
+
+## Repository settings
+
+Enable GitHub Pages with **GitHub Actions** as the source in this repository's settings.
+The workflow requires `contents: read`, `pages: write` and `id-token: write`.

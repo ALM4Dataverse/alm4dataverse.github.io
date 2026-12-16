@@ -1,0 +1,71 @@
+name: Validate Documentation Site
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout docs site tooling
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Checkout ALM4Dataverse documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/alm4dataverse
+          ref: main
+          path: source-alm4dataverse
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout PowerShell module documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
+          ref: main
+          path: source-powershell
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install documentation site dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Build site smoke check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/build.py build \
+            --project alm4dataverse \
+            --source-root source-alm4dataverse \
+            --catalog-root source-alm4dataverse \
+            --output-dir build/alm4dataverse/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/latest/
+          python scripts/build.py build \
+            --project powershell \
+            --source-root source-powershell \
+            --output-dir build/powershell/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/powershell/latest/
+          test -f build/alm4dataverse/latest/index.html
+          test -f build/alm4dataverse/latest/compatibility/index.html
+          test -f build/powershell/latest/index.html
