@@ -18,9 +18,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import date
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
+
+DEFAULT_SITE_URL = "https://alm4dataverse.github.io/"
+DEFAULT_SOCIAL_IMAGE_URL = "https://alm4dataverse.github.io/stable/assets/images/logo.png"
 
 SITE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ORDER = [
@@ -42,6 +46,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "tag_pattern": r"^v\d+\.\d+\.\d+(?:\.\d+)?$",
         "has_compatibility": True,
         "logo_path": "logo.png",
+        "seo_title": "ALM4Dataverse documentation - Dataverse ALM with GitHub Actions or Azure DevOps",
+        "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.",
+        "seo_operating_system": "Windows, Linux, macOS",
     },
     "powershell": {
         "id": "powershell",
@@ -56,6 +63,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "favicon_path": "icon_32.png",
         "rename_readmes": True,
         "root_readme_page": None,
+        "seo_title": "Dataverse PowerShell documentation - Automate Microsoft Dataverse",
+        "seo_description": "A PowerShell module for connecting to Microsoft Dataverse to query and update data, solutions and customizations.",
+        "seo_operating_system": "Windows, Linux, macOS",
     },
     "migration4dataverse": {
         "id": "migration4dataverse",
@@ -69,6 +79,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "logo_path": "assets/logo.png",
         "rename_readmes": True,
         "root_readme_page": "overview.md",
+        "seo_title": "Migration4Dataverse documentation - Migrate data to Microsoft Dataverse",
+        "seo_description": "A flexible, fast migration engine optimized for Microsoft Dataverse.",
+        "seo_operating_system": "Windows, Linux, macOS",
     },
     "azdo-extensions": {
         "id": "azdo-extensions",
@@ -81,6 +94,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "has_compatibility": False,
         "logo_path": "images/extension-icon.png",
         "favicon_path": "images/extension-icon.png",
+        "seo_title": "Azure DevOps Extensions for ALM4Dataverse",
+        "seo_description": "Azure DevOps tasks for ALM4Dataverse with modern authentication support and Azure SDK integration.",
+        "seo_operating_system": "Web",
     },
     "alm4dataverse-toolbox": {
         "id": "alm4dataverse-toolbox",
@@ -96,6 +112,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "has_compatibility": False,
         "logo_path": "docs/images/xrmtoolbox-icon.png",
         "favicon_path": "docs/images/xrmtoolbox-icon.png",
+        "seo_title": "ALM4Dataverse Setup and Dashboard - Power Platform ToolBox and XrmToolBox",
+        "seo_description": "Set up ALM4Dataverse projects and open their project dashboard inside Power Platform ToolBox or XrmToolBox.",
+        "seo_operating_system": "Windows",
     },
     "powershell-toolbox": {
         "id": "powershell-toolbox",
@@ -109,6 +128,9 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "tag_pattern": r"^v\d+\.\d+\.\d+$",
         "has_compatibility": False,
         "logo_path": "pptb/powershell-workspace/public/icon/module.svg",
+        "seo_title": "Dataverse PowerShell ToolBox Plugins",
+        "seo_description": "Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox or XrmToolBox on Windows.",
+        "seo_operating_system": "Windows",
     },
 }
 ALERT_TYPES = {
@@ -699,6 +721,175 @@ def first_heading(path: Path) -> str:
     except OSError:
         pass
     return path.stem.replace("-", " ").title()
+
+
+def split_frontmatter(text: str) -> tuple[str, str]:
+    match = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.DOTALL)
+    if not match:
+        return "", text
+    return match.group(1), text[match.end() :]
+
+
+def strip_markdown_for_description(text: str) -> str:
+    code_spans: list[str] = []
+
+    def save_code(match: re.Match[str]) -> str:
+        code_spans.append(match.group(1))
+        return f"\x00ALMCODE{len(code_spans) - 1}\x00"
+
+    text = re.sub(r"<!--.*?-->", " ", text, flags=re.DOTALL)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\[[^\]]*\]", r"\1", text)
+    text = re.sub(r"<((?:https?://|mailto:)[^>]+)>", r"\1", text)
+    text = re.sub(r"`([^`]+)`", save_code, text)
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"__(.+?)__", r"\1", text)
+    text = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"\1", text)
+    text = re.sub(r"</?[A-Za-z][^>]*>", " ", text)
+    text = re.sub(r"\\([\\`*{}\[\]()#+\-.!_>])", r"\1", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    for index, code in enumerate(code_spans):
+        text = text.replace(f"\x00ALMCODE{index}\x00", code)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def truncate_description(text: str, max_length: int = 155) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return ""
+    if len(text) > max_length:
+        shortened = text[: max_length - 3].rstrip()
+        if " " in shortened:
+            shortened = shortened.rsplit(" ", 1)[0]
+        shortened = shortened.rstrip(" ,;:.-")
+        return shortened + "..."
+    if re.search(r"[.!?]$", text):
+        return text
+    return text.rstrip(" ,;:-") + "."
+
+
+def derive_description(markdown: str, title: str, fallback: str, max_length: int = 155) -> str:
+    _, body = split_frontmatter(markdown)
+    lines = body.splitlines()
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    html_close_tag = ""
+    paragraph: list[str] = []
+    for line in lines:
+        stripped = line.strip()
+        if html_close_tag:
+            if f"</{html_close_tag}>" in stripped.lower():
+                html_close_tag = ""
+            continue
+        fence_match = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if fence_match:
+            marker = fence_match.group(1)
+            if in_fence:
+                if stripped.startswith(fence_char * fence_len):
+                    in_fence = False
+                continue
+            if paragraph:
+                break
+            in_fence = True
+            fence_char = marker[0]
+            fence_len = len(marker)
+            continue
+        if in_fence:
+            continue
+        if stripped.startswith("<"):
+            tag_match = re.match(r"^<([A-Za-z][A-Za-z0-9]*)\b", stripped)
+            if tag_match:
+                tag = tag_match.group(1).lower()
+                if f"</{tag}>" not in stripped.lower() and not stripped.endswith("/>"):
+                    if paragraph:
+                        break
+                    html_close_tag = tag
+            if paragraph:
+                break
+            continue
+        if not paragraph:
+            if not stripped:
+                continue
+            if stripped.startswith(("#", "!", "|", ">", "{{")):
+                continue
+            if stripped in {"---", "***", "___"}:
+                continue
+            if re.match(r"^([-*+]|\d+\.)\s+", stripped):
+                continue
+            paragraph.append(stripped)
+        else:
+            if not stripped:
+                break
+            if stripped.startswith(("#", "|", ">", "```", "~~~", "{{")):
+                break
+            if re.match(r"^([-*+]|\d+\.)\s+", stripped):
+                break
+            paragraph.append(stripped)
+    candidate = strip_markdown_for_description(" ".join(paragraph))
+    clean_title = strip_markdown_for_description(title) or "Documentation"
+    if len(candidate) < 25:
+        candidate = f"{clean_title}: {candidate or fallback}"
+    return truncate_description(candidate, max_length)
+
+
+def set_frontmatter_description(text: str, description: str) -> str:
+    value = json.dumps(description, ensure_ascii=False)
+    match = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.DOTALL)
+    if match:
+        frontmatter = match.group(1).rstrip("\n")
+        rest = text[match.end() :]
+        prefix = f"---\n{frontmatter}\ndescription: {value}\n---\n"
+        if rest and not rest.startswith("\n"):
+            rest = "\n" + rest
+        return prefix + rest
+    return f"---\ndescription: {value}\n---\n\n{text.lstrip(chr(10))}"
+
+
+def existing_frontmatter_description(frontmatter: str) -> str:
+    match = re.search(r"(?m)^description\s*:\s*(.*?)\s*$", frontmatter)
+    if not match:
+        return ""
+    raw = match.group(1).strip()
+    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in {'"', "'"}:
+        try:
+            if raw[0] == '"':
+                return str(json.loads(raw))
+            return raw[1:-1].replace("''", "'")
+        except json.JSONDecodeError:
+            return raw[1:-1]
+    return raw
+
+
+def ensure_page_descriptions(staged_docs: Path, site_description: str) -> None:
+    used: set[str] = set()
+    markdown_files = sorted(staged_docs.rglob("*.md"))
+    for path in markdown_files:
+        text = path.read_text(encoding="utf-8-sig")
+        frontmatter, _ = split_frontmatter(text)
+        existing = existing_frontmatter_description(frontmatter)
+        if existing:
+            used.add(existing)
+    for path in markdown_files:
+        rel_path = path.relative_to(staged_docs).as_posix()
+        text = path.read_text(encoding="utf-8-sig")
+        frontmatter, _ = split_frontmatter(text)
+        if existing_frontmatter_description(frontmatter):
+            continue
+        title = first_heading(path)
+        description = derive_description(text, title, site_description)
+        if description in used:
+            description = truncate_description(f"{title}: {description}")
+        if description in used:
+            description = truncate_description(f"{title} ({rel_path}): {description}")
+        used.add(description)
+        path.write_text(
+            set_frontmatter_description(text, description),
+            encoding="utf-8",
+            newline="\n",
+        )
 
 
 def nav_builder(staged_docs: Path):
@@ -1466,6 +1657,8 @@ def build_site(args: argparse.Namespace) -> None:
                 )
             markdown_path.write_text(transformed, encoding="utf-8", newline="\n")
 
+        ensure_page_descriptions(staged_docs, str(project["seo_description"]))
+
         nav_builders = {
             "alm4dataverse": build_alm4dataverse_nav,
             "powershell": build_powershell_nav,
@@ -1481,6 +1674,8 @@ def build_site(args: argparse.Namespace) -> None:
         selector_version = args.selector_version or version
         newer_stable = None
         stable_version = str(version_manifest.get("stable") or "")
+        indexable_version = stable_version or "latest"
+        seo_indexable = version == indexable_version
         if (
             stable_version
             and selector_version not in {"stable", "latest"}
@@ -1525,6 +1720,7 @@ def build_site(args: argparse.Namespace) -> None:
 
         config = yaml.safe_load((site_root / "mkdocs.yml").read_text(encoding="utf-8"))
         config["site_name"] = str(project["site_name"])
+        config["site_description"] = str(project["seo_description"])
         config["site_dir"] = str(output_dir)
         config["docs_dir"] = str(staged_docs)
         config["site_url"] = site_url.rstrip("/") + "/"
@@ -1535,6 +1731,9 @@ def build_site(args: argparse.Namespace) -> None:
         config["theme"]["custom_dir"] = str(site_root / "overrides")
         config["theme"]["logo"] = logo_name
         config["theme"]["favicon"] = favicon_name
+        social_image_url = DEFAULT_SOCIAL_IMAGE_URL
+        if Path(logo_name).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+            social_image_url = f"{site_url.rstrip('/')}/{logo_name}"
         config["extra"] = {
             "current_version": selector_version,
             "viewed_version": version,
@@ -1545,6 +1744,12 @@ def build_site(args: argparse.Namespace) -> None:
             "projects": public_projects,
             "current_project": project_id,
             "site_root_relative": site_root_relative(project),
+            "home_title": str(project["seo_title"]),
+            "seo_operating_system": str(project["seo_operating_system"]),
+            "seo_indexable": seo_indexable,
+            "social_image_url": social_image_url,
+            "google_site_verification": os.environ.get("GOOGLE_SITE_VERIFICATION", "").strip(),
+            "bing_site_verification": os.environ.get("BING_SITE_VERIFICATION", "").strip(),
         }
         config_path = temp_dir / "mkdocs.yml"
         config_path.write_text(
@@ -1569,6 +1774,12 @@ def build_site(args: argparse.Namespace) -> None:
             print(warning, file=sys.stderr)
         if result.returncode != 0:
             raise RuntimeError("MkDocs build failed.\n" + result.stdout + "\n" + result.stderr)
+        # Each version build gets its own MkDocs sitemap. The assembled site publishes one
+        # canonical root sitemap that only lists the indexable documentation version.
+        for sitemap_name in ("sitemap.xml", "sitemap.xml.gz"):
+            sitemap_path = output_dir / sitemap_name
+            if sitemap_path.exists():
+                sitemap_path.unlink()
         print(
             f"Built {project_id} documentation '{version}' into {output_dir} "
             f"({len(nav)} navigation sections, {len(warnings)} warnings)."
@@ -1580,28 +1791,122 @@ def build_site(args: argparse.Namespace) -> None:
             shutil.rmtree(temp_dir, ignore_errors=True)
 
 
-def redirect_html(target: str, title: str = "ALM4Dataverse documentation") -> str:
+def site_page_url(site_url: str, relative_path: Path | str) -> str:
+    base = site_url.rstrip("/") + "/"
+    relative = str(relative_path).replace("\\", "/").strip("/")
+    if not relative or relative == ".":
+        return base
+    return f"{base}{relative}/"
+
+
+def redirect_html(target: str, canonical: str, title: str = "ALM4Dataverse documentation") -> str:
     return (
         "<!doctype html>\n"
         '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         f"<title>{html.escape(title)}</title>\n"
+        '<meta name="robots" content="noindex, follow">\n'
         f'<meta http-equiv="refresh" content="0; url={html.escape(target)}">\n'
-        f'<link rel="canonical" href="{html.escape(target)}">\n'
+        f'<link rel="canonical" href="{html.escape(canonical)}">\n'
         "</head>\n<body>\n"
         f'<p>Redirecting to <a href="{html.escape(target)}">{html.escape(title)}</a>.</p>\n'
         "</body>\n</html>\n"
     )
 
 
+def not_found_html(site_url: str) -> str:
+    project_links: list[str] = []
+    for project_id in PROJECT_ORDER:
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        href = site_page_url(site_url, prefix)
+        project_links.append(
+            "      <li>"
+            f'<a href="{html.escape(href)}">{html.escape(str(project["site_name"]))}</a>'
+            f'<p>{html.escape(str(project["seo_description"]))}</p>'
+            "</li>"
+        )
+    return (
+        "<!doctype html>\n"
+        '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        "<title>Page not found - ALM4Dataverse documentation</title>\n"
+        '<meta name="robots" content="noindex, follow">\n'
+        "<style>\n"
+        ":root{color-scheme:light dark;--bg:#f4faf7;--card:#fff;--text:#102a23;--muted:#556d65;--link:#0f7252;--border:rgba(15,90,68,.16)}\n"
+        "@media(prefers-color-scheme:dark){:root{--bg:#071a14;--card:#0b241c;--text:#e7f7f0;--muted:#9ab8ab;--link:#6fe0b3;--border:rgba(110,224,179,.18)}}\n"
+        "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}\n"
+        "main{max-width:760px;margin:0 auto;padding:56px 20px}h1{margin:0 0 12px;font-size:2rem}p{margin:0 0 16px;color:var(--muted)}\n"
+        "ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}\n"
+        "a{color:var(--link);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}li p{margin:6px 0 0}\n"
+        "</style>\n"
+        "</head>\n<body>\n<main>\n"
+        "<h1>Page not found</h1>\n"
+        "<p>The page you requested could not be found. Choose a documentation project below.</p>\n"
+        "<ul>\n"
+        + "\n".join(project_links)
+        + "\n</ul>\n</main>\n</body>\n</html>\n"
+    )
+
+
+def write_root_seo_files(output_dir: Path, manifests: dict[str, Any], site_url: str) -> int:
+    base = site_url.rstrip("/") + "/"
+    urls: list[str] = []
+    for project_id in PROJECT_ORDER:
+        manifest = manifests.get(project_id)
+        if not manifest:
+            continue
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix if prefix else output_dir
+        indexed_version = str(manifest.get("stable") or "latest")
+        indexed_dir = prefix_dir / indexed_version
+        if not indexed_dir.exists():
+            continue
+        for index_file in sorted(indexed_dir.rglob("index.html")):
+            urls.append(site_page_url(site_url, index_file.parent.relative_to(output_dir)))
+    (output_dir / "robots.txt").write_text(
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {base}sitemap.xml\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    lastmod = date.today().isoformat()
+    sitemap_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for url in urls:
+        sitemap_lines.extend(
+            [
+                "  <url>",
+                f"    <loc>{html.escape(url, quote=False)}</loc>",
+                f"    <lastmod>{lastmod}</lastmod>",
+                "  </url>",
+            ]
+        )
+    sitemap_lines.append("</urlset>")
+    (output_dir / "sitemap.xml").write_text(
+        "\n".join(sitemap_lines) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (output_dir / "404.html").write_text(not_found_html(base), encoding="utf-8", newline="\n")
+    return len(urls)
+
+
 def assemble_site(args: argparse.Namespace) -> None:
     versions_dir = Path(args.versions_dir).resolve()
     manifests_dir = Path(args.manifests_dir).resolve()
     output_dir = Path(args.output_dir).resolve()
+    site_url = str(getattr(args, "site_url", "") or DEFAULT_SITE_URL)
     if output_dir.exists():
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     copied: list[str] = []
+    manifests: dict[str, Any] = {}
     project_versions: dict[str, Any] = {}
     for project_id in PROJECT_ORDER:
         project = PROJECTS[project_id]
@@ -1611,6 +1916,7 @@ def assemble_site(args: argparse.Namespace) -> None:
                 continue
             raise RuntimeError(f"Documentation manifest not found: {manifest_path}")
         manifest = read_json(manifest_path)
+        manifests[project_id] = manifest
         prefix = str(project["prefix"])
         prefix_dir = output_dir / prefix if prefix else output_dir
         prefix_dir.mkdir(parents=True, exist_ok=True)
@@ -1648,7 +1954,10 @@ def assemble_site(args: argparse.Namespace) -> None:
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     default_version = "stable" if (output_dir / "stable").exists() else copied[0]
-    root_redirect = redirect_html(f"./{default_version}/")
+    root_redirect = redirect_html(
+        f"./{default_version}/",
+        site_page_url(site_url, default_version),
+    )
     (output_dir / "index.html").write_text(root_redirect, encoding="utf-8", newline="\n")
 
     unversioned = 0
@@ -1668,9 +1977,14 @@ def assemble_site(args: argparse.Namespace) -> None:
                 continue
             target_path = (fallback_dir / relative).parent
             relative_url = os.path.relpath(target_path, destination.parent).replace("\\", "/") + "/"
+            canonical = site_page_url(site_url, target_path.relative_to(output_dir))
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(
-                redirect_html(relative_url, title=str(project["site_name"]) + " documentation"),
+                redirect_html(
+                    relative_url,
+                    canonical,
+                    title=str(project["site_name"]) + " documentation",
+                ),
                 encoding="utf-8",
                 newline="\n",
             )
@@ -1694,18 +2008,24 @@ def assemble_site(args: argparse.Namespace) -> None:
                 continue
             target_path = (fallback_dir / relative).parent
             relative_url = os.path.relpath(target_path, destination.parent).replace("\\", "/") + "/"
+            canonical = site_page_url(site_url, target_path.relative_to(output_dir))
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(
-                redirect_html(relative_url, title=str(project["site_name"]) + " documentation"),
+                redirect_html(
+                    relative_url,
+                    canonical,
+                    title=str(project["site_name"]) + " documentation",
+                ),
                 encoding="utf-8",
                 newline="\n",
             )
             stable_aliases += 1
 
+    sitemap_urls = write_root_seo_files(output_dir, manifests, site_url)
     print(
         f"Assembled {len(copied)} documentation versions into {output_dir} "
         f"(default redirect: {default_version}, {unversioned} unversioned fallback pages, "
-        f"{stable_aliases} stable fallback aliases)."
+        f"{stable_aliases} stable fallback aliases, {sitemap_urls} canonical sitemap URLs)."
     )
 
 
@@ -1738,6 +2058,7 @@ def main(argv: list[str] | None = None) -> int:
     assemble_parser.add_argument("--versions-dir", required=True)
     assemble_parser.add_argument("--manifests-dir", required=True)
     assemble_parser.add_argument("--output-dir", required=True)
+    assemble_parser.add_argument("--site-url", default=DEFAULT_SITE_URL)
     assemble_parser.add_argument("--allow-missing", action="store_true")
 
     args = parser.parse_args(argv)

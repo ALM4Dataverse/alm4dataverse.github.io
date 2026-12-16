@@ -1,6 +1,25 @@
 {% extends "base.html" %}
 
 {#-
+  Keep page titles unique and avoid repeating the project name on landing pages.
+-#}
+{% block htmltitle %}
+  {% if page.is_homepage %}
+    <title>{{ config.extra.home_title | e }}</title>
+  {% elif page.meta and page.meta.title %}
+    {% if page.meta.title == config.site_name %}
+      <title>{{ config.site_name | e }}</title>
+    {% else %}
+      <title>{{ page.meta.title | e }} - {{ config.site_name | e }}</title>
+    {% endif %}
+  {% elif page.title %}
+    <title>{{ page.title | striptags | e }} - {{ config.site_name | e }}</title>
+  {% else %}
+    <title>{{ config.site_name | e }}</title>
+  {% endif %}
+{% endblock %}
+
+{#-
   Show a notice when an immutable release documentation version is older
   than the project's current stable release.
 -#}
@@ -18,4 +37,96 @@
       </span>
     </div>
   {% endif %}
+{% endblock %}
+
+{#-
+  Add search-engine metadata, social cards and structured data. Only the
+  current stable documentation version is indexable; preview and older
+  release builds ask crawlers to follow links without indexing the page.
+-#}
+{% block extrahead %}
+  {% set seo_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {% if page.is_homepage %}
+    {% set seo_title = config.extra.home_title %}
+  {% elif page.meta and page.meta.title %}
+    {% if page.meta.title == config.site_name %}
+      {% set seo_title = config.site_name %}
+    {% else %}
+      {% set seo_title = page.meta.title ~ " - " ~ config.site_name %}
+    {% endif %}
+  {% elif page.title %}
+    {% set seo_title = page.title | striptags ~ " - " ~ config.site_name %}
+  {% else %}
+    {% set seo_title = config.site_name %}
+  {% endif %}
+  {% if not config.extra.seo_indexable %}
+  <meta name="robots" content="noindex, follow">
+  {% endif %}
+  {% if config.extra.google_site_verification %}
+  <meta name="google-site-verification" content="{{ config.extra.google_site_verification | e }}">
+  {% endif %}
+  {% if config.extra.bing_site_verification %}
+  <meta name="msvalidate.01" content="{{ config.extra.bing_site_verification | e }}">
+  {% endif %}
+  <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:title" content="{{ seo_title | e }}">
+  <meta property="og:description" content="{{ seo_description | e }}">
+  {% if page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  {% endif %}
+  {% if config.extra.social_image_url %}
+  <meta property="og:image" content="{{ config.extra.social_image_url | e }}">
+  {% endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if config.extra.social_image_url else 'summary' }}">
+  <meta name="twitter:title" content="{{ seo_title | e }}">
+  <meta name="twitter:description" content="{{ seo_description | e }}">
+  {% if config.extra.social_image_url %}
+  <meta name="twitter:image" content="{{ config.extra.social_image_url | e }}">
+  {% endif %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://alm4dataverse.github.io/#website",
+      "name": {{ (config.extra.project_title ~ " documentation") | tojson }},
+      "url": "https://alm4dataverse.github.io/",
+      "description": {{ seo_description | tojson }},
+      "inLanguage": "en",
+      "publisher": {"@id": "https://alm4dataverse.github.io/#organization"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://alm4dataverse.github.io/#organization",
+      "name": "ALM4Dataverse",
+      "url": "https://alm4dataverse.github.io/"
+    },
+    {% if page.is_homepage %}
+    {
+      "@type": "SoftwareApplication",
+      "name": {{ config.site_name | tojson }},
+      "description": {{ seo_description | tojson }},
+      "url": {{ (page.canonical_url or "") | tojson }},
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": {{ config.extra.seo_operating_system | tojson }},
+      "codeRepository": {{ config.repo_url | tojson }},
+      "publisher": {"@id": "https://alm4dataverse.github.io/#organization"}
+    }
+    {% else %}
+    {
+      "@type": "TechArticle",
+      "headline": {{ seo_title | tojson }},
+      "description": {{ seo_description | tojson }},
+      "url": {{ (page.canonical_url or "") | tojson }},
+      "mainEntityOfPage": {{ (page.canonical_url or "") | tojson }},
+      "inLanguage": "en",
+      "isPartOf": {"@id": "https://alm4dataverse.github.io/#website"},
+      "publisher": {"@id": "https://alm4dataverse.github.io/#organization"}
+    }
+    {% endif %}
+  ]
+}
+  </script>
 {% endblock %}

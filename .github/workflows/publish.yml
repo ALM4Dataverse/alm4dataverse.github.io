@@ -24,6 +24,8 @@ env:
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
   ALM4DATAVERSE_TOOLBOX_REPOSITORY: alm4dataverse/ALM4Dataverse-ToolboxPlugins
   POWERSHELL_TOOLBOX_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins
+  GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+  BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
 
 jobs:
   prepare:
@@ -233,7 +235,8 @@ jobs:
           python3 scripts/build.py assemble \
             --versions-dir built \
             --manifests-dir docs-manifests \
-            --output-dir _site
+            --output-dir _site \
+            --site-url https://alm4dataverse.github.io/
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
