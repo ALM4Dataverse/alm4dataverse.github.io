@@ -40,7 +40,7 @@ For each project:
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a
-feature, and the header **Your version** selector compares a selected ALM4Dataverse
+feature, and the header **Version** selector compares a selected ALM4Dataverse
 version with those ranges. The PowerShell module documentation has its own **Docs**
 version selector but no compatibility selector. Its section includes the module guides
 and the generated cmdlet reference from the module repository, including cmdlet syntax,

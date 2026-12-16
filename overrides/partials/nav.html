@@ -44,8 +44,8 @@
       {% endif %}
       {% if config.extra.profiles %}
         <label class="alm-mobile-control">
-          <span>Your version</span>
-          <select class="alm-mobile-select" id="alm-profile-select-mobile" aria-label="Your ALM4Dataverse version">
+          <span>Version</span>
+          <select class="alm-mobile-select" id="alm-profile-select-mobile" aria-label="ALM4Dataverse version">
             <option value="">All versions</option>
             {% for profile in config.extra.profiles %}
               <option value="{{ profile.id }}">{{ profile.title }}</option>

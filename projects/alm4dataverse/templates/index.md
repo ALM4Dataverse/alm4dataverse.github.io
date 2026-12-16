@@ -131,7 +131,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner alm-version-section">
       <div class="alm-version-section__copy">
         <h2>Check which versions support a feature</h2>
-        <p>Some features need a newer ALM4Dataverse version. Choose <strong>Your version</strong> in the header of any page to see what is available to you. The same rules are used by guided setup and the <code>alm4d</code> CLI.</p>
+        <p>Some features need a newer ALM4Dataverse version. Choose <strong>Version</strong> in the header of any page to see what is available to you. The same rules are used by guided setup and the <code>alm4d</code> CLI.</p>
         <a class="alm-btn alm-btn--primary" href="compatibility/">See version support</a>
       </div>
       <div class="alm-version-list">

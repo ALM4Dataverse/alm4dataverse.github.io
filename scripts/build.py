@@ -601,7 +601,7 @@ def generate_compatibility_page(
     content = [
         '<div class="alm-range-table-wrap">',
         '<table class="alm-range-table">',
-        '<thead><tr><th scope="col">Feature</th><th scope="col">Available in</th><th scope="col">In your version</th></tr></thead>',
+        '<thead><tr><th scope="col">Feature</th><th scope="col">Available in</th><th scope="col">In this version</th></tr></thead>',
         "<tbody>",
         *rows,
         "</tbody>",

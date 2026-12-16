@@ -1,7 +1,7 @@
 # Version support
 
-Each row shows which ALM4Dataverse versions support a feature. Choose **Your version**
-in the header to see what is available in your version. The same rules are used by
+Each row shows which ALM4Dataverse versions support a feature. Choose **Version**
+in the header to see what is available in the selected version. The same rules are used by
 guided setup and the `alm4d` CLI.
 
 <div class="alm-compat-note" id="alm-profile-note">Showing all versions.</div>
