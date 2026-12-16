@@ -843,8 +843,8 @@ def generate_cmdlet_index(cmdlet_dir: Path) -> None:
     )
     groups: dict[str, list[Path]] = {}
     for path in files:
-        verb = path.stem.split("-", 1)[0]
-        groups.setdefault(verb, []).append(path)
+        noun = path.stem.split("-", 1)[1] if "-" in path.stem else path.stem
+        groups.setdefault(noun, []).append(path)
     lines = [
         "# Cmdlet reference",
         "",
@@ -852,10 +852,10 @@ def generate_cmdlet_index(cmdlet_dir: Path) -> None:
         "Choose a cmdlet from the navigation or browse the groups below.",
         "",
     ]
-    for verb in sorted(groups, key=str.lower):
-        lines.append(f"## {verb}")
+    for noun in sorted(groups, key=str.lower):
+        lines.append(f"## {noun}")
         lines.append("")
-        for path in groups[verb]:
+        for path in sorted(groups[noun], key=lambda item: item.stem.lower()):
             title = path.stem
             synopsis = cmdlet_synopsis(path)
             suffix = f" - {synopsis}" if synopsis else ""
@@ -935,17 +935,18 @@ def build_powershell_nav(staged_docs: Path) -> list[Any]:
         if rel.startswith("cmdlets/") and rel != "cmdlets/index.md"
     )
     if cmdlet_files or "cmdlets/index.md" in files:
-        verb_groups: dict[str, list[str]] = {}
+        noun_groups: dict[str, list[str]] = {}
         for rel in cmdlet_files:
             filename = Path(rel).name
-            verb = Path(filename).stem.split("-", 1)[0]
-            verb_groups.setdefault(verb, []).append(rel)
+            stem = Path(filename).stem
+            noun = stem.split("-", 1)[1] if "-" in stem else stem
+            noun_groups.setdefault(noun, []).append(rel)
         cmdlet_group = group(
             "Cmdlet reference",
             pages("cmdlets/index.md"),
             *[
-                group(verb, pages(*sorted(verb_groups[verb])))
-                for verb in sorted(verb_groups, key=str.lower)
+                group(noun, pages(*sorted(noun_groups[noun], key=str.lower)))
+                for noun in sorted(noun_groups, key=str.lower)
             ],
         )
         if cmdlet_group:
