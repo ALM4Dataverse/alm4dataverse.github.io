@@ -2,7 +2,9 @@
 
 This repository builds and publishes the documentation site at
 [alm4dataverse.github.io](https://alm4dataverse.github.io/). It contains only the shared
-site theme and build tooling. Product documentation stays in its source repository:
+site theme and build tooling. Product documentation stays in its source repository.
+Maintainer and agent instructions, including the user documentation style for landing
+pages and published docs, are in [AGENTS.md](AGENTS.md).
 
 | Project | Source repository | Published path |
 | --- | --- | --- |
