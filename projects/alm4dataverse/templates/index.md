@@ -130,30 +130,6 @@ description: Source-controlled application lifecycle management for Microsoft Da
     </div>
   </section>
 
-  <section class="alm-section">
-    <div class="alm-section__inner alm-version-section">
-      <div class="alm-version-section__copy">
-        <h2>Check which versions support a feature</h2>
-        <p>Some features need a newer ALM4Dataverse version. Choose <strong>Version</strong> in the header of any page to see what is available to you. The same rules are used by guided setup and the <code>alm4d</code> CLI.</p>
-        <a class="alm-btn alm-btn--primary" href="compatibility/">See version support</a>
-      </div>
-      <div class="alm-version-list">
-        <div class="alm-version-row">
-          <span>Core workflow</span>
-          <strong>Every supported version (v1.26.1 or later)</strong>
-        </div>
-        <div class="alm-version-row">
-          <span>Classic Power Pages sites and SharePoint PnP templates</span>
-          <strong>v1.27.0 or later</strong>
-        </div>
-        <div class="alm-version-row">
-          <span>Managed identities, Solution Checker, Dynamics 365 apps and job runners</span>
-          <strong>v1.37.1 or later</strong>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">

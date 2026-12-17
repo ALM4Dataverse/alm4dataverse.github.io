@@ -223,6 +223,7 @@ jobs:
           assert "Guided setup prepares the workflows or pipelines" in landing
           assert "Set up your workflows or pipelines automatically" in landing
           assert "caller" not in landing.lower()
+          assert "Check which versions support a feature" not in landing
           guide = (site / "power-platform-alm" / "latest" / "index.html").read_text(encoding="utf-8")
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
