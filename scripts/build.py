@@ -1205,6 +1205,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
             chapter("Building releases reproducibly", "build-process.md"),
             chapter("Managing release artefacts", "artifact-management.md"),
+            chapter("Dependencies and pinning", "dependencies-and-pinning.md"),
         ),
         group(
             "Deployment settings and identities",
@@ -1529,7 +1530,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         nav.append(maintainers)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
-        nav.append({"More": [{titles[rel]: rel} for rel in leftovers]})
+        nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
     return nav
 
 
@@ -1664,7 +1665,7 @@ def build_powershell_nav(staged_docs: Path) -> list[Any]:
         nav.append(reference)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
-        nav.append({"More": [{titles[rel]: rel} for rel in leftovers]})
+        nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
     return nav
 
 
