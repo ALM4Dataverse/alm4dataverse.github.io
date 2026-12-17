@@ -1211,6 +1211,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
         group(
             "Deployment settings and identities",
             chapter("Deployment settings, connections and identities", "deployment-settings.md"),
+            chapter("Connections and connection references", "connections-and-connection-references.md"),
             chapter("Settings, values and secrets", "settings-and-secrets.md"),
             chapter("Deployment identities and authentication", "deployment-identities.md"),
         ),
@@ -1239,9 +1240,12 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Release artefacts and evidence", "artifacts/release-artifacts-evidence.md"),
         ),
         group(
-            "Copilot Studio agents",
+            "Platform guides",
             chapter("Copilot Studio agents in ALM", "copilot-studio-agents.md"),
             chapter("Copilot harness and lifecycle quirks", "copilot-harness-quirks.md"),
+            chapter("Power Apps canvas apps in ALM", "power-apps-canvas.md"),
+            chapter("Power Automate cloud flows in ALM", "power-automate-cloud-flows.md"),
+            chapter("Dataverse for Teams environments in ALM", "dataverse-for-teams.md"),
         ),
         group(
             "Testing and validation",
