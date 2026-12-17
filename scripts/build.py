@@ -1163,6 +1163,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             "Environments and solutions",
             chapter("Environments, solutions and branching", "environments-and-solutions.md"),
             chapter("Environment roles and topology", "environment-topology.md"),
+            chapter("Branching strategies and environments", "branching-strategies.md"),
             chapter("Designing solutions and branching", "solutions-and-branching.md"),
         ),
         group(

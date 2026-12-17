@@ -17,7 +17,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
     <div class="ppalm-top">
       <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>63 chapters · 25+ diagrams</span>
+      <span>64 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
@@ -64,6 +64,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
               <a href="quick-answers/">Quick answers</a> ·
               <a href="principles/">Principles</a> ·
               <a href="environments-and-solutions/">Environments and solutions</a> ·
+              <a href="branching-strategies/">Branching strategies</a> ·
               <a href="source-control/">Source control</a> ·
               <a href="approaches/">Approaches compared</a> ·
               <a href="glossary/">Glossary</a>
