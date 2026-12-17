@@ -159,6 +159,7 @@ jobs:
           test -f build/power-platform-alm/latest/choose-a-route/index.html
           test -f build/power-platform-alm/latest/foundations/index.html
           test -f build/power-platform-alm/latest/delivery-pipeline/index.html
+          test -f build/power-platform-alm/latest/implementation-setup/index.html
           test -f build/power-platform-alm/latest/operations-and-reference/index.html
           test -f build/power-platform-alm/latest/principles/index.html
           test -f build/power-platform-alm/latest/core-principles/index.html
@@ -307,7 +308,7 @@ jobs:
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Power Platform Enterprise ALM Bible - Practical ALM for Power Apps and Dynamics 365</title>" in guide
-          assert "71 chapters" in guide
+          assert "72 chapters" in guide
           assert "custom GitHub Actions workflow" in guide
           assert 'href="branching-strategies/"' in guide
           assert 'href="glossary/"' in guide

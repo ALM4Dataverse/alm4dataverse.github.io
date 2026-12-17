@@ -67,17 +67,23 @@ For each project:
 **Power Platform Enterprise ALM Bible** is a separate branded project with its own landing
 page, navigation group, palette, logo, favicon and social card. It publishes only the latest
 stable tag and `main`: `/stable/` is the default entry point, `/latest/` is reachable by URL,
-older tags are not built, and the docs version selector is hidden for this project. Its content is neutral
-enterprise ALM guidance for Power Apps and Dynamics 365 rather than ALM4Dataverse product
-documentation. Follow the Enterprise ALM Bible source repository's `AGENTS.md` for its British
-English voice, page structure, implementation-tab format, glossary, anti-patterns
+older tags are not built, and the docs version selector is hidden for this project. Its
+content is neutral enterprise ALM guidance for Power Apps and Dynamics 365 rather than
+ALM4Dataverse product documentation. Every chapter gives implementation tabs for
+ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, while
+Power Platform Pipelines is context and comparison only, never an implementation route.
+The shared standard implementation setup chapter, `implementation-setup.md`, holds the
+repeated provider setup baselines for the three routes; chapter tabs link to it and add
+only topic-specific notes and quirks.
+Follow the Power Platform Enterprise ALM Bible source repository's `AGENTS.md` for its
+British English voice, page structure, implementation-tab format, glossary, anti-patterns
 and illustration rules. The docs-site build loads its project-specific stylesheet and
 social card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
-repository's `brand/` directory. The Enterprise ALM Bible landing page is customised in
-`projects/power-platform-alm/templates/index.md`; it links to the four section landing
-pages and the generated PDF/EPUB downloads. The ebook files are produced by
-`scripts/fieldbook_ebook.py` during the Enterprise ALM Bible build and must stay in step with the
-site's palette, implementation tabs and content structure.
+repository's `brand/` directory. The Power Platform Enterprise ALM Bible landing page is
+customised in `projects/power-platform-alm/templates/index.md`; it links to the four section
+landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
+`scripts/fieldbook_ebook.py` during the Power Platform Enterprise ALM Bible build and must
+stay in step with the site's palette, implementation tabs and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

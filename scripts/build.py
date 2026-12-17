@@ -1206,6 +1206,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery pipeline",
         chapter("Delivery pipeline overview", "delivery-pipeline.md"),
+        chapter("Standard implementation setup", "implementation-setup.md"),
         group(
             "Builds and release artefacts",
             chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
