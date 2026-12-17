@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build downloadable PDF and EPUB editions of Power Platform Enterprise ALM Bible.
+"""Build downloadable PDF and EPUB editions of the Power Platform Enterprise ALM Bible.
 
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
@@ -87,7 +87,7 @@ FRAME_WIDTH = A4_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 FRAME_HEIGHT = A4_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
 BOOK_TITLE = "Power Platform Enterprise ALM Bible"
-BOOK_SUBTITLE = "A practical field notebook for Power Apps, Dynamics 365 and Copilot apps"
+BOOK_SUBTITLE = "A practical enterprise ALM field notebook for Power Apps, Dynamics 365 and Copilot apps"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
 BOOK_EDITION = "Preview edition 1.0"
@@ -459,7 +459,7 @@ def _load_chapters(
             _Chapter(len(chapters) + 1, label, markdown_rel, html_path, built_rel, page_url)
         )
     if not chapters:
-        raise RuntimeError("No chapters found for Enterprise ALM Bible ebook")
+        raise RuntimeError("No chapters found for Power Platform Enterprise ALM Bible ebook")
     return chapters
 
 
@@ -740,7 +740,7 @@ def _draw_cover(
     logo_path: Path | None,
     width: float,
     height: float,
-    stats_text: str = "62 chapters · 25+ diagrams",
+    stats_text: str = "72 chapters · 25+ diagrams",
 ) -> None:
     c.saveState()
     c.setFillColor(PAPER)
@@ -824,7 +824,7 @@ def _draw_cover(
     c.setFillColor(INK_SOFT)
     c.setFont(FONT_BODY, 13.5)
     subtitle_lines = [
-        "Practical application lifecycle management for",
+        "Enterprise application lifecycle management for",
         "Power Apps, Power Automate, Power Pages and Dynamics 365",
     ]
     sy = title_y - 116
@@ -857,7 +857,7 @@ class _EbookBuilder(BaseDocTemplate):
         filename: str,
         *,
         logo_path: Path | None,
-        stats_text: str = "62 chapters · 25+ diagrams",
+        stats_text: str = "72 chapters · 25+ diagrams",
     ) -> None:
         super().__init__(
             filename,
@@ -869,7 +869,7 @@ class _EbookBuilder(BaseDocTemplate):
             title=BOOK_TITLE,
             author=BOOK_AUTHOR,
             subject=BOOK_SUBTITLE,
-            creator="ALM4Dataverse Enterprise ALM Bible documentation build",
+            creator="ALM4Dataverse Power Platform Enterprise ALM Bible documentation build",
         )
         self.logo_path = logo_path
         self.stats_text = stats_text
@@ -1439,7 +1439,7 @@ def _front_matter_story() -> list[Flowable]:
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
     flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
-    flowables.append(Paragraph("A practical field notebook for Power Platform delivery", PDF_STYLES["front_title"]))
+    flowables.append(Paragraph("A practical field notebook for enterprise Power Platform ALM", PDF_STYLES["front_title"]))
     flowables.append(
         Paragraph(
             "Getting Power Platform, Dynamics 365 and Copilot app changes into production without losing your grip on what went where. "
@@ -1498,7 +1498,7 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(HRFlowable(width="100%", thickness=1.2, color=INK, spaceBefore=2, spaceAfter=8))
     flowables.append(
         Paragraph(
-            "Every chapter includes implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, then official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
+            "Every chapter includes implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, while Power Platform Pipelines and manual delivery stay in the comparisons only. Each chapter then gives official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
             "references, plus a related-reading list. Check licensing, preview status and platform limits against current "
             "official documentation before making a design decision.",
             PDF_STYLES["body"],
@@ -1512,7 +1512,7 @@ def _build_pdf(
     output_dir: Path,
     out_path: Path,
     *,
-    stats_text: str = "62 chapters · 25+ diagrams",
+    stats_text: str = "72 chapters · 25+ diagrams",
 ) -> None:
     _setup_styles()
     logo = output_dir / "assets" / "images" / "logo.png"
@@ -1788,7 +1788,7 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
   <p>A practical field notebook for getting Power Platform and Dynamics 365 changes into production without losing your grip on what went where. This early public preview explains the trade-offs, the evidence you need and how to pick tools that actually fit the job.</p>
   <div class="preview-note">Preview - We're working on it! This book is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
   <div class="neutrality-note"><strong>Margin note · neutrality.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a>, but tries to stay <strong>neutral</strong>. I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat ALM4Dataverse as one option among several.</div>
-  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the field-notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Every chapter gives implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows; Power Platform Pipelines is comparison context only. Links and table-of-contents navigation work in e-readers. Typography and colours follow the field-notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/power-platform-alm</p>
 </div>
 </body>
@@ -1936,7 +1936,7 @@ def _build_epub(
     output_dir: Path,
     out_path: Path,
     *,
-    stats_text: str = "62 chapters · 25+ diagrams",
+    stats_text: str = "72 chapters · 25+ diagrams",
 ) -> None:
     from ebooklib import epub
 
@@ -1956,7 +1956,7 @@ def _build_epub(
     book.add_metadata("DC", "publisher", "ALM4Dataverse")
     book.add_metadata("DC", "date", f"{date.today().isoformat()}")
     book.add_metadata("DC", "description", BOOK_SUBTITLE)
-    book.add_metadata("DC", "subject", "Power Platform ALM; Dataverse; application lifecycle management")
+    book.add_metadata("DC", "subject", "Power Platform Enterprise ALM; Dataverse; application lifecycle management")
 
     cover_bytes = _make_cover_jpeg(output_dir, stats_text)
     book.set_cover("cover.jpg", cover_bytes)
@@ -2021,7 +2021,7 @@ def _build_epub(
     epub.write_epub(str(out_path), book, {})
 
 
-def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ diagrams") -> bytes:
+def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ diagrams") -> bytes:
     from PIL import Image as PILImage, ImageDraw, ImageFont
 
     width, height = 1600, 2400
@@ -2126,7 +2126,7 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ dia
 
     # Subtitle
     y_sub = y_title + 390
-    draw.text((margin_x, y_sub), "Practical application lifecycle management for", font=f_sub, fill=ink_soft)
+    draw.text((margin_x, y_sub), "Enterprise application lifecycle management for", font=f_sub, fill=ink_soft)
     draw.text((margin_x, y_sub + 68), "Power Apps, Power Automate, Power Pages and Dynamics 365", font=f_sub, fill=ink_soft)
     draw.line([(margin_x, y_sub + 160), (margin_x + 580, y_sub + 160)], fill=yellow, width=14)
     draw.line([(margin_x, y_sub + 188), (margin_x + 300, y_sub + 188)], fill=red, width=5)
@@ -2173,7 +2173,7 @@ def build_fieldbook_ebooks(
     _build_pdf(chapters, output_dir, pdf_path, stats_text=stats_text)
     _build_epub(chapters, output_dir, epub_path, stats_text=stats_text)
     print(
-        f"Built Enterprise ALM Bible ebooks for {version} ({ref}): "
+        f"Built Power Platform Enterprise ALM Bible ebooks for {version} ({ref}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
     )
     return [pdf_path, epub_path]

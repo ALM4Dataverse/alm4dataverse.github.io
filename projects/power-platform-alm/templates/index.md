@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: Power Platform Enterprise ALM Bible
-description: "Power Platform Enterprise ALM Bible: practical guidance for Power Apps and Dynamics 365, with implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions."
+description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynamics 365 with implementation tabs for ALM4Dataverse, custom Azure DevOps and GitHub Actions."
 ---
 
 <div class="ppalm-home">
@@ -17,7 +17,7 @@ description: "Power Platform Enterprise ALM Bible: practical guidance for Power 
     <div class="ppalm-top">
       <span><b>Power Platform Enterprise ALM Bible</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>71 chapters · 25+ diagrams</span>
+      <span>72 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: enterprise application lifecycle management for Power Apps &amp; Dynamics 365</div>
@@ -77,9 +77,10 @@ description: "Power Platform Enterprise ALM Bible: practical guidance for Power 
           <div>
             <h2><a href="delivery-pipeline/">02 / Delivery pipeline <span aria-hidden="true">→</span></a></h2>
             <p>
-              Immutable builds, target settings and identities, connections, data, assets,
-              hooks, testing, approvals and recovery. This is the practical mechanics of
-              shipping a release and knowing what actually happened.
+              Shared setup baselines, immutable builds, target settings and identities,
+              connections, data, assets, hooks, testing, approvals and recovery. This is the
+              practical mechanics of shipping a release and knowing what actually happened.
+              <a href="implementation-setup/">Standard implementation setup</a> ·
               <a href="build-and-artifacts/">Builds and artefacts</a> ·
               <a href="build-process/">Build process</a> ·
               <a href="deployment-settings/">Deployment settings</a> ·
