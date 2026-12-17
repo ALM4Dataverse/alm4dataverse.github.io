@@ -54,7 +54,7 @@ jobs:
           python3 scripts/build.py versions \
             --project power-platform-alm \
             --source-repo "https://github.com/${POWER_PLATFORM_ALM_FIELDBOOK_REPOSITORY}.git" \
-            --limit 10 \
+            --limit 1 \
             --output manifests/power-platform-alm.json
           python3 scripts/build.py versions \
             --project powershell \

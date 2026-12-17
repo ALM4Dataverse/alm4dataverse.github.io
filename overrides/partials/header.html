@@ -1,6 +1,6 @@
 {#-
   Shared header override: White Utility reference theme for product sites and
-  the notebook-style header for Power Platform Enterprise ALM. Project,
+  the notebook-style header for Power Platform Enterprise ALM Bible. Project,
   documentation version and product version selectors remain available in the
   drawer on small screens.
 -#}
@@ -67,7 +67,7 @@
             {% endfor %}
           </select>
         </label>
-        {% if config.extra.versions and config.extra.versions | length > 1 %}
+        {% if config.extra.show_version_selector and config.extra.versions and config.extra.versions | length > 1 %}
           <label class="alm-control" title="Documentation version">
             <span class="alm-control__label">Docs</span>
             <select class="alm-select" id="alm-version-select" aria-label="Documentation version">

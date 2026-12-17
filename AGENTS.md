@@ -30,16 +30,19 @@ instructions for the site live here.
 - Any user-facing README or example in this repository must follow the same style: accurate
   commands, current headings/anchors, no contradictory or stale instructions, and no implemented
   behavior described vaguely.
-- For Power Platform Enterprise ALM changes, follow the source repository's `AGENTS.md` for
-  the author's British English voice, footnote format, page-size limits, glossary,
-  anti-patterns, diagram rules and section landings. Keep the Enterprise ALM landing copy,
+- For Power Platform Enterprise ALM Bible changes, follow the source repository's `AGENTS.md` for
+  the author's British English voice, implementation-tab format, page-size limits, glossary,
+  anti-patterns, diagram rules and section landings. Keep the Enterprise ALM Bible landing copy,
   navigation labels, implementation tab styling and PDF/EPUB ebook output in step with
-  that source. Do not introduce an ALM4Dataverse-primary heading on Enterprise ALM pages; keep the three implementation tabs.
+  that source. Do not introduce an ALM4Dataverse-primary heading on Enterprise ALM Bible pages; keep the three implementation tabs.
 
 ## Publishing and versioning
 
 - `/stable/` is the latest stable release; `/latest/` is the `main` preview; `/vX.Y.Z/` is an
   immutable release path. Projects without a stable release redirect `/stable/` to `/latest/`.
+  Power Platform Enterprise ALM Bible publishes only the latest stable tag and `main`, hides
+  the docs version selector, and defaults users to `/stable/` while keeping `/latest/`
+  reachable by URL. Keep its version limits in the project configuration and publish workflow.
 - Unversioned documentation URLs redirect to `/stable/`; links between pages stay in the selected
   version; source links point to the matching release tag.
 - Older release documentation shows a notice linking to the current stable documentation and its

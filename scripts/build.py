@@ -54,8 +54,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "power-platform-alm": {
         "id": "power-platform-alm",
-        "site_name": "Power Platform Enterprise ALM",
-        "switcher_title": "Enterprise ALM",
+        "site_name": "Power Platform Enterprise ALM Bible",
+        "switcher_title": "Enterprise ALM Bible",
         "prefix": "power-platform-alm",
         "repository": "ALM4Dataverse/PowerPlatform-ALM-Fieldbook",
         "docs_path": "docs",
@@ -65,8 +65,10 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "favicon_path": "brand/favicon.svg",
         "social_image_path": "brand/social-card.png",
         "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
-        "seo_title": "Power Platform Enterprise ALM - Practical ALM for Power Apps and Dynamics 365",
-        "seo_description": "Power Platform Enterprise ALM: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
+        "version_selector": False,
+        "stable_version_limit": 1,
+        "seo_title": "Power Platform Enterprise ALM Bible - Practical ALM for Power Apps and Dynamics 365",
+        "seo_description": "Power Platform Enterprise ALM Bible: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
         "seo_operating_system": "Web",
     },
     "powershell": {
@@ -247,6 +249,9 @@ def discover_stable_tags(project_id: str, source_repo: str) -> list[tuple[tuple[
 
 def build_versions_manifest(project_id: str, source_repo: str, limit: int) -> dict[str, Any]:
     project = PROJECTS[project_id]
+    project_limit = project.get("stable_version_limit")
+    if project_limit is not None:
+        limit = min(limit, int(project_limit))
     tags = sorted(discover_stable_tags(project_id, source_repo), key=lambda item: item[0], reverse=True)
     recent = tags[: max(0, limit)]
     stable_slug = recent[0][2] if recent else None
@@ -1922,7 +1927,8 @@ def build_site(args: argparse.Namespace) -> None:
             "viewed_version": version,
             "newer_stable": newer_stable,
             "project_title": str(project["switcher_title"]),
-            "versions": public_versions,
+            "versions": public_versions if project.get("version_selector", True) else [],
+            "show_version_selector": bool(project.get("version_selector", True)),
             "profiles": public_profiles,
             "projects": public_projects,
             "current_project": project_id,
