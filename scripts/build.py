@@ -54,8 +54,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "power-platform-alm": {
         "id": "power-platform-alm",
-        "site_name": "Power Platform Enterprise ALM",
-        "switcher_title": "Enterprise ALM",
+        "site_name": "Power Platform Enterprise ALM Bible",
+        "switcher_title": "Enterprise ALM Bible",
         "prefix": "power-platform-alm",
         "repository": "ALM4Dataverse/PowerPlatform-ALM-Fieldbook",
         "docs_path": "docs",
@@ -65,8 +65,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "favicon_path": "brand/favicon.svg",
         "social_image_path": "brand/social-card.png",
         "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
-        "seo_title": "Power Platform Enterprise ALM - Practical ALM for Power Apps and Dynamics 365",
-        "seo_description": "Power Platform Enterprise ALM: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
+        "seo_title": "Power Platform Enterprise ALM Bible - Practical ALM for Power Apps and Dynamics 365",
+        "seo_description": "Power Platform Enterprise ALM Bible: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
         "seo_operating_system": "Web",
     },
     "powershell": {

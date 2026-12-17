@@ -26,7 +26,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout Power Platform Enterprise ALM documentation source
+      - name: Checkout Power Platform Enterprise ALM Bible documentation source
         uses: actions/checkout@v4
         with:
           repository: ALM4Dataverse/PowerPlatform-ALM-Fieldbook
@@ -225,8 +225,8 @@ jobs:
           test -f build/power-platform-alm/latest/artifacts/security-roles-assignments/index.html
           test -f build/power-platform-alm/latest/artifacts/deployment-hooks-scripts/index.html
           test -f build/power-platform-alm/latest/artifacts/release-artifacts-evidence/index.html
-          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm.pdf
-          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm.epub
+          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm-bible.pdf
+          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm-bible.epub
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
@@ -304,7 +304,7 @@ jobs:
           guide = (site / "power-platform-alm" / "latest" / "index.html").read_text(encoding="utf-8")
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
-          assert "<title>Power Platform Enterprise ALM - Practical ALM for Power Apps and Dynamics 365</title>" in guide
+          assert "<title>Power Platform Enterprise ALM Bible - Practical ALM for Power Apps and Dynamics 365</title>" in guide
           assert "71 chapters" in guide
           assert "custom GitHub Actions workflow" in guide
           assert 'href="branching-strategies/"' in guide
@@ -313,12 +313,12 @@ jobs:
           assert 'href="quick-answers/"' in guide
           for section in ("foundations", "delivery-pipeline", "operations-and-reference", "choose-a-route"):
               assert f'href="{section}/"' in guide
-          assert 'href="ebook/power-platform-enterprise-alm.pdf"' in guide
-          assert 'href="ebook/power-platform-enterprise-alm.epub"' in guide
+          assert 'href="ebook/power-platform-enterprise-alm-bible.pdf"' in guide
+          assert 'href="ebook/power-platform-enterprise-alm-bible.epub"' in guide
           ebook_dir = site / "power-platform-alm" / "latest" / "ebook"
-          pdf_bytes = (ebook_dir / "power-platform-enterprise-alm.pdf").read_bytes()
+          pdf_bytes = (ebook_dir / "power-platform-enterprise-alm-bible.pdf").read_bytes()
           assert pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 200_000
-          epub_path = ebook_dir / "power-platform-enterprise-alm.epub"
+          epub_path = ebook_dir / "power-platform-enterprise-alm-bible.epub"
           assert zipfile.is_zipfile(epub_path)
           with zipfile.ZipFile(epub_path) as archive:
               assert archive.read("mimetype") == b"application/epub+zip"

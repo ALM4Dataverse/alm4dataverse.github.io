@@ -9,7 +9,7 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | Project | Source repository | Published path |
 | --- | --- | --- |
 | ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
-| Power Platform Enterprise ALM | [ALM4Dataverse/PowerPlatform-ALM-Fieldbook](https://github.com/ALM4Dataverse/PowerPlatform-ALM-Fieldbook) | `/power-platform-alm/` |
+| Power Platform Enterprise ALM Bible | [ALM4Dataverse/PowerPlatform-ALM-Fieldbook](https://github.com/ALM4Dataverse/PowerPlatform-ALM-Fieldbook) | `/power-platform-alm/` |
 | Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
 | Migration4Dataverse | [alm4dataverse/Migration4Dataverse](https://github.com/alm4dataverse/Migration4Dataverse) | `/migration4dataverse/` |
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
@@ -64,17 +64,17 @@ For each project:
   ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
   future version changes.
 
-**Power Platform Enterprise ALM** is a separate branded project with its own landing
+**Power Platform Enterprise ALM Bible** is a separate branded project with its own landing
 page, navigation group, palette, logo, favicon and social card. Its content is neutral
 enterprise ALM guidance for Power Apps and Dynamics 365 rather than ALM4Dataverse product
-documentation. Follow the Enterprise ALM source repository's `AGENTS.md` for its British
+documentation. Follow the Enterprise ALM Bible source repository's `AGENTS.md` for its British
 English voice, page structure, ALM4Dataverse footnote format, glossary, anti-patterns
 and illustration rules. The docs-site build loads its project-specific stylesheet and
 social card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
-repository's `brand/` directory. The Enterprise ALM landing page is customised in
+repository's `brand/` directory. The Enterprise ALM Bible landing page is customised in
 `projects/power-platform-alm/templates/index.md`; it links to the four section landing
 pages and the generated PDF/EPUB downloads. The ebook files are produced by
-`scripts/fieldbook_ebook.py` during the Enterprise ALM build and must stay in step with the
+`scripts/fieldbook_ebook.py` during the Enterprise ALM Bible build and must stay in step with the
 site's palette, footnotes and content structure.
 
 The ALM4Dataverse project also exports compatibility information from

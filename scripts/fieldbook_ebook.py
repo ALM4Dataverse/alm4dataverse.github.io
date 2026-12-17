@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build downloadable PDF and EPUB editions of Power Platform Enterprise ALM.
+"""Build downloadable PDF and EPUB editions of Power Platform Enterprise ALM Bible.
 
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
@@ -50,8 +50,8 @@ from reportlab.platypus import (
 from reportlab.platypus.tableofcontents import TableOfContents
 from svglib.svglib import svg2rlg
 
-PDF_FILENAME = "power-platform-enterprise-alm.pdf"
-EPUB_FILENAME = "power-platform-enterprise-alm.epub"
+PDF_FILENAME = "power-platform-enterprise-alm-bible.pdf"
+EPUB_FILENAME = "power-platform-enterprise-alm-bible.epub"
 
 INK = colors.HexColor("#1c2f54")
 INK_SOFT = colors.HexColor("#364563")
@@ -86,7 +86,7 @@ MARGIN_BOTTOM = 22 * mm
 FRAME_WIDTH = A4_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 FRAME_HEIGHT = A4_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
-BOOK_TITLE = "Power Platform Enterprise ALM"
+BOOK_TITLE = "Power Platform Enterprise ALM Bible"
 BOOK_SUBTITLE = "A practical field notebook for Power Apps, Dynamics 365 and Copilot apps"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
@@ -459,7 +459,7 @@ def _load_chapters(
             _Chapter(len(chapters) + 1, label, markdown_rel, html_path, built_rel, page_url)
         )
     if not chapters:
-        raise RuntimeError("No chapters found for Enterprise ALM ebook")
+        raise RuntimeError("No chapters found for Enterprise ALM Bible ebook")
     return chapters
 
 
@@ -774,7 +774,7 @@ def _draw_cover(
     # Top labels
     c.setFillColor(INK)
     c.setFont(FONT_MONO_BOLD, 8.2)
-    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM  /  FIELD NOTEBOOK")
+    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM BIBLE  /  FIELD NOTEBOOK")
     c.setFont(FONT_MONO, 8.2)
     c.setFillColor(MUTED)
     c.drawRightString(width - 42, height - 58, f"PREVIEW EDITION 1.0  ·  {BOOK_YEAR}")
@@ -819,8 +819,8 @@ def _draw_cover(
     c.setFillColor(INK)
     c.setFont(FONT_BOLD, 43)
     c.drawString(margin_x, title_y, "Power Platform")
-    c.setFont(FONT_BOLD, 48)
-    c.drawString(margin_x, title_y - 62, "Enterprise ALM")
+    c.setFont(FONT_BOLD, 40)
+    c.drawString(margin_x, title_y - 62, "Enterprise ALM Bible")
     c.setFillColor(INK_SOFT)
     c.setFont(FONT_BODY, 13.5)
     subtitle_lines = [
@@ -869,7 +869,7 @@ class _EbookBuilder(BaseDocTemplate):
             title=BOOK_TITLE,
             author=BOOK_AUTHOR,
             subject=BOOK_SUBTITLE,
-            creator="ALM4Dataverse Enterprise ALM documentation build",
+            creator="ALM4Dataverse Enterprise ALM Bible documentation build",
         )
         self.logo_path = logo_path
         self.stats_text = stats_text
@@ -911,7 +911,7 @@ class _EbookBuilder(BaseDocTemplate):
         top_y = A4_HEIGHT - 17 * mm
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 6.8)
-        canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ENTERPRISE ALM")
+        canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ENTERPRISE ALM BIBLE")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "FIELD NOTEBOOK  /  PREVIEW EDITION 1.0")
@@ -1782,7 +1782,7 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
 </head>
 <body>
 <div class="frontmatter">
-  <p class="kicker">Power Platform Enterprise ALM / Field notebook</p>
+  <p class="kicker">Power Platform Enterprise ALM Bible / Field notebook</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
   <p>A practical field notebook for getting Power Platform and Dynamics 365 changes into production without losing your grip on what went where. This early public preview explains the trade-offs, the evidence you need and how to pick tools that actually fit the job.</p>
@@ -2084,14 +2084,14 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ dia
 
     f_top = load_font(regular_path, 30)
     f_title = load_font(bold_path, 132)
-    f_title2 = load_font(bold_path, 132)
+    f_title2 = load_font(bold_path, 100)
     f_preview = load_font(regular_path, 58)
     f_sub = load_font(regular_path, 48)
     f_author = load_font(bold_path, 46)
     f_meta = load_font(regular_path, 30)
 
     # Top labels
-    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM  /  FIELD NOTEBOOK", font=f_top, fill=ink)
+    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM BIBLE  /  FIELD NOTEBOOK", font=f_top, fill=ink)
     right_label = "PREVIEW EDITION 1.0  ·  2026"
     draw.text((width - 130 - text_w(right_label, f_top), 150), right_label, font=f_top, fill=muted)
     draw.line([(margin_x, 210), (width - 130, 210)], fill=ink, width=4)
@@ -2122,7 +2122,7 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ dia
     y_title = 930
     draw.rectangle((margin_x - 10, y_title + 132, margin_x + 1190, y_title + 186), fill=yellow + (235,))
     draw.text((margin_x, y_title), "Power Platform", font=f_title, fill=ink)
-    draw.text((margin_x, y_title + 170), "Enterprise ALM", font=f_title2, fill=ink)
+    draw.text((margin_x, y_title + 170), "Enterprise ALM Bible", font=f_title2, fill=ink)
 
     # Subtitle
     y_sub = y_title + 390
@@ -2173,7 +2173,7 @@ def build_fieldbook_ebooks(
     _build_pdf(chapters, output_dir, pdf_path, stats_text=stats_text)
     _build_epub(chapters, output_dir, epub_path, stats_text=stats_text)
     print(
-        f"Built Enterprise ALM ebooks for {version} ({ref}): "
+        f"Built Enterprise ALM Bible ebooks for {version} ({ref}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
     )
     return [pdf_path, epub_path]

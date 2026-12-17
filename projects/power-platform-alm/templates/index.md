@@ -3,8 +3,8 @@ hide:
   - navigation
   - toc
   - path
-title: Power Platform Enterprise ALM
-description: "Power Platform Enterprise ALM: practical guidance for Power Apps and Dynamics 365, with implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions."
+title: Power Platform Enterprise ALM Bible
+description: "Power Platform Enterprise ALM Bible: practical guidance for Power Apps and Dynamics 365, with implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions."
 ---
 
 <div class="ppalm-home">
@@ -15,13 +15,13 @@ description: "Power Platform Enterprise ALM: practical guidance for Power Apps a
     </div>
     <div class="ppalm-tab">Preview / Field note 01</div>
     <div class="ppalm-top">
-      <span><b>Power Platform Enterprise ALM</b> / Field notebook</span>
+      <span><b>Power Platform Enterprise ALM Bible</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
       <span>71 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: enterprise application lifecycle management for Power Apps &amp; Dynamics 365</div>
-      <h1><mark>Power Platform</mark><br>Enterprise ALM</h1>
+      <h1><mark>Power Platform</mark><br>Enterprise ALM Bible</h1>
       <p class="ppalm-lead">
         A practical field notebook for getting Power Platform, Dynamics 365 and
         Copilot apps into production without losing your grip on what went where.
@@ -46,8 +46,8 @@ description: "Power Platform Enterprise ALM: practical guidance for Power Apps a
         </p>
       </div>
       <div class="ppalm-actions">
-        <a class="ppalm-btn ppalm-btn--primary" href="ebook/power-platform-enterprise-alm.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-        <a class="ppalm-btn ppalm-btn--alt" href="ebook/power-platform-enterprise-alm.epub">Download EPUB <span aria-hidden="true">↓</span></a>
+        <a class="ppalm-btn ppalm-btn--primary" href="ebook/power-platform-enterprise-alm-bible.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <a class="ppalm-btn ppalm-btn--alt" href="ebook/power-platform-enterprise-alm-bible.epub">Download EPUB <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -150,8 +150,8 @@ description: "Power Platform Enterprise ALM: practical guidance for Power Apps a
     </div>
 
     <div class="ppalm-foot">
-      <span>Power Platform Enterprise ALM</span>
-      <span>Enterprise ALM / Preview · Ed. 1.0</span>
+      <span>Power Platform Enterprise ALM Bible</span>
+      <span>Enterprise ALM Bible / Preview · Ed. 1.0</span>
       <span>Page 01</span>
     </div>
   </div>
