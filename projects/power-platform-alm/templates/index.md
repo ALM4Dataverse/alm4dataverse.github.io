@@ -27,9 +27,7 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
         Write down the evidence you need, compare the ways teams produce it, and choose
         tools that fit the work.
       </p>
-      <div class="ppalm-annotation">
-        Preview edition. Check first: a commit is not a release. A deployment is not proof the app works.
-      </div>
+      <div class="ppalm-annotation">Preview - We're working on it!</div>
       <div class="ppalm-actions">
         <a class="ppalm-btn ppalm-btn--primary" href="overview/">Read the guide map →</a>
         <a class="ppalm-btn ppalm-btn--alt" href="approaches/">Compare approaches</a>
