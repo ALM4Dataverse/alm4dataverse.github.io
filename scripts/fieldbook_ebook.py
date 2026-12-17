@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build downloadable PDF and EPUB editions of the Power Platform ALM Fieldbook.
+"""Build downloadable PDF and EPUB editions of Power Platform Enterprise ALM.
 
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
-fieldbook: reading order comes from the MkDocs navigation, code blocks, tables,
-callouts, links and SVG diagrams are preserved, and both editions carry the
+book: reading order comes from the MkDocs navigation, code blocks, tables,
+callouts, tabbed implementation blocks, links and SVG diagrams are preserved, and both editions carry the
 notebook styling. The PDF is a fixed-layout A4 book built with ReportLab; the
 EPUB 3 edition uses reflowable CSS and a generated JPEG cover for e-readers.
 """
@@ -50,8 +50,8 @@ from reportlab.platypus import (
 from reportlab.platypus.tableofcontents import TableOfContents
 from svglib.svglib import svg2rlg
 
-PDF_FILENAME = "power-platform-alm-fieldbook.pdf"
-EPUB_FILENAME = "power-platform-alm-fieldbook.epub"
+PDF_FILENAME = "power-platform-enterprise-alm.pdf"
+EPUB_FILENAME = "power-platform-enterprise-alm.epub"
 
 INK = colors.HexColor("#1c2f54")
 INK_SOFT = colors.HexColor("#364563")
@@ -86,8 +86,8 @@ MARGIN_BOTTOM = 22 * mm
 FRAME_WIDTH = A4_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 FRAME_HEIGHT = A4_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
-BOOK_TITLE = "Power Platform ALM Fieldbook (Preview)"
-BOOK_SUBTITLE = "A practical field notebook for Power Apps and Dynamics 365"
+BOOK_TITLE = "Power Platform Enterprise ALM"
+BOOK_SUBTITLE = "A practical field notebook for Power Apps, Dynamics 365 and Copilot apps"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
 BOOK_EDITION = "Preview edition 1.0"
@@ -327,6 +327,16 @@ def _setup_styles() -> None:
         leading=13.0,
         spaceAfter=2,
     )
+    tab_title = ParagraphStyle(
+        "FieldbookTabTitle",
+        fontName=FONT_MONO_BOLD,
+        fontSize=8.2,
+        leading=11,
+        textColor=RED_DEEP,
+        spaceBefore=8,
+        spaceAfter=3,
+        keepWithNext=1,
+    )
 
     PDF_STYLES.update(
         {
@@ -352,6 +362,7 @@ def _setup_styles() -> None:
             "footnote_title": footnote_title,
             "footnote_body": footnote_body,
             "footnote_bullet": footnote_bullet,
+            "tab_title": tab_title,
         }
     )
 
@@ -448,7 +459,7 @@ def _load_chapters(
             _Chapter(len(chapters) + 1, label, markdown_rel, html_path, built_rel, page_url)
         )
     if not chapters:
-        raise RuntimeError("No chapters found for Fieldbook ebook")
+        raise RuntimeError("No chapters found for Enterprise ALM ebook")
     return chapters
 
 
@@ -763,7 +774,7 @@ def _draw_cover(
     # Top labels
     c.setFillColor(INK)
     c.setFont(FONT_MONO_BOLD, 8.2)
-    c.drawString(margin_x, height - 58, "POWER PLATFORM ALM FIELDBOOK  /  FIELD NOTEBOOK")
+    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM  /  FIELD NOTEBOOK")
     c.setFont(FONT_MONO, 8.2)
     c.setFillColor(MUTED)
     c.drawRightString(width - 42, height - 58, f"PREVIEW EDITION 1.0  ·  {BOOK_YEAR}")
@@ -807,13 +818,9 @@ def _draw_cover(
     c.setFillAlpha(1)
     c.setFillColor(INK)
     c.setFont(FONT_BOLD, 43)
-    c.drawString(margin_x, title_y, "Power Platform ALM")
-    c.setFont(FONT_BOLD, 52)
-    c.drawString(margin_x, title_y - 62, "Fieldbook")
-    c.setFont(FONT_MONO, 19)
-    c.setFillColor(RED_DEEP)
-    c.drawString(margin_x + 268, title_y - 55, "(Preview)")
-
+    c.drawString(margin_x, title_y, "Power Platform")
+    c.setFont(FONT_BOLD, 48)
+    c.drawString(margin_x, title_y - 62, "Enterprise ALM")
     c.setFillColor(INK_SOFT)
     c.setFont(FONT_BODY, 13.5)
     subtitle_lines = [
@@ -862,7 +869,7 @@ class _EbookBuilder(BaseDocTemplate):
             title=BOOK_TITLE,
             author=BOOK_AUTHOR,
             subject=BOOK_SUBTITLE,
-            creator="ALM4Dataverse Fieldbook documentation build",
+            creator="ALM4Dataverse Enterprise ALM documentation build",
         )
         self.logo_path = logo_path
         self.stats_text = stats_text
@@ -904,7 +911,7 @@ class _EbookBuilder(BaseDocTemplate):
         top_y = A4_HEIGHT - 17 * mm
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 6.8)
-        canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ALM FIELDBOOK (PREVIEW)")
+        canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ENTERPRISE ALM")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "FIELD NOTEBOOK  /  PREVIEW EDITION 1.0")
@@ -1080,6 +1087,32 @@ def _html_blocks_to_flowables(
                     CalloutBox(inner, width, background=colors.HexColor("#f7f2e2"), border=RED)
                 )
                 flowables.append(Spacer(1, 8))
+            continue
+        if name == "div" and "tabbed-set" in classes:
+            label_nodes = node.select(".tabbed-labels > label")
+            blocks = node.select(".tabbed-content > .tabbed-block")
+            if not blocks:
+                blocks = node.find_all("div", class_="tabbed-block")
+            labels = [_clean_text(label.get_text(" ", strip=True)) for label in label_nodes]
+            for idx, block in enumerate(blocks):
+                if idx < len(labels) and labels[idx]:
+                    flowables.append(CondPageBreak(85))
+                    flowables.append(Paragraph(html.escape(labels[idx].upper()), PDF_STYLES["tab_title"]))
+                inner = _html_blocks_to_flowables(
+                    block, chapter, output_dir, width=width, context=context, depth=depth + 1
+                )
+                flowables.extend(inner)
+                if idx < len(blocks) - 1:
+                    flowables.append(
+                        HRFlowable(
+                            width="100%",
+                            thickness=0.5,
+                            color=YELLOW,
+                            spaceBefore=5,
+                            spaceAfter=5,
+                        )
+                    )
+            flowables.append(Spacer(1, 4))
             continue
         if name in {"aside", "div"} and "fieldbook-footnote" in classes:
             copy_soup = BeautifulSoup(str(node), "html.parser")
@@ -1405,11 +1438,11 @@ def _front_matter_story() -> list[Flowable]:
     _setup_styles()
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
-    flowables.append(Paragraph("ABOUT THIS FIELDBOOK", PDF_STYLES["front_kicker"]))
+    flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
     flowables.append(Paragraph("A practical field notebook for Power Platform delivery", PDF_STYLES["front_title"]))
     flowables.append(
         Paragraph(
-            "Getting Power Platform and Dynamics 365 changes into production without losing your grip on what went where. "
+            "Getting Power Platform, Dynamics 365 and Copilot app changes into production without losing your grip on what went where. "
             "This early public preview explains the trade-offs, the evidence you need and how to pick tools that fit the job.",
             PDF_STYLES["lead"],
         )
@@ -1419,7 +1452,7 @@ def _front_matter_story() -> list[Flowable]:
         CalloutBox(
             [
                 Paragraph(
-                    "This fieldbook is written by the <a href=\""
+                    "This book is written by the <a href=\""
                     + html.escape(NEUTRALITY_LINK, quote=True)
                     + "\">author of ALM4Dataverse</a>, but tries to stay <b>neutral</b>. "
                     "I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat "
@@ -1437,9 +1470,9 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(Spacer(1, 10))
     flowables.append(
         Paragraph(
-            "This edition is generated directly from the same source as the online fieldbook, so chapters, diagrams, "
+            "This edition is generated directly from the same source as the online book, so chapters, diagrams, "
             "tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
-            "the contents page lists every chapter. The PDF keeps the field-notebook layout; an EPUB edition is available "
+            "the contents page lists every chapter. The PDF keeps the book's field-notebook layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
             PDF_STYLES["body"],
         )
@@ -1449,7 +1482,7 @@ def _front_matter_story() -> list[Flowable]:
         CalloutBox(
             [
                 Paragraph(
-                    "<b>Preview - We're working on it!</b> This fieldbook is an early public preview. Content, comparisons "
+                    "<b>Preview - We're working on it!</b> This book is an early public preview. Content, comparisons "
                     "and examples are still being reviewed and may change.",
                     PDF_STYLES["callout_body"],
                 )
@@ -1465,7 +1498,7 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(HRFlowable(width="100%", thickness=1.2, color=INK, spaceBefore=2, spaceAfter=8))
     flowables.append(
         Paragraph(
-            "Every chapter finishes with official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
+            "Every chapter includes implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, then official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
             "references, plus a related-reading list. Check licensing, preview status and platform limits against current "
             "official documentation before making a design decision.",
             PDF_STYLES["body"],
@@ -1716,6 +1749,27 @@ hr { border: 0; border-top: 2px solid #f0d95a; margin: 1.3em 0; }
   font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
   font-size: 0.78em;
 }
+.approach-tabs {
+  margin: 1em 0 1.2em;
+  padding: 0.65em 0.85em 0.75em;
+  border: 1px solid #d2c8ac;
+  border-left: 4px solid #f0d95a;
+  background: #fffdf4;
+}
+.approach-tabs .tab-label {
+  margin: 0.9em 0 0.35em;
+  padding-top: 0.55em;
+  border-top: 1px solid #e5dcc5;
+  color: #a63a2f;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.approach-tabs .tab-label:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.approach-tabs .tab-content p:last-child,
+.approach-tabs .tab-content ul:last-child,
+.approach-tabs .tab-content ol:last-child { margin-bottom: 0; }
 """.strip()
 
 
@@ -1728,13 +1782,13 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
 </head>
 <body>
 <div class="frontmatter">
-  <p class="kicker">Power Platform ALM Fieldbook / Field notebook</p>
+  <p class="kicker">Power Platform Enterprise ALM / Field notebook</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
   <p>A practical field notebook for getting Power Platform and Dynamics 365 changes into production without losing your grip on what went where. This early public preview explains the trade-offs, the evidence you need and how to pick tools that actually fit the job.</p>
-  <div class="preview-note">Preview - We're working on it! This fieldbook is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
-  <div class="neutrality-note"><strong>Margin note · neutrality.</strong> This fieldbook is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a>, but tries to stay <strong>neutral</strong>. I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat ALM4Dataverse as one option among several.</div>
-  <p>This edition is generated directly from the same source as the online fieldbook, so chapters, diagrams, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the fieldbook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <div class="preview-note">Preview - We're working on it! This book is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
+  <div class="neutrality-note"><strong>Margin note · neutrality.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a>, but tries to stay <strong>neutral</strong>. I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat ALM4Dataverse as one option among several.</div>
+  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the field-notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/power-platform-alm</p>
 </div>
 </body>
@@ -1799,6 +1853,27 @@ def _clean_epub_article(
             image_assets[key] = name
         img["src"] = "../" + image_assets[key]
         img["alt"] = _clean_text(str(img.get("alt", "")))
+    # Convert Material tab sets into sequential labelled sections for e-readers.
+    for tabset in list(soup.select("div.tabbed-set")):
+        label_nodes = tabset.select(".tabbed-labels > label")
+        blocks = tabset.select(".tabbed-content > .tabbed-block")
+        if not blocks:
+            blocks = tabset.find_all("div", class_="tabbed-block")
+        labels = [_clean_text(label.get_text(" ", strip=True)) for label in label_nodes]
+        section = soup.new_tag("section")
+        section["class"] = "approach-tabs"
+        for idx, block in enumerate(blocks):
+            if idx < len(labels) and labels[idx]:
+                label_tag = soup.new_tag("div")
+                label_tag["class"] = "tab-label"
+                label_tag.string = labels[idx]
+                section.append(label_tag)
+            wrapper = soup.new_tag("div")
+            wrapper["class"] = "tab-content"
+            for child in list(block.children):
+                wrapper.append(child.extract())
+            section.append(wrapper)
+        tabset.replace_with(section)
     # Remove header/footer navigation if any.
     for sel in [".md-content__inner > .md-source-file", ".md-typeset > .footnote "]:
         for node in soup.select(sel):
@@ -1922,7 +1997,7 @@ def _build_epub(
     book.add_item(css_item)
 
     front_item = epub.EpubHtml(
-        title="About this fieldbook",
+        title="About this book",
         file_name="text/about.xhtml",
         lang="en-GB",
         content=_epub_frontmatter_html(len(chapters), stats_text),
@@ -1931,7 +2006,7 @@ def _build_epub(
     book.add_item(front_item)
 
     book.toc = (
-        epub.Link("text/about.xhtml", "About this fieldbook", "about"),
+        epub.Link("text/about.xhtml", "About this book", "about"),
         *(epub.Link(ch.chapter_file, ch.title, ch.slug) for ch in chapters),
     )
     book.spine = [
@@ -2008,15 +2083,15 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ dia
             return box[2] - box[0]
 
     f_top = load_font(regular_path, 30)
-    f_title = load_font(bold_path, 142)
-    f_title2 = load_font(bold_path, 172)
+    f_title = load_font(bold_path, 132)
+    f_title2 = load_font(bold_path, 132)
     f_preview = load_font(regular_path, 58)
     f_sub = load_font(regular_path, 48)
     f_author = load_font(bold_path, 46)
     f_meta = load_font(regular_path, 30)
 
     # Top labels
-    draw.text((margin_x, 150), "POWER PLATFORM ALM FIELDBOOK  /  FIELD NOTEBOOK", font=f_top, fill=ink)
+    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM  /  FIELD NOTEBOOK", font=f_top, fill=ink)
     right_label = "PREVIEW EDITION 1.0  ·  2026"
     draw.text((width - 130 - text_w(right_label, f_top), 150), right_label, font=f_top, fill=muted)
     draw.line([(margin_x, 210), (width - 130, 210)], fill=ink, width=4)
@@ -2046,12 +2121,11 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "62 chapters · 25+ dia
     # Main title with highlighter
     y_title = 930
     draw.rectangle((margin_x - 10, y_title + 132, margin_x + 1190, y_title + 186), fill=yellow + (235,))
-    draw.text((margin_x, y_title), "Power Platform ALM", font=f_title, fill=ink)
-    draw.text((margin_x, y_title + 190), "Fieldbook", font=f_title2, fill=ink)
-    draw.text((margin_x + 900, y_title + 215), "(Preview)", font=f_preview, fill=red_deep)
+    draw.text((margin_x, y_title), "Power Platform", font=f_title, fill=ink)
+    draw.text((margin_x, y_title + 170), "Enterprise ALM", font=f_title2, fill=ink)
 
     # Subtitle
-    y_sub = y_title + 430
+    y_sub = y_title + 390
     draw.text((margin_x, y_sub), "Practical application lifecycle management for", font=f_sub, fill=ink_soft)
     draw.text((margin_x, y_sub + 68), "Power Apps, Power Automate, Power Pages and Dynamics 365", font=f_sub, fill=ink_soft)
     draw.line([(margin_x, y_sub + 160), (margin_x + 580, y_sub + 160)], fill=yellow, width=14)
@@ -2099,7 +2173,7 @@ def build_fieldbook_ebooks(
     _build_pdf(chapters, output_dir, pdf_path, stats_text=stats_text)
     _build_epub(chapters, output_dir, epub_path, stats_text=stats_text)
     print(
-        f"Built Fieldbook ebooks for {version} ({ref}): "
+        f"Built Enterprise ALM ebooks for {version} ({ref}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
     )
     return [pdf_path, epub_path]
