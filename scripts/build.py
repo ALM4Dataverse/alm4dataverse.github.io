@@ -29,6 +29,7 @@ DEFAULT_SOCIAL_IMAGE_URL = "https://alm4dataverse.github.io/stable/assets/images
 SITE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ORDER = [
     "alm4dataverse",
+    "power-platform-alm",
     "powershell",
     "migration4dataverse",
     "azdo-extensions",
@@ -50,6 +51,23 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "seo_title": "ALM4Dataverse documentation - Dataverse ALM with GitHub Actions or Azure DevOps",
         "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.",
         "seo_operating_system": "Windows, Linux, macOS",
+    },
+    "power-platform-alm": {
+        "id": "power-platform-alm",
+        "site_name": "Power Platform ALM Fieldbook (Preview)",
+        "switcher_title": "ALM Fieldbook (Preview)",
+        "prefix": "power-platform-alm",
+        "repository": "ALM4Dataverse/PowerPlatform-ALM-Fieldbook",
+        "docs_path": "docs",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "brand/logo.png",
+        "favicon_path": "brand/favicon.svg",
+        "social_image_path": "brand/social-card.png",
+        "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
+        "seo_title": "Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365",
+        "seo_description": "A neutral preview fieldbook for Power Platform ALM: principles, environments, source control, delivery, testing, approvals and recovery.",
+        "seo_operating_system": "Web",
     },
     "powershell": {
         "id": "powershell",
@@ -1114,6 +1132,51 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+
+    def chapter(label: str, rel_path: str) -> Any:
+        if rel_path not in files:
+            return {}
+        used.add(rel_path)
+        return {label: rel_path}
+
+    overview = chapter("Guide overview", "overview.md")
+    if overview:
+        nav.append(overview)
+    foundations = group(
+        "Foundations",
+        chapter("Principles and best practices", "principles.md"),
+        chapter("Environments, solutions and branching", "environments-and-solutions.md"),
+        chapter("Source control and repositories", "source-control.md"),
+        chapter("Approaches compared", "approaches.md"),
+    )
+    if foundations:
+        nav.append(foundations)
+    delivery = group(
+        "Delivery pipeline",
+        chapter("Builds and release artifacts", "build-and-artifacts.md"),
+        chapter("Deployment settings and identities", "deployment-settings.md"),
+        chapter("Data, assets and hooks", "data-assets-hooks.md"),
+        chapter("Testing and validation", "testing-validation.md"),
+        chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
+    )
+    if delivery:
+        nav.append(delivery)
+    operations = group(
+        "Operations",
+        chapter("Security, governance and operations", "security-governance.md"),
+        chapter("Custom pipeline reference map", "custom-pipeline-reference.md"),
+    )
+    if operations:
+        nav.append(operations)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
+
+
 def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1616,6 +1679,12 @@ def build_site(args: argparse.Namespace) -> None:
             favicon_extension = favicon_source.suffix.lower() or ".png"
             favicon_name = f"assets/images/favicon{favicon_extension}"
             shutil.copy2(favicon_source, assets_dir / "images" / f"favicon{favicon_extension}")
+        social_image_name = ""
+        social_image_source = source_root / str(project.get("social_image_path", ""))
+        if project.get("social_image_path") and social_image_source.exists():
+            social_image_extension = social_image_source.suffix.lower() or ".png"
+            social_image_name = f"assets/images/social-card{social_image_extension}"
+            shutil.copy2(social_image_source, assets_dir / "images" / f"social-card{social_image_extension}")
         if compatibility is not None:
             shutil.copy2(temp_dir / "compatibility.json", assets_dir / "compatibility.json")
 
@@ -1663,6 +1732,7 @@ def build_site(args: argparse.Namespace) -> None:
 
         nav_builders = {
             "alm4dataverse": build_alm4dataverse_nav,
+            "power-platform-alm": build_power_platform_alm_nav,
             "powershell": build_powershell_nav,
             "migration4dataverse": build_migration4dataverse_nav,
             "azdo-extensions": build_azdo_extensions_nav,
@@ -1733,8 +1803,15 @@ def build_site(args: argparse.Namespace) -> None:
         config["theme"]["custom_dir"] = str(site_root / "overrides")
         config["theme"]["logo"] = logo_name
         config["theme"]["favicon"] = favicon_name
+        if project.get("brand_css"):
+            extra_css = list(config.get("extra_css") or [])
+            if str(project["brand_css"]) not in extra_css:
+                extra_css.append(str(project["brand_css"]))
+            config["extra_css"] = extra_css
         social_image_url = DEFAULT_SOCIAL_IMAGE_URL
-        if Path(logo_name).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+        if social_image_name:
+            social_image_url = f"{site_url.rstrip('/')}/{social_image_name}"
+        elif Path(logo_name).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
             social_image_url = f"{site_url.rstrip('/')}/{logo_name}"
         config["extra"] = {
             "current_version": selector_version,
