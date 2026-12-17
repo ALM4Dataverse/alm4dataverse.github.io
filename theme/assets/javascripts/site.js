@@ -228,6 +228,42 @@
       });
   }
 
+  function initSearchShortcut() {
+    var projectMeta = document.querySelector('meta[name="alm-project"]');
+    var isFieldbook = projectMeta && projectMeta.getAttribute('content') === 'power-platform-alm';
+    var form = document.querySelector('.md-search__form');
+    if (form && !isFieldbook && !form.querySelector('.alm-search-hint')) {
+      var hint = document.createElement('span');
+      hint.className = 'alm-search-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.textContent = 'Ctrl K';
+      form.appendChild(hint);
+    }
+    var field = document.querySelector('.md-search__input');
+    if (field && !isFieldbook) {
+      field.placeholder = 'Search documentation';
+      field.setAttribute('aria-label', 'Search documentation');
+    }
+    document.addEventListener('keydown', function (event) {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') {
+        return;
+      }
+      if (isFieldbook) {
+        return;
+      }
+      var toggle = document.getElementById('__search');
+      var searchInput = document.querySelector('.md-search__input');
+      if (!toggle || !searchInput) {
+        return;
+      }
+      event.preventDefault();
+      if (!toggle.checked) {
+        toggle.click();
+      }
+      searchInput.focus();
+    });
+  }
+
   function initMermaid() {
     var diagrams = document.querySelectorAll('.mermaid');
     if (!diagrams.length) {
@@ -238,15 +274,27 @@
         var mermaid = module.default;
         var dark = document.documentElement.getAttribute('data-md-color-scheme') === 'slate'
           || document.body.getAttribute('data-md-color-scheme') === 'slate';
+        var projectMeta = document.querySelector('meta[name="alm-project"]');
+        var isFieldbook = projectMeta && projectMeta.getAttribute('content') === 'power-platform-alm';
+        var themeVariables = isFieldbook
+          ? {
+              primaryColor: '#e6faf2',
+              primaryTextColor: '#102a23',
+              primaryBorderColor: '#1d9a6c',
+              lineColor: '#147a58'
+            }
+          : {
+              primaryColor: '#ecfdf5',
+              primaryTextColor: '#134e4a',
+              primaryBorderColor: '#0f766e',
+              lineColor: '#0f766e',
+              secondaryColor: '#f2f4f7',
+              tertiaryColor: '#f9fafb'
+            };
         mermaid.initialize({
           startOnLoad: false,
           theme: dark ? 'dark' : 'base',
-          themeVariables: {
-            primaryColor: '#e6faf2',
-            primaryTextColor: '#102a23',
-            primaryBorderColor: '#1d9a6c',
-            lineColor: '#147a58'
-          }
+          themeVariables: themeVariables
         });
         mermaid.run({ nodes: diagrams });
       })
@@ -260,12 +308,14 @@
       initProjectSelector();
       initVersionSelector();
       initProfileSelector();
+      initSearchShortcut();
       initMermaid();
     });
   } else {
     initProjectSelector();
     initVersionSelector();
     initProfileSelector();
+    initSearchShortcut();
     initMermaid();
   }
 })();

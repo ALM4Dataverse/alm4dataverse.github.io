@@ -11,9 +11,7 @@ description: A PowerShell module for connecting to Microsoft Dataverse to query 
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.png" alt="Rnwood.Dataverse.Data.PowerShell">
-        </div>
+        <div class="alm-hero__eyebrow">PowerShell module for Microsoft Dataverse</div>
         <h1 class="alm-hero__title--long">Rnwood.Dataverse.Data.PowerShell</h1>
         <p class="alm-hero__lead">
           A PowerShell module for connecting to Microsoft Dataverse to query and update
@@ -23,6 +21,12 @@ description: A PowerShell module for connecting to Microsoft Dataverse to query 
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/installation/">Install the module</a>
           <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart/">Quick start guide</a>
+        </div>
+        <div class="alm-hero__meta">
+          <span>Windows PowerShell 5.1</span>
+          <span>PowerShell 7</span>
+          <span>Windows, Linux and macOS</span>
+          <span>Records, solutions and metadata</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
