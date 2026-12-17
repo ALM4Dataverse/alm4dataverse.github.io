@@ -26,7 +26,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout Power Platform ALM Fieldbook (Preview) documentation source
+      - name: Checkout Power Platform Enterprise ALM documentation source
         uses: actions/checkout@v4
         with:
           repository: ALM4Dataverse/PowerPlatform-ALM-Fieldbook
@@ -190,10 +190,6 @@ jobs:
           test -f build/power-platform-alm/latest/security-governance/index.html
           test -f build/power-platform-alm/latest/release-supply-chain/index.html
           test -f build/power-platform-alm/latest/governance-and-operations/index.html
-          test -f build/power-platform-alm/latest/custom-pipeline-reference/index.html
-          test -f build/power-platform-alm/latest/lifecycle-stages-reference/index.html
-          test -f build/power-platform-alm/latest/custom-pipeline-checklist/index.html
-          test -f build/power-platform-alm/latest/custom-pipeline-references/index.html
           test -f build/power-platform-alm/latest/glossary/index.html
           test -f build/power-platform-alm/latest/anti-patterns/index.html
           test -f build/power-platform-alm/latest/anti-patterns/editing-production-directly/index.html
@@ -214,6 +210,7 @@ jobs:
           test -f build/power-platform-alm/latest/release-cadence-and-feature-flags/index.html
           test -f build/power-platform-alm/latest/copilot-studio-agents/index.html
           test -f build/power-platform-alm/latest/copilot-harness-quirks/index.html
+          test -f build/power-platform-alm/latest/copilot-managed-runtime/index.html
           test -f build/power-platform-alm/latest/connections-and-connection-references/index.html
           test -f build/power-platform-alm/latest/power-apps-canvas/index.html
           test -f build/power-platform-alm/latest/power-automate-cloud-flows/index.html
@@ -228,8 +225,8 @@ jobs:
           test -f build/power-platform-alm/latest/artifacts/security-roles-assignments/index.html
           test -f build/power-platform-alm/latest/artifacts/deployment-hooks-scripts/index.html
           test -f build/power-platform-alm/latest/artifacts/release-artifacts-evidence/index.html
-          test -s build/power-platform-alm/latest/ebook/power-platform-alm-fieldbook.pdf
-          test -s build/power-platform-alm/latest/ebook/power-platform-alm-fieldbook.epub
+          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm.pdf
+          test -s build/power-platform-alm/latest/ebook/power-platform-enterprise-alm.epub
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
@@ -268,6 +265,13 @@ jobs:
               "alm4dataverse-toolbox",
               "powershell-toolbox",
           )
+          pages = list((site / "power-platform-alm" / "latest").rglob("index.html"))
+          assert pages, "missing built book pages"
+          for built_page in pages:
+              page_text = built_page.read_text(encoding="utf-8")
+              assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
+          book_sample = (site / "power-platform-alm" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
+          assert "tabbed-set" in book_sample and "Custom Azure DevOps pipeline" in book_sample and "Custom GitHub Actions workflow" in book_sample
           descriptions = set()
           for project in projects:
               index = site / ("" if project == "alm4dataverse" else project) / "latest" / "index.html"
@@ -300,20 +304,21 @@ jobs:
           guide = (site / "power-platform-alm" / "latest" / "index.html").read_text(encoding="utf-8")
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
-          assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
-          assert "74 chapters" in guide
+          assert "<title>Power Platform Enterprise ALM - Practical ALM for Power Apps and Dynamics 365</title>" in guide
+          assert "71 chapters" in guide
+          assert "Implementation by approach" in guide
           assert 'href="branching-strategies/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
           assert 'href="quick-answers/"' in guide
           for section in ("foundations", "delivery-pipeline", "operations-and-reference", "choose-a-route"):
               assert f'href="{section}/"' in guide
-          assert 'href="ebook/power-platform-alm-fieldbook.pdf"' in guide
-          assert 'href="ebook/power-platform-alm-fieldbook.epub"' in guide
+          assert 'href="ebook/power-platform-enterprise-alm.pdf"' in guide
+          assert 'href="ebook/power-platform-enterprise-alm.epub"' in guide
           ebook_dir = site / "power-platform-alm" / "latest" / "ebook"
-          pdf_bytes = (ebook_dir / "power-platform-alm-fieldbook.pdf").read_bytes()
+          pdf_bytes = (ebook_dir / "power-platform-enterprise-alm.pdf").read_bytes()
           assert pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 200_000
-          epub_path = ebook_dir / "power-platform-alm-fieldbook.epub"
+          epub_path = ebook_dir / "power-platform-enterprise-alm.epub"
           assert zipfile.is_zipfile(epub_path)
           with zipfile.ZipFile(epub_path) as archive:
               assert archive.read("mimetype") == b"application/epub+zip"

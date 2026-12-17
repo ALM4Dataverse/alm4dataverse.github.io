@@ -54,8 +54,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "power-platform-alm": {
         "id": "power-platform-alm",
-        "site_name": "Power Platform ALM Fieldbook (Preview)",
-        "switcher_title": "ALM Fieldbook (Preview)",
+        "site_name": "Power Platform Enterprise ALM",
+        "switcher_title": "Enterprise ALM",
         "prefix": "power-platform-alm",
         "repository": "ALM4Dataverse/PowerPlatform-ALM-Fieldbook",
         "docs_path": "docs",
@@ -65,8 +65,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "favicon_path": "brand/favicon.svg",
         "social_image_path": "brand/social-card.png",
         "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
-        "seo_title": "Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365",
-        "seo_description": "A practical British preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, builds, delivery, testing and recovery.",
+        "seo_title": "Power Platform Enterprise ALM - Practical ALM for Power Apps and Dynamics 365",
+        "seo_description": "Power Platform Enterprise ALM: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
         "seo_operating_system": "Web",
     },
     "powershell": {
@@ -1243,6 +1243,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             "Platform guides",
             chapter("Copilot Studio agents in ALM", "copilot-studio-agents.md"),
             chapter("Copilot harness and lifecycle quirks", "copilot-harness-quirks.md"),
+            chapter("Copilot Managed Runtime apps in ALM", "copilot-managed-runtime.md"),
             chapter("Power Apps canvas apps in ALM", "power-apps-canvas.md"),
             chapter("Power Automate cloud flows in ALM", "power-automate-cloud-flows.md"),
             chapter("Dataverse for Teams environments in ALM", "dataverse-for-teams.md"),
@@ -1270,13 +1271,6 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Security, governance and operations", "security-governance.md"),
             chapter("Securing the release supply chain", "release-supply-chain.md"),
             chapter("Governance and operations", "governance-and-operations.md"),
-        ),
-        group(
-            "Custom pipeline reference",
-            chapter("Custom pipeline reference map", "custom-pipeline-reference.md"),
-            chapter("Lifecycle stages and building blocks", "lifecycle-stages-reference.md"),
-            chapter("Security and reliability checklist", "custom-pipeline-checklist.md"),
-            chapter("References and building blocks", "custom-pipeline-references.md"),
         ),
     )
     if operations:

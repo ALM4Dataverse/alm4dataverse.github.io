@@ -478,6 +478,53 @@ body {
   color: var(--pp-ink);
 }
 
+.md-typeset .tabbed-set {
+  margin: 1.7rem 0 1.9rem;
+  border: 1px solid rgba(28, 47, 84, 0.24);
+  border-left: 4px solid #cbb55a;
+  background: rgba(255, 253, 244, 0.68);
+  border-radius: 2px;
+}
+
+.md-typeset .tabbed-labels {
+  box-shadow: none;
+  border-bottom: 1px solid rgba(28, 47, 84, 0.18);
+  padding: 0 0.35rem;
+}
+
+.md-typeset .tabbed-labels > label {
+  color: var(--pp-muted);
+  font-family: var(--pp-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  padding: 0.7rem 0.65rem 0.55rem;
+}
+
+.md-typeset .tabbed-labels > label:hover {
+  color: var(--pp-ink);
+}
+
+.md-typeset .tabbed-content {
+  padding: 0.8rem 1rem 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.62;
+}
+
+.md-typeset .tabbed-block > :first-child { margin-top: 0; }
+.md-typeset .tabbed-block > :last-child { margin-bottom: 0; }
+
+[data-md-color-scheme="slate"] .md-typeset .tabbed-set {
+  border-color: rgba(238, 241, 244, 0.24);
+  border-left-color: #8f8149;
+  background: rgba(23, 35, 60, 0.7);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .tabbed-labels {
+  border-bottom-color: rgba(238, 241, 244, 0.18);
+}
+
 .md-typeset hr {
   border-color: #aeb9c9;
 }

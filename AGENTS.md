@@ -30,11 +30,11 @@ instructions for the site live here.
 - Any user-facing README or example in this repository must follow the same style: accurate
   commands, current headings/anchors, no contradictory or stale instructions, and no implemented
   behavior described vaguely.
-- For Power Platform ALM Fieldbook changes, follow the source repository's `AGENTS.md` for
+- For Power Platform Enterprise ALM changes, follow the source repository's `AGENTS.md` for
   the author's British English voice, footnote format, page-size limits, glossary,
-  anti-patterns, diagram rules and section landings. Keep the Fieldbook landing copy,
-  navigation labels, `.fieldbook-footnote` styling and PDF/EPUB ebook output in step with
-  that source. Do not introduce an ALM4Dataverse-primary heading on Fieldbook pages.
+  anti-patterns, diagram rules and section landings. Keep the Enterprise ALM landing copy,
+  navigation labels, implementation tab styling and PDF/EPUB ebook output in step with
+  that source. Do not introduce an ALM4Dataverse-primary heading on Enterprise ALM pages; keep the three implementation tabs.
 
 ## Publishing and versioning
 

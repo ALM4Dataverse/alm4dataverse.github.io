@@ -3,8 +3,8 @@ hide:
   - navigation
   - toc
   - path
-title: Power Platform ALM Fieldbook (Preview)
-description: "A practical British preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, builds, delivery, testing and recovery."
+title: Power Platform Enterprise ALM
+description: "Power Platform Enterprise ALM: practical guidance for Power Apps and Dynamics 365, with implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions."
 ---
 
 <div class="ppalm-home">
@@ -15,18 +15,19 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
     </div>
     <div class="ppalm-tab">Preview / Field note 01</div>
     <div class="ppalm-top">
-      <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
+      <span><b>Power Platform Enterprise ALM</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>74 chapters · 25+ diagrams</span>
+      <span>71 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
-      <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
-      <h1><mark>Power Platform ALM</mark><br>Fieldbook <span class="ppalm-preview">(Preview)</span></h1>
+      <div class="ppalm-eyebrow">Subject: enterprise application lifecycle management for Power Apps &amp; Dynamics 365</div>
+      <h1><mark>Power Platform</mark><br>Enterprise ALM</h1>
       <p class="ppalm-lead">
-        A practical field notebook for getting Power Platform and Dynamics 365 changes
-        into production without losing your grip on what went where. It's a preview, so
-        expect rough edges, but it explains the trade-offs, the evidence you need and how
-        to pick tools that actually fit the job.
+        A practical field notebook for getting Power Platform, Dynamics 365 and
+        Copilot apps into production without losing your grip on what went where.
+        Each chapter explains the trade-offs and evidence you need, then opens tabs for
+        <strong>ALM4Dataverse</strong>, a <strong>custom Azure DevOps pipeline</strong>
+        and a <strong>custom GitHub Actions workflow</strong> so you can implement each route.
       </p>
       <div class="ppalm-annotation">Preview - We're working on it!</div>
       <div class="ppalm-actions">
@@ -35,18 +36,18 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
       </div>
     </section>
 
-    <section class="ppalm-download" aria-label="Download the Fieldbook ebook">
+    <section class="ppalm-download" aria-label="Download the book ebook">
       <div>
-        <div class="ppalm-note__label">Download the fieldbook</div>
+        <div class="ppalm-note__label">Download the book</div>
         <p>
-          Take the whole fieldbook with you. The PDF keeps the printed notebook
+          Take the whole book with you. The PDF keeps the printed notebook
           layout for desktop reading or printing; the EPUB reflows for e-readers,
-          phones and tablets.
+          phones and tablets. Both include the implementation tabs.
         </p>
       </div>
       <div class="ppalm-actions">
-        <a class="ppalm-btn ppalm-btn--primary" href="ebook/power-platform-alm-fieldbook.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-        <a class="ppalm-btn ppalm-btn--alt" href="ebook/power-platform-alm-fieldbook.epub">Download EPUB <span aria-hidden="true">↓</span></a>
+        <a class="ppalm-btn ppalm-btn--primary" href="ebook/power-platform-enterprise-alm.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <a class="ppalm-btn ppalm-btn--alt" href="ebook/power-platform-enterprise-alm.epub">Download EPUB <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -58,8 +59,8 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
             <h2><a href="foundations/">01 / Foundations <span aria-hidden="true">→</span></a></h2>
             <p>
               Principles, environments, solution design, branching, source control and
-              delivery approaches. Start here if you're working out how delivery should
-              hang together.
+              delivery approaches. Start here if you're working out how enterprise delivery
+              should hang together.
               <a href="overview/">Guide overview</a> ·
               <a href="quick-answers/">Quick answers</a> ·
               <a href="principles/">Principles</a> ·
@@ -76,11 +77,13 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
           <div>
             <h2><a href="delivery-pipeline/">02 / Delivery pipeline <span aria-hidden="true">→</span></a></h2>
             <p>
-              Immutable builds, target settings and identities, data, assets, hooks,
-              testing, approvals and recovery. This is the practical mechanics of shipping
-              a release and knowing what actually happened.
+              Immutable builds, target settings and identities, connections, data, assets,
+              hooks, testing, approvals and recovery. This is the practical mechanics of
+              shipping a release and knowing what actually happened.
               <a href="build-and-artifacts/">Builds and artefacts</a> ·
+              <a href="build-process/">Build process</a> ·
               <a href="deployment-settings/">Deployment settings</a> ·
+              <a href="connections-and-connection-references/">Connections</a> ·
               <a href="data-assets-hooks/">Data, assets and hooks</a> ·
               <a href="testing-validation/">Testing and validation</a> ·
               <a href="approvals-recovery/">Approvals and recovery</a>
@@ -92,10 +95,12 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
           <div>
             <h2><a href="operations-and-reference/">03 / Operations &amp; reference <span aria-hidden="true">→</span></a></h2>
             <p>
-              Security, governance, day-to-day operations and a reference map for building
-              your own pipeline from provider tooling.
+              Security, governance, day-to-day operations and platform guides for Copilot
+              Studio, Copilot Managed Runtime, canvas apps, cloud flows and Teams environments.
               <a href="security-governance/">Security and governance</a> ·
-              <a href="custom-pipeline-reference/">Custom pipeline reference map</a>
+              <a href="release-supply-chain/">Release supply chain</a> ·
+              <a href="copilot-managed-runtime/">Copilot Managed Runtime</a> ·
+              <a href="copilot-studio-agents/">Copilot Studio agents</a>
             </p>
           </div>
         </div>
@@ -107,7 +112,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
               <a href="overview/">New to ALM</a> ·
               <a href="quick-answers/">Quick answers</a> ·
               <a href="choosing-an-approach/">Choosing an approach</a> ·
-              <a href="custom-pipeline-reference/">Building my own pipeline</a> ·
+              <a href="delivery-pipeline/">Building my own pipeline</a> ·
               <a href="approvals-recovery/">Preparing for production</a> ·
               <a href="anti-patterns/">Anti-patterns</a> ·
               <a href="glossary/">Glossary</a>
@@ -120,19 +125,21 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
         <div class="ppalm-note">
           <div class="ppalm-note__label">Margin note · neutrality</div>
           <p>
-            This fieldbook is written by the
+            This book is written by the
             <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a>, but
             tries to stay <span class="ppalm-highlight">neutral</span>. I've tried to give
-            every approach a fair hearing — where it fits, where it doesn't — and to treat
+            every approach a fair hearing - where it fits, where it doesn't - and to treat
             ALM4Dataverse as one option among several.
           </p>
         </div>
         <div class="ppalm-note">
-          <div class="ppalm-note__label">Reference list</div>
+          <div class="ppalm-note__label">Implementation tabs</div>
           <p>
-            Every chapter finishes with the official Microsoft Learn, Azure DevOps, GitHub,
-            Entra, PAC CLI and Power Platform references you'll want if you're building your
-            own pipeline.
+            Every chapter opens <strong>ALM4Dataverse</strong>, <strong>custom Azure DevOps
+            pipeline</strong> and <strong>custom GitHub Actions workflow</strong> tabs, giving
+            the tasks, actions, commands and controls for that route. Power Platform
+            Pipelines remains in the comparisons where it affects a decision, but this book
+            concentrates its implementation depth on the three enterprise paths.
           </p>
           <p>
             <b>Preview · Ed. 1.0</b> · Open reference. Check licensing, preview status and
@@ -143,8 +150,8 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
     </div>
 
     <div class="ppalm-foot">
-      <span>Power Platform ALM Fieldbook (Preview)</span>
-      <span>Field notebook / Preview · Ed. 1.0</span>
+      <span>Power Platform Enterprise ALM</span>
+      <span>Enterprise ALM / Preview · Ed. 1.0</span>
       <span>Page 01</span>
     </div>
   </div>
