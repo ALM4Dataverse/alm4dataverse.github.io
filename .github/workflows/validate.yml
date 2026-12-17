@@ -164,6 +164,7 @@ jobs:
           test -f build/power-platform-alm/latest/core-principles/index.html
           test -f build/power-platform-alm/latest/environments-and-solutions/index.html
           test -f build/power-platform-alm/latest/environment-topology/index.html
+          test -f build/power-platform-alm/latest/branching-strategies/index.html
           test -f build/power-platform-alm/latest/solutions-and-branching/index.html
           test -f build/power-platform-alm/latest/source-control/index.html
           test -f build/power-platform-alm/latest/repository-structure/index.html
@@ -290,7 +291,8 @@ jobs:
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
-          assert "63 chapters" in guide
+          assert "64 chapters" in guide
+          assert 'href="branching-strategies/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
           assert 'href="quick-answers/"' in guide
