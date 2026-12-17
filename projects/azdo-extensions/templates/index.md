@@ -35,24 +35,28 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
         <ul>
           <li>
             <a href="guide/#service-connection-setup">
+              <span class="alm-glyph alm-i-plug alm-start-card__icon" aria-hidden="true"></span>
               <strong>Set up a service connection</strong>
               <span>Configure workload identity, managed identity or client secret.</span>
             </a>
           </li>
           <li>
             <a href="guide/#task-configuration">
+              <span class="alm-glyph alm-i-sliders alm-start-card__icon" aria-hidden="true"></span>
               <strong>Configure the task</strong>
               <span>Add <code>ALM4DataverseSetConnectionVariables@1</code> to your pipeline.</span>
             </a>
           </li>
           <li>
             <a href="guide/#using-output-variables">
+              <span class="alm-glyph alm-i-variables alm-start-card__icon" aria-hidden="true"></span>
               <strong>Use output variables</strong>
               <span>Pass the environment URL, application ID and tenant ID to later steps.</span>
             </a>
           </li>
           <li>
             <a href="guide/#using-with-defaultazurecredential">
+              <span class="alm-glyph alm-i-lock alm-start-card__icon" aria-hidden="true"></span>
               <strong>Authenticate Azure tools</strong>
               <span>Set the Azure environment variables used by Azure CLI, Az and .NET.</span>
             </a>
@@ -70,22 +74,27 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/#service-connection-setup">
+          <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
           <strong>Workload identity federation</strong>
           <span>Passwordless authentication using Microsoft Entra workload identity federation.</span>
         </a>
         <a class="alm-link-card" href="guide/#managed-service-identity">
+          <span class="alm-icon-tile alm-i-id-card" aria-hidden="true"></span>
           <strong>Managed service identity</strong>
           <span>Passwordless authentication using an Azure-hosted managed identity.</span>
         </a>
         <a class="alm-link-card" href="guide/#output-variables">
+          <span class="alm-icon-tile alm-i-variables" aria-hidden="true"></span>
           <strong>Output variables</strong>
           <span>Standard connection variables for the environment URL, application (client) ID and tenant ID.</span>
         </a>
         <a class="alm-link-card" href="guide/#using-with-defaultazurecredential">
+          <span class="alm-icon-tile alm-i-cloud" aria-hidden="true"></span>
           <strong>Azure SDK integration</strong>
           <span>Set <code>AZURE_</code> environment variables for Azure CLI, Az and .NET.</span>
         </a>
         <a class="alm-link-card" href="marketplace-overview/">
+          <span class="alm-icon-tile alm-i-store" aria-hidden="true"></span>
           <strong>Marketplace overview</strong>
           <span>Summary of features and usage for the extension listing.</span>
         </a>

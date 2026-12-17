@@ -34,24 +34,28 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         <ul>
           <li>
             <a href="guide/#install">
+              <span class="alm-glyph alm-i-download alm-start-card__icon" aria-hidden="true"></span>
               <strong>Install the tool</strong>
               <span>Use Power Platform ToolBox Desktop or XrmToolBox on Windows.</span>
             </a>
           </li>
           <li>
             <a href="guide/#review-changes-before-applying">
+              <span class="alm-glyph alm-i-eye alm-start-card__icon" aria-hidden="true"></span>
               <strong>Review changes before applying</strong>
               <span>See what setup will change and confirm the affected environments.</span>
             </a>
           </li>
           <li>
             <a href="guide/#setup-results">
+              <span class="alm-glyph alm-i-list-check alm-start-card__icon" aria-hidden="true"></span>
               <strong>Understand the results</strong>
               <span>See what completed, failed or still needs attention.</span>
             </a>
           </li>
           <li>
             <a href="#screenshots">
+              <span class="alm-glyph alm-i-image alm-start-card__icon" aria-hidden="true"></span>
               <strong>Browse screenshots</strong>
               <span>Setup, preview, confirmation and dashboard examples.</span>
             </a>
@@ -104,26 +108,32 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/#install">
+          <span class="alm-icon-tile alm-i-monitor" aria-hidden="true"></span>
           <strong>Use Power Platform ToolBox Desktop</strong>
           <span>Install the tool from the ToolBox marketplace and follow the setup steps.</span>
         </a>
         <a class="alm-link-card" href="guide/#install">
+          <span class="alm-icon-tile alm-i-window" aria-hidden="true"></span>
           <strong>Use XrmToolBox on Windows</strong>
           <span>Install ALM4Dataverse Setup and Dashboard from the XrmToolBox Tool Library.</span>
         </a>
         <a class="alm-link-card" href="guide/#review-changes-before-applying">
+          <span class="alm-icon-tile alm-i-eye" aria-hidden="true"></span>
           <strong>Preview changes first</strong>
           <span>Review planned changes before anything is applied.</span>
         </a>
         <a class="alm-link-card" href="guide/#confirm-and-apply">
+          <span class="alm-icon-tile alm-i-check-circle" aria-hidden="true"></span>
           <strong>Confirm and apply</strong>
           <span>Confirm the repository, environments and planned actions.</span>
         </a>
         <a class="alm-link-card" href="guide/#setup-results">
+          <span class="alm-icon-tile alm-i-list-check" aria-hidden="true"></span>
           <strong>Check the results</strong>
           <span>See completed, failed, skipped and unconfirmed actions.</span>
         </a>
         <a class="alm-link-card" href="#screenshots">
+          <span class="alm-icon-tile alm-i-image" aria-hidden="true"></span>
           <strong>View the screenshots</strong>
           <span>See setup and dashboard examples from both apps.</span>
         </a>
@@ -142,14 +152,17 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/setup/automated-setup/">
+          <span class="alm-icon-tile alm-i-book" aria-hidden="true"></span>
           <strong>Setup guide</strong>
           <span>How guided setup works for GitHub Actions and Azure DevOps.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/setup/automated-setup/#project-dashboard-preview">
+          <span class="alm-icon-tile alm-i-layout" aria-hidden="true"></span>
           <strong>Project dashboard</strong>
           <span>What the dashboard shows and how to use it.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/config/alm-config/">
+          <span class="alm-icon-tile alm-i-sliders" aria-hidden="true"></span>
           <strong>Configuration reference</strong>
           <span>Every setup and deployment setting.</span>
         </a>

@@ -36,30 +36,35 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
         <ul>
           <li>
             <a href="cli/">
+              <span class="alm-glyph alm-i-terminal alm-start-card__icon" aria-hidden="true"></span>
               <strong>Run a migration with the CLI</strong>
               <span>Download the CLI, define a <code>.m4d</code> file and run it.</span>
             </a>
           </li>
           <li>
             <a href="concepts/migration-basics/">
+              <span class="alm-glyph alm-i-book alm-start-card__icon" aria-hidden="true"></span>
               <strong>Understand the basics</strong>
               <span>Sources, transforms, filters, targets and connections.</span>
             </a>
           </li>
           <li>
             <a href="configuration/">
+              <span class="alm-glyph alm-i-sliders alm-start-card__icon" aria-hidden="true"></span>
               <strong>Configure migration steps</strong>
               <span>Step types, storage connectors, file formats and callbacks.</span>
             </a>
           </li>
           <li>
             <a href="connectors/sources/">
+              <span class="alm-glyph alm-i-plug alm-start-card__icon" aria-hidden="true"></span>
               <strong>Choose connectors</strong>
               <span>Source and target connectors and supported file formats.</span>
             </a>
           </li>
           <li>
             <a href="cmdlets/migration-dashboard/">
+              <span class="alm-glyph alm-i-activity alm-start-card__icon" aria-hidden="true"></span>
               <strong>Monitor and recover a run</strong>
               <span>Follow progress in the local dashboard, inspect failed rows and queue recovery.</span>
             </a>
@@ -106,14 +111,17 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
       </div>
       <div class="alm-doc-links">
         <a class="alm-doc-link" href="concepts/">
+          <span class="alm-icon-tile alm-i-bulb" aria-hidden="true"></span>
           <strong>Concepts</strong>
           <span>Migration basics, dependencies, batching and recovery.</span>
         </a>
         <a class="alm-doc-link" href="connectors/sources/">
+          <span class="alm-icon-tile alm-i-plug" aria-hidden="true"></span>
           <strong>Connectors</strong>
           <span>Dataverse, files, SQL databases, cloud storage and more.</span>
         </a>
         <a class="alm-doc-link" href="reference/">
+          <span class="alm-icon-tile alm-i-code" aria-hidden="true"></span>
           <strong>Advanced PowerShell reference</strong>
           <span>Cmdlets, functions and callback contracts for interactive and custom workflows.</span>
         </a>
