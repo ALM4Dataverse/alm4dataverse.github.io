@@ -272,8 +272,6 @@ jobs:
               assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
           book_sample = (site / "power-platform-alm" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
           assert "tabbed-set" in book_sample and "Custom Azure DevOps pipeline" in book_sample and "Custom GitHub Actions workflow" in book_sample
-          assert 'id="alm-version-select"' not in guide
-          assert 'id="alm-version-select-mobile"' not in guide
           assert 'id="alm-version-select"' not in book_sample
           assert 'id="alm-version-select-mobile"' not in book_sample
           descriptions = set()
@@ -319,6 +317,8 @@ jobs:
               assert f'href="{section}/"' in guide
           assert 'href="ebook/power-platform-enterprise-alm-bible.pdf"' in guide
           assert 'href="ebook/power-platform-enterprise-alm-bible.epub"' in guide
+          assert 'id="alm-version-select"' not in guide
+          assert 'id="alm-version-select-mobile"' not in guide
           ebook_dir = site / "power-platform-alm" / "latest" / "ebook"
           pdf_bytes = (ebook_dir / "power-platform-enterprise-alm-bible.pdf").read_bytes()
           assert pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 200_000
