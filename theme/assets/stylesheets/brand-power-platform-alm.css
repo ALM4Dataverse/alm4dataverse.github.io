@@ -678,6 +678,35 @@ body {
   margin-top: 20px;
 }
 
+.ppalm-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1.5px solid var(--pp-ink);
+  background: var(--pp-note);
+  box-shadow: 3px 3px 0 var(--pp-yellow);
+}
+
+.ppalm-download .ppalm-note__label {
+  margin-bottom: 4px;
+}
+
+.ppalm-download p {
+  margin: 0;
+  color: var(--pp-ink-soft);
+  font-family: var(--pp-body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ppalm-download .ppalm-actions {
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
 .ppalm-steps {
   border-top: 2px solid var(--pp-ink);
 }
@@ -850,6 +879,12 @@ body {
   .ppalm-row {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .ppalm-download {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
   .ppalm-tab {
