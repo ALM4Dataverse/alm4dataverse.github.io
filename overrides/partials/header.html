@@ -67,7 +67,7 @@
             {% endfor %}
           </select>
         </label>
-        {% if config.extra.versions and config.extra.versions | length > 1 %}
+        {% if config.extra.show_version_selector and config.extra.versions and config.extra.versions | length > 1 %}
           <label class="alm-control" title="Documentation version">
             <span class="alm-control__label">Docs</span>
             <select class="alm-select" id="alm-version-select" aria-label="Documentation version">

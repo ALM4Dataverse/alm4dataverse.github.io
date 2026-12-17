@@ -272,6 +272,10 @@ jobs:
               assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
           book_sample = (site / "power-platform-alm" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
           assert "tabbed-set" in book_sample and "Custom Azure DevOps pipeline" in book_sample and "Custom GitHub Actions workflow" in book_sample
+          assert 'id="alm-version-select"' not in guide
+          assert 'id="alm-version-select-mobile"' not in guide
+          assert 'id="alm-version-select"' not in book_sample
+          assert 'id="alm-version-select-mobile"' not in book_sample
           descriptions = set()
           for project in projects:
               index = site / ("" if project == "alm4dataverse" else project) / "latest" / "index.html"
