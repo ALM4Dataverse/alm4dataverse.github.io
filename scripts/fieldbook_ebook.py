@@ -87,7 +87,7 @@ FRAME_WIDTH = A4_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 FRAME_HEIGHT = A4_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
 BOOK_TITLE = "Power Platform Enterprise ALM Bible"
-BOOK_SUBTITLE = "A practical enterprise ALM field notebook for Power Apps, Dynamics 365 and Copilot apps"
+BOOK_SUBTITLE = "A practical enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
 BOOK_EDITION = "Preview edition 1.0"
@@ -774,7 +774,7 @@ def _draw_cover(
     # Top labels
     c.setFillColor(INK)
     c.setFont(FONT_MONO_BOLD, 8.2)
-    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM BIBLE  /  FIELD NOTEBOOK")
+    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM BIBLE")
     c.setFont(FONT_MONO, 8.2)
     c.setFillColor(MUTED)
     c.drawRightString(width - 42, height - 58, f"PREVIEW EDITION 1.0  ·  {BOOK_YEAR}")
@@ -824,8 +824,8 @@ def _draw_cover(
     c.setFillColor(INK_SOFT)
     c.setFont(FONT_BODY, 13.5)
     subtitle_lines = [
-        "Enterprise application lifecycle management for",
-        "Power Apps, Power Automate, Power Pages and Dynamics 365",
+        "Enterprise ALM for Power Platform, Dynamics 365",
+        "and Copilot apps built on Dataverse",
     ]
     sy = title_y - 116
     for line in subtitle_lines:
@@ -845,7 +845,7 @@ def _draw_cover(
     c.drawString(margin_x, 112, BOOK_AUTHOR)
     c.setFont(FONT_MONO, 8)
     c.setFillColor(MUTED)
-    c.drawString(margin_x, 96, "ALM4Dataverse · Field notebook / Preview · Ed. 1.0")
+    c.drawString(margin_x, 96, "ALM4Dataverse · Preview edition 1.0")
     c.drawString(margin_x, 82, "alm4dataverse.github.io/power-platform-alm")
     c.drawRightString(width - 42, 82, stats_text)
     c.restoreState()
@@ -914,7 +914,7 @@ class _EbookBuilder(BaseDocTemplate):
         canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ENTERPRISE ALM BIBLE")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
-        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "FIELD NOTEBOOK  /  PREVIEW EDITION 1.0")
+        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "PREVIEW EDITION 1.0")
         canv.setStrokeColor(INK)
         canv.setLineWidth(0.65)
         canv.line(MARGIN_LEFT, top_y - 5, A4_WIDTH - MARGIN_RIGHT, top_y - 5)
@@ -928,7 +928,7 @@ class _EbookBuilder(BaseDocTemplate):
         canv.line(MARGIN_LEFT, foot_y + 9, A4_WIDTH - MARGIN_RIGHT, foot_y + 9)
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.7)
-        canv.drawString(MARGIN_LEFT, foot_y, "Field notebook / Preview · Ed. 1.0")
+        canv.drawString(MARGIN_LEFT, foot_y, "Preview edition 1.0")
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 7.2)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, foot_y, f"Page {doc.page}")
@@ -1439,11 +1439,14 @@ def _front_matter_story() -> list[Flowable]:
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
     flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
-    flowables.append(Paragraph("A practical field notebook for enterprise Power Platform ALM", PDF_STYLES["front_title"]))
+    flowables.append(Paragraph("A practical enterprise ALM reference", PDF_STYLES["front_title"]))
     flowables.append(
         Paragraph(
-            "Getting Power Platform, Dynamics 365 and Copilot app changes into production without losing your grip on what went where. "
-            "This early public preview explains the trade-offs, the evidence you need and how to pick tools that fit the job.",
+            "Getting Power Platform, Dynamics 365 and Copilot apps on Dataverse through the whole lifecycle without losing your grip "
+            "on what went where. This practical reference covers environments and solutions, source control, builds, deployment "
+            "settings and identities, configuration data and assets, testing, approvals and recovery, security and operations. "
+            "Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. "
+            "This early public preview gives you the trade-offs, the evidence you need and how to pick tools that fit the job.",
             PDF_STYLES["lead"],
         )
     )
@@ -1470,9 +1473,20 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(Spacer(1, 10))
     flowables.append(
         Paragraph(
+            "Each chapter starts with the general explanation and a neutral comparison, so the techniques and trade-offs make "
+            "sense before you pick a tool. Implementation then sits under <b>Implementation by approach</b> in three tabs: "
+            "ALM4Dataverse, a custom Azure DevOps pipeline and a custom GitHub Actions workflow. Those tabs link to the shared "
+            "<b>Standard implementation setup</b> baselines and add only the notes, commands and quirks specific to the topic. "
+            "Power Platform Pipelines, manual delivery and Dataverse Git integration stay in the comparisons as context; they aren't a "
+            "fourth implementation route, and this isn't a Power Platform Pipelines manual.",
+            PDF_STYLES["body"],
+        )
+    )
+    flowables.append(
+        Paragraph(
             "This edition is generated directly from the same source as the online book, so chapters, diagrams, "
             "tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
-            "the contents page lists every chapter. The PDF keeps the book's field-notebook layout; an EPUB edition is available "
+            "the contents page lists every chapter. The PDF keeps the book's printed notebook layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
             PDF_STYLES["body"],
         )
@@ -1498,7 +1512,7 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(HRFlowable(width="100%", thickness=1.2, color=INK, spaceBefore=2, spaceAfter=8))
     flowables.append(
         Paragraph(
-            "Every chapter includes implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, while Power Platform Pipelines and manual delivery stay in the comparisons only. Each chapter then gives official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
+            "Every chapter ends with official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
             "references, plus a related-reading list. Check licensing, preview status and platform limits against current "
             "official documentation before making a design decision.",
             PDF_STYLES["body"],
@@ -1782,13 +1796,14 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
 </head>
 <body>
 <div class="frontmatter">
-  <p class="kicker">Power Platform Enterprise ALM Bible / Field notebook</p>
+  <p class="kicker">Power Platform Enterprise ALM Bible</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
-  <p>A practical field notebook for getting Power Platform and Dynamics 365 changes into production without losing your grip on what went where. This early public preview explains the trade-offs, the evidence you need and how to pick tools that actually fit the job.</p>
+  <p>A practical enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle, from environments and solutions to source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security and operations. Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. This early public preview gives you the trade-offs, the evidence you need and how to pick tools that fit the job.</p>
   <div class="preview-note">Preview - We're working on it! This book is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
   <div class="neutrality-note"><strong>Margin note · neutrality.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a>, but tries to stay <strong>neutral</strong>. I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat ALM4Dataverse as one option among several.</div>
-  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Every chapter gives implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows; Power Platform Pipelines is comparison context only. Links and table-of-contents navigation work in e-readers. Typography and colours follow the field-notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p>Each chapter starts with the general explanation and a neutral comparison, so the techniques and trade-offs make sense before you pick a tool. Implementation then sits under <strong>Implementation by approach</strong> in three tabs: ALM4Dataverse, a custom Azure DevOps pipeline and a custom GitHub Actions workflow. Those tabs link to the shared <strong>Standard implementation setup</strong> baselines and add only the notes, commands and quirks specific to the topic. Power Platform Pipelines, manual delivery and Dataverse Git integration stay in the comparisons as context; they aren't a fourth implementation route, and this isn't a Power Platform Pipelines manual.</p>
+  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/power-platform-alm</p>
 </div>
 </body>
@@ -1955,8 +1970,18 @@ def _build_epub(
     book.add_author(BOOK_AUTHOR)
     book.add_metadata("DC", "publisher", "ALM4Dataverse")
     book.add_metadata("DC", "date", f"{date.today().isoformat()}")
-    book.add_metadata("DC", "description", BOOK_SUBTITLE)
-    book.add_metadata("DC", "subject", "Power Platform Enterprise ALM; Dataverse; application lifecycle management")
+    book.add_metadata(
+        "DC",
+        "description",
+        f"{BOOK_SUBTITLE}. Covers the whole lifecycle, with implementation guidance for ALM4Dataverse, "
+        "custom Azure DevOps pipelines and custom GitHub Actions workflows.",
+    )
+    book.add_metadata(
+        "DC",
+        "subject",
+        "Power Platform Enterprise ALM; Dynamics 365; Copilot apps; Dataverse; application lifecycle management; "
+        "ALM4Dataverse; Azure DevOps; GitHub Actions",
+    )
 
     cover_bytes = _make_cover_jpeg(output_dir, stats_text)
     book.set_cover("cover.jpg", cover_bytes)
@@ -2091,7 +2116,7 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
     f_meta = load_font(regular_path, 30)
 
     # Top labels
-    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM BIBLE  /  FIELD NOTEBOOK", font=f_top, fill=ink)
+    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM BIBLE", font=f_top, fill=ink)
     right_label = "PREVIEW EDITION 1.0  ·  2026"
     draw.text((width - 130 - text_w(right_label, f_top), 150), right_label, font=f_top, fill=muted)
     draw.line([(margin_x, 210), (width - 130, 210)], fill=ink, width=4)
@@ -2126,8 +2151,8 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
 
     # Subtitle
     y_sub = y_title + 390
-    draw.text((margin_x, y_sub), "Enterprise application lifecycle management for", font=f_sub, fill=ink_soft)
-    draw.text((margin_x, y_sub + 68), "Power Apps, Power Automate, Power Pages and Dynamics 365", font=f_sub, fill=ink_soft)
+    draw.text((margin_x, y_sub), "Enterprise ALM for Power Platform, Dynamics 365", font=f_sub, fill=ink_soft)
+    draw.text((margin_x, y_sub + 68), "and Copilot apps built on Dataverse", font=f_sub, fill=ink_soft)
     draw.line([(margin_x, y_sub + 160), (margin_x + 580, y_sub + 160)], fill=yellow, width=14)
     draw.line([(margin_x, y_sub + 188), (margin_x + 300, y_sub + 188)], fill=red, width=5)
 
@@ -2135,7 +2160,7 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
     draw.text((margin_x, height - 390), BOOK_AUTHOR, font=f_author, fill=ink)
     draw.text(
         (margin_x, height - 322),
-        "ALM4Dataverse · Field notebook / Preview · Ed. 1.0",
+        "ALM4Dataverse · Preview edition 1.0",
         font=f_meta,
         fill=muted,
     )

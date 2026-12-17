@@ -70,10 +70,11 @@ stable tag and `main`: `/stable/` is the default entry point, `/latest/` is reac
 older tags are not built, and the docs version selector is hidden for this project. Its
 content is neutral enterprise ALM guidance for Power Apps and Dynamics 365 rather than
 ALM4Dataverse product documentation. Every chapter gives implementation tabs for
-ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows, while
-Power Platform Pipelines is context and comparison only, never an implementation route.
-The shared standard implementation setup chapter, `implementation-setup.md`, holds the
-repeated provider setup baselines for the three routes; chapter tabs link to it and add
+ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows.
+Power Platform Pipelines, manual delivery and Dataverse Git integration are context and
+comparison only, never a fourth implementation route or documented in implementation
+detail. The shared standard implementation setup chapter, `implementation-setup.md`, holds
+the repeated provider setup baselines for the three routes; chapter tabs link to it and add
 only topic-specific notes and quirks.
 Follow the Power Platform Enterprise ALM Bible source repository's `AGENTS.md` for its
 British English voice, page structure, implementation-tab format, glossary, anti-patterns
