@@ -158,6 +158,18 @@ jobs:
           test -f build/power-platform-alm/latest/principles/index.html
           test -f build/power-platform-alm/latest/approaches/index.html
           test -f build/power-platform-alm/latest/custom-pipeline-reference/index.html
+          test -f build/power-platform-alm/latest/artifacts/solutions-and-packages/index.html
+          test -f build/power-platform-alm/latest/artifacts/plugins-controls-identities/index.html
+          test -f build/power-platform-alm/latest/artifacts/web-resources-frontend/index.html
+          test -f build/power-platform-alm/latest/artifacts/code-apps/index.html
+          test -f build/power-platform-alm/latest/artifacts/power-pages-sites/index.html
+          test -f build/power-platform-alm/latest/artifacts/azure-infrastructure/index.html
+          test -f build/power-platform-alm/latest/artifacts/sharepoint-templates/index.html
+          test -f build/power-platform-alm/latest/artifacts/configuration-reference-data/index.html
+          test -f build/power-platform-alm/latest/artifacts/environment-settings-secrets/index.html
+          test -f build/power-platform-alm/latest/artifacts/security-roles-assignments/index.html
+          test -f build/power-platform-alm/latest/artifacts/deployment-hooks-scripts/index.html
+          test -f build/power-platform-alm/latest/artifacts/release-artifacts-evidence/index.html
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
@@ -236,7 +248,17 @@ jobs:
           locations = [item.text for item in sitemap.findall("s:url/s:loc", namespace)]
           assert locations and all(location.startswith("https://alm4dataverse.github.io/") for location in locations)
           root_redirect = (site / "index.html").read_text(encoding="utf-8")
+          assert 'class="alm-redirect"' in root_redirect
+          assert 'class="alm-redirect alm-redirect--notebook"' not in root_redirect
           assert '<meta name="robots" content="noindex, follow">' in root_redirect
+          for project in projects:
+              project_root = site if project == "alm4dataverse" else site / project
+              project_redirect = (project_root / "index.html").read_text(encoding="utf-8")
+              assert 'class="alm-redirect"' in project_redirect, f"unstyled redirect in {project}"
+              if project == "power-platform-alm":
+                  assert 'class="alm-redirect alm-redirect--notebook"' in project_redirect
+              else:
+                  assert 'class="alm-redirect alm-redirect--notebook"' not in project_redirect
           assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/', root_redirect)
           alias_redirect = (site / "powershell-toolbox" / "stable" / "index.html").read_text(encoding="utf-8")
           assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/powershell-toolbox/latest/"', alias_redirect)
