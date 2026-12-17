@@ -15,6 +15,18 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | ALM4Dataverse ToolBox plugins | [alm4dataverse/ALM4Dataverse-ToolboxPlugins](https://github.com/alm4dataverse/ALM4Dataverse-ToolboxPlugins) | `/alm4dataverse-toolbox/` |
 | PowerShell ToolBox plugins | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins) | `/powershell-toolbox/` |
 
+## Shared site theme
+
+The existing project sites use the White Utility reference theme defined by
+`theme/assets/stylesheets/brand.css`, `overrides/partials/header.html`,
+`overrides/main.html` and `theme/assets/javascripts/site.js`. It uses light
+chrome, transparent product logos displayed directly on the header surface,
+compact project and version selectors, inline search with a `Ctrl+K` shortcut,
+and landing pages built around guided setup, card navigation and reference
+links. Project landing pages under `projects/<project>/templates/index.md`
+supply their content while the shared theme keeps typography, colors, cards,
+tables and diagrams consistent.
+
 ## How publishing works
 
 The [Publish Documentation workflow](.github/workflows/publish.yml) runs on pushes to

@@ -11,9 +11,7 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.svg" alt="Dataverse PowerShell Scripting Workspace">
-        </div>
+        <div class="alm-hero__eyebrow">PowerShell workspace for Power Platform ToolBox</div>
         <h1>Dataverse PowerShell Scripting Workspace</h1>
         <p class="alm-hero__lead">
           Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox.
@@ -24,6 +22,12 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
           <a class="alm-btn alm-btn--ghost" href="#screenshots">See screenshots</a>
+        </div>
+        <div class="alm-hero__meta">
+          <span>Console and script editor</span>
+          <span>Cmdlet completion</span>
+          <span>Script gallery</span>
+          <span>Confirmation controls</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">

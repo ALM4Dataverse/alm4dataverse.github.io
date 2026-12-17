@@ -11,9 +11,7 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.png" alt="ALM4Dataverse Azure DevOps Extensions">
-        </div>
+        <div class="alm-hero__eyebrow">Azure DevOps tasks for ALM4Dataverse</div>
         <h1>ALM4Dataverse Azure DevOps Extensions</h1>
         <p class="alm-hero__lead">
           Azure DevOps tasks for ALM4Dataverse with enhanced support for workload identity
@@ -24,6 +22,12 @@ description: Azure DevOps tasks for ALM4Dataverse with modern authentication sup
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">Extension guide</a>
           <a class="alm-btn alm-btn--ghost" href="marketplace-overview/">Marketplace overview</a>
+        </div>
+        <div class="alm-hero__meta">
+          <span>Workload identity federation</span>
+          <span>Managed service identity</span>
+          <span>Client secret</span>
+          <span>Azure SDK variables</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">

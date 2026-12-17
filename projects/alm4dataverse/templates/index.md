@@ -11,22 +11,25 @@ description: Source-controlled application lifecycle management for Microsoft Da
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.png" alt="ALM4Dataverse">
-        </div>
-        <h1>ALM4Dataverse documentation</h1>
+        <div class="alm-hero__eyebrow">Source-controlled ALM for Microsoft Dataverse</div>
+        <h1>Build once. Promote with <span class="alm-hero__accent">confidence</span>.</h1>
         <p class="alm-hero__lead">
-          Source-controlled application lifecycle management for Microsoft Dataverse, using
-          Azure DevOps or GitHub Actions. Export maker changes, build a numbered deployment
-          package, and deploy that same package to each environment.
-        </p>
-        <p class="alm-hero__faq">
-          Not sure which platform?
-          <a href="faqs/#should-i-use-azure-devops-or-github">Read the GitHub or Azure DevOps FAQ</a>
+          Export maker changes, build a numbered deployment package, and promote that same
+          package through test and production on GitHub Actions or Azure DevOps.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
           <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/">Azure DevOps quickstart</a>
+        </div>
+        <p class="alm-hero__faq">
+          Not sure which platform?
+          <a href="faqs/#should-i-use-azure-devops-or-github">Read the GitHub or Azure DevOps FAQ</a>
+        </p>
+        <div class="alm-hero__meta">
+          <span>Guided setup</span>
+          <span>Pinned dependencies</span>
+          <span>Deployment validation</span>
+          <span>Environment approvals</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
@@ -53,7 +56,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
           <li>
             <a href="config/alm-config/">
               <strong>Look up a setting</strong>
-              <span>Read the reference for <code>alm-config.psd1</code>.</span>
+              <span>Read the reference for application and deployment settings.</span>
             </a>
           </li>
         </ul>
@@ -65,7 +68,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>How ALM4Dataverse works</h2>
-        <p>One <code>alm-config.psd1</code> file describes how your application is built and deployed. Setup generates your caller workflows or pipelines from it.</p>
+        <p>Guided setup prepares the workflows or pipelines that export, build and deploy your Dataverse application. It asks for the choices it needs and previews the changes before you apply them.</p>
       </div>
       <div class="alm-steps">
         <article class="alm-step">
@@ -96,7 +99,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>What you can configure</h2>
-        <p>Common features you can set up in <code>alm-config.psd1</code> or guided setup.</p>
+        <p>Common capabilities you can set up during guided setup for your workflows and pipelines.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="usage/adding-dataverse-components/">
@@ -155,12 +158,12 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Choose your platform</h2>
-        <p>Both platforms use the same configuration, scripts and release process.</p>
+        <p>Both platforms share the same setup flow, release process and deployment automation.</p>
       </div>
       <div class="alm-platform-grid">
         <article class="alm-platform">
           <h3>GitHub Actions</h3>
-          <p>Workflows are generated from <code>alm-config.psd1</code>, with GitHub environments, approvals and OIDC federation.</p>
+          <p>Guided setup creates GitHub Actions workflows with environments, approvals and OIDC federation.</p>
           <div class="alm-platform__links">
             <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
             <a class="alm-link-arrow" href="setup/github-manual-setup/">Manual setup</a>
@@ -168,7 +171,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         </article>
         <article class="alm-platform">
           <h3>Azure DevOps</h3>
-          <p>Pipelines are generated from <code>alm-config.psd1</code>, with service connections, environments and variable groups.</p>
+          <p>Guided setup creates Azure Pipelines with service connections, environments and variable groups.</p>
           <div class="alm-platform__links">
             <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-azdo/">Azure DevOps quickstart</a>
             <a class="alm-link-arrow" href="setup/azdo-manual-setup/">Manual setup</a>
@@ -181,12 +184,12 @@ description: Source-controlled application lifecycle management for Microsoft Da
   <section class="alm-section">
     <div class="alm-section__inner alm-showcase">
       <div class="alm-showcase__copy">
-        <h2>Set up in the browser or the console</h2>
-        <p>Guided setup asks for the choices it needs, shows the files it will change, and generates your workflows or pipelines. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code> to use the terminal menu instead.</p>
+        <h2>Set up your workflows or pipelines automatically</h2>
+        <p>Guided setup walks through the choices for GitHub Actions or Azure DevOps, previews the files it will create or update, and generates the workflows or pipelines your application needs. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code> to use the terminal menu instead.</p>
         <ul class="alm-checklist">
-          <li>Preview generated changes before applying them</li>
+          <li>Preview changes before applying them</li>
           <li>Works with new and existing repositories</li>
-          <li>Regenerate caller files later with <code>APPLY-CONFIG</code></li>
+          <li>Re-run setup when your application or release process changes</li>
         </ul>
         <a class="alm-link-arrow" href="setup/automated-setup/">Read the setup guide &rarr;</a>
       </div>
@@ -226,8 +229,8 @@ description: Source-controlled application lifecycle management for Microsoft Da
           <span>Shared-code updates, forks, re-running setup and credentials.</span>
         </a>
         <a class="alm-doc-link" href="config/alm-config/">
-          <strong>Configuration</strong>
-          <span>Every application and shared default setting.</span>
+          <strong>Configuration reference</strong>
+          <span>Settings for builds, deployments and shared workflows.</span>
         </a>
         <a class="alm-doc-link" href="cli/overview/">
           <strong>alm4d CLI</strong>
