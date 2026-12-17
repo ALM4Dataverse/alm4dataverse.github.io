@@ -228,6 +228,17 @@
       });
   }
 
+  function initProjectClass() {
+    var projectMeta = document.querySelector('meta[name="alm-project"]');
+    if (!projectMeta) {
+      return;
+    }
+    var project = projectMeta.getAttribute('content');
+    document.documentElement.classList.add(
+      project === 'power-platform-alm' ? 'alm-site-fieldbook' : 'alm-site-utility'
+    );
+  }
+
   function initSearchShortcut() {
     var projectMeta = document.querySelector('meta[name="alm-project"]');
     var isFieldbook = projectMeta && projectMeta.getAttribute('content') === 'power-platform-alm';
@@ -304,6 +315,7 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
+      initProjectClass();
       initProjectSelector();
       initVersionSelector();
       initProfileSelector();
@@ -311,6 +323,7 @@
       initMermaid();
     });
   } else {
+    initProjectClass();
     initProjectSelector();
     initVersionSelector();
     initProfileSelector();

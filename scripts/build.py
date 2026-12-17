@@ -1159,6 +1159,21 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
         chapter("Builds and release artifacts", "build-and-artifacts.md"),
         chapter("Deployment settings and identities", "deployment-settings.md"),
         chapter("Data, assets and hooks", "data-assets-hooks.md"),
+        group(
+            "Artifact guides",
+            chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
+            chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
+            chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
+            chapter("Code Apps", "artifacts/code-apps.md"),
+            chapter("Power Pages sites", "artifacts/power-pages-sites.md"),
+            chapter("Azure infrastructure", "artifacts/azure-infrastructure.md"),
+            chapter("SharePoint templates", "artifacts/sharepoint-templates.md"),
+            chapter("Configuration and reference data", "artifacts/configuration-reference-data.md"),
+            chapter("Environment settings and secrets", "artifacts/environment-settings-secrets.md"),
+            chapter("Security roles and assignments", "artifacts/security-roles-assignments.md"),
+            chapter("Deployment hooks and scripts", "artifacts/deployment-hooks-scripts.md"),
+            chapter("Release artifacts and evidence", "artifacts/release-artifacts-evidence.md"),
+        ),
         chapter("Testing and validation", "testing-validation.md"),
         chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
     )
@@ -1879,18 +1894,187 @@ def site_page_url(site_url: str, relative_path: Path | str) -> str:
     return f"{base}{relative}/"
 
 
-def redirect_html(target: str, canonical: str, title: str = "ALM4Dataverse documentation") -> str:
-    return (
-        "<!doctype html>\n"
-        '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
-        f"<title>{html.escape(title)}</title>\n"
-        '<meta name="robots" content="noindex, follow">\n'
-        f'<meta http-equiv="refresh" content="0; url={html.escape(target)}">\n'
-        f'<link rel="canonical" href="{html.escape(canonical)}">\n'
-        "</head>\n<body>\n"
-        f'<p>Redirecting to <a href="{html.escape(target)}">{html.escape(title)}</a>.</p>\n'
-        "</body>\n</html>\n"
-    )
+def redirect_html(
+    target: str,
+    canonical: str,
+    title: str = "ALM4Dataverse documentation",
+    variant: str = "utility",
+) -> str:
+    display_title = title[:-len(" documentation")] if title.endswith(" documentation") else title
+    escaped_target = html.escape(target, quote=True)
+    escaped_title = html.escape(title)
+    escaped_display = html.escape(display_title)
+    escaped_canonical = html.escape(canonical, quote=True)
+    notebook_class = " alm-redirect--notebook" if variant == "notebook" else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escaped_title}</title>
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={escaped_target}">
+<link rel="canonical" href="{escaped_canonical}">
+<style>
+:root {{
+  color-scheme: light dark;
+  --rd-bg: #f6f8f7;
+  --rd-card: #ffffff;
+  --rd-ink: #101828;
+  --rd-muted: #667085;
+  --rd-line: #e4e7ec;
+  --rd-accent: #0f766e;
+  --rd-accent-soft: #ecfdf5;
+  --rd-accent-border: #bce8d7;
+  --rd-button-bg: #0f766e;
+  --rd-button-fg: #ffffff;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root {{
+    --rd-bg: #0b1220;
+    --rd-card: #111827;
+    --rd-ink: #e5e7eb;
+    --rd-muted: #94a3b8;
+    --rd-line: rgba(229, 231, 235, .14);
+    --rd-accent: #2dd4bf;
+    --rd-accent-soft: rgba(45, 212, 191, .12);
+    --rd-accent-border: rgba(45, 212, 191, .35);
+    --rd-button-bg: #0f766e;
+    --rd-button-fg: #ffffff;
+  }}
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  background: radial-gradient(circle at top, var(--rd-card) 0, var(--rd-bg) 58%);
+  color: var(--rd-ink);
+  font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}}
+.alm-redirect__card {{
+  width: min(540px, 100%);
+  padding: 34px 34px 30px;
+  border: 1px solid var(--rd-line);
+  border-radius: 14px;
+  background: var(--rd-card);
+  box-shadow: 0 18px 50px rgba(16, 24, 40, .10);
+}}
+.alm-redirect__eyebrow {{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 4px 10px;
+  border: 1px solid var(--rd-accent-border);
+  border-radius: 999px;
+  background: var(--rd-accent-soft);
+  color: var(--rd-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}}
+.alm-redirect__eyebrow::before {{
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}}
+.alm-redirect__card h1 {{
+  margin: 0 0 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}}
+.alm-redirect__lead {{
+  margin: 0 0 22px;
+  color: var(--rd-muted);
+  font-size: 15px;
+}}
+.alm-redirect__button {{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 7px;
+  background: var(--rd-button-bg);
+  color: var(--rd-button-fg);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 125ms;
+}}
+.alm-redirect__button:hover {{ filter: brightness(.92); }}
+.alm-redirect__note {{
+  margin: 16px 0 0;
+  color: var(--rd-muted);
+  font-size: 12px;
+}}
+.alm-redirect--notebook {{
+  color-scheme: light;
+  background: #e4dcc6;
+  color: #1c2f54;
+}}
+.alm-redirect--notebook .alm-redirect__card {{
+  position: relative;
+  border: 1px solid #b9b098;
+  border-radius: 2px;
+  background: #fbf8ea;
+  box-shadow: 0 16px 40px rgba(28, 47, 84, .18);
+  padding: 34px 34px 30px 60px;
+}}
+.alm-redirect--notebook .alm-redirect__card::before {{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 30px;
+  width: 1.5px;
+  background: #c8493c;
+  content: "";
+}}
+.alm-redirect--notebook .alm-redirect__eyebrow {{
+  border-color: #cbb55a;
+  border-radius: 1px;
+  background: #f0d95a;
+  color: #4d421a;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 10px;
+}}
+.alm-redirect--notebook .alm-redirect__card h1 {{
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: #1c2f54;
+}}
+.alm-redirect--notebook .alm-redirect__lead {{ color: #364563; }}
+.alm-redirect--notebook .alm-redirect__button {{
+  border: 1.5px solid #1c2f54;
+  border-radius: 0;
+  background: #1c2f54;
+  box-shadow: 3px 3px 0 #f0d95a;
+  color: #fbf8ea;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: .03em;
+}}
+.alm-redirect--notebook .alm-redirect__note {{ color: #5f6776; }}
+</style>
+</head>
+<body class="alm-redirect{notebook_class}">
+<main class="alm-redirect__card" role="status" aria-live="polite">
+  <p class="alm-redirect__eyebrow">Redirecting</p>
+  <h1>{escaped_display}</h1>
+  <p class="alm-redirect__lead">Taking you to the current documentation.</p>
+  <a class="alm-redirect__button" href="{escaped_target}">Continue to documentation <span aria-hidden="true">&rarr;</span></a>
+  <p class="alm-redirect__note">If nothing happens automatically, use the button above.</p>
+</main>
+<script>window.location.replace({json.dumps(target)});</script>
+</body>
+</html>
+"""
 
 
 def not_found_html(site_url: str) -> str:
@@ -1912,12 +2096,12 @@ def not_found_html(site_url: str) -> str:
         "<title>Page not found - ALM4Dataverse documentation</title>\n"
         '<meta name="robots" content="noindex, follow">\n'
         "<style>\n"
-        ":root{color-scheme:light dark;--bg:#f4faf7;--card:#fff;--text:#102a23;--muted:#556d65;--link:#0f7252;--border:rgba(15,90,68,.16)}\n"
-        "@media(prefers-color-scheme:dark){:root{--bg:#071a14;--card:#0b241c;--text:#e7f7f0;--muted:#9ab8ab;--link:#6fe0b3;--border:rgba(110,224,179,.18)}}\n"
-        "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}\n"
-        "main{max-width:760px;margin:0 auto;padding:56px 20px}h1{margin:0 0 12px;font-size:2rem}p{margin:0 0 16px;color:var(--muted)}\n"
-        "ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}\n"
-        "a{color:var(--link);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}li p{margin:6px 0 0}\n"
+        ":root{color-scheme:light dark;--bg:#f6f8f7;--card:#fff;--text:#101828;--muted:#667085;--link:#0f766e;--border:#e4e7ec}\n"
+        "@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111827;--text:#e5e7eb;--muted:#94a3b8;--link:#5eead4;--border:rgba(229,231,235,.14)}}\n"
+        "*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,var(--card) 0,var(--bg) 58%);color:var(--text);font:16px/1.6 'Segoe UI',system-ui,-apple-system,Arial,sans-serif}\n"
+        "main{max-width:760px;margin:0 auto;padding:56px 20px}h1{margin:0 0 12px;font-size:clamp(1.8rem,4vw,2.2rem);line-height:1.1;letter-spacing:-.035em}p{margin:0 0 16px;color:var(--muted)}\n"
+        "ul{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}li{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 18px;box-shadow:0 6px 18px rgba(16,24,40,.05)}\n"
+        "a{color:var(--link);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}li p{margin:6px 0 0;font-size:14px}\n"
         "</style>\n"
         "</head>\n<body>\n<main>\n"
         "<h1>Page not found</h1>\n"
@@ -2064,6 +2248,7 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
+                    variant="notebook" if project_id == "power-platform-alm" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",
@@ -2095,6 +2280,7 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
+                    variant="notebook" if project_id == "power-platform-alm" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",

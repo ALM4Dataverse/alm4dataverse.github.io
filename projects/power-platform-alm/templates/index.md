@@ -17,7 +17,7 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
     <div class="ppalm-top">
       <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>12 chapters · 25+ diagrams</span>
+      <span>24 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
@@ -96,9 +96,10 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
         <div class="ppalm-note">
           <div class="ppalm-note__label">Margin note · neutrality</div>
           <p>
-            Platform docs are treated as a primary source. Every approach is described
-            with its <span class="ppalm-highlight">fit and limits</span>. ALM4Dataverse is
-            one option among several — not the assumed answer.
+            This fieldbook is written by the
+            <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a>, but
+            tries to stay <span class="ppalm-highlight">neutral</span>. Every approach is
+            described with its fit and limits; ALM4Dataverse is one option among several.
           </p>
         </div>
         <div class="ppalm-note">
