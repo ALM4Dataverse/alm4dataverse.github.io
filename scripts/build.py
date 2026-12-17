@@ -1205,6 +1205,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
             chapter("Building releases reproducibly", "build-process.md"),
             chapter("Managing release artefacts", "artifact-management.md"),
+            chapter("Dependencies and pinning", "dependencies-and-pinning.md"),
         ),
         group(
             "Deployment settings and identities",
