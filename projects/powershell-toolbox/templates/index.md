@@ -35,24 +35,28 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
         <ul>
           <li>
             <a href="guide/">
+              <span class="alm-glyph alm-i-book alm-start-card__icon" aria-hidden="true"></span>
               <strong>Open the user guide</strong>
               <span>Get started with the workspace and its main features.</span>
             </a>
           </li>
           <li>
             <a href="guide/#connections">
+              <span class="alm-glyph alm-i-plug alm-start-card__icon" aria-hidden="true"></span>
               <strong>Work with connections</strong>
               <span>Use the environment selected in Power Platform ToolBox.</span>
             </a>
           </li>
           <li>
             <a href="guide/#safety">
+              <span class="alm-glyph alm-i-shield-check alm-start-card__icon" aria-hidden="true"></span>
               <strong>Control confirmations</strong>
               <span>Choose when changing Dataverse data needs confirmation.</span>
             </a>
           </li>
           <li>
             <a href="guide/#requirements">
+              <span class="alm-glyph alm-i-check-square alm-start-card__icon" aria-hidden="true"></span>
               <strong>Check what you need</strong>
               <span>Power Platform ToolBox Desktop 1.2.8 or later, .NET 10, PowerShell 7 and a Dataverse connection.</span>
             </a>
@@ -97,26 +101,32 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
           <strong>Run scripts in a console</strong>
           <span>Work in multiple console tabs with cmdlet completion.</span>
         </a>
         <a class="alm-link-card" href="guide/">
+          <span class="alm-icon-tile alm-i-code" aria-hidden="true"></span>
           <strong>Write and run scripts</strong>
           <span>Edit scripts with completion, then run them in a fresh console.</span>
         </a>
         <a class="alm-link-card" href="guide/">
+          <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
           <strong>Look up cmdlet help</strong>
           <span>See syntax, parameters and examples for the selected cmdlet.</span>
         </a>
         <a class="alm-link-card" href="guide/#script-gallery">
+          <span class="alm-icon-tile alm-i-grid" aria-hidden="true"></span>
           <strong>Use the script gallery</strong>
           <span>Search, load, share, vote on and comment on community scripts.</span>
         </a>
         <a class="alm-link-card" href="guide/#safety">
+          <span class="alm-icon-tile alm-i-shield" aria-hidden="true"></span>
           <strong>Choose confirmation levels</strong>
           <span>Decide when changing Dataverse data needs confirmation.</span>
         </a>
         <a class="alm-link-card" href="#screenshots">
+          <span class="alm-icon-tile alm-i-image" aria-hidden="true"></span>
           <strong>View the screenshots</strong>
           <span>See the workspace, console, gallery and XrmToolBox view.</span>
         </a>
@@ -135,26 +145,32 @@ description: Write and run PowerShell scripts against Dataverse inside Power Pla
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/getting-started/quickstart/">
+          <span class="alm-icon-tile alm-i-play" aria-hidden="true"></span>
           <strong>Quick start</strong>
           <span>Connect and run your first Dataverse queries and updates.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/getting-started/authentication/">
+          <span class="alm-icon-tile alm-i-key" aria-hidden="true"></span>
           <strong>Authentication</strong>
           <span>Choose how scripts sign in to Dataverse.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/querying/">
+          <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
           <strong>Querying records</strong>
           <span>Filter, page, sort and query Dataverse records.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/creating-updating/">
+          <span class="alm-icon-tile alm-i-edit" aria-hidden="true"></span>
           <strong>Creating and updating records</strong>
           <span>Create, update and upsert records.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/core-concepts/error-handling/">
+          <span class="alm-icon-tile alm-i-alert" aria-hidden="true"></span>
           <strong>Error handling and batches</strong>
           <span>Retry, batching and error handling guidance.</span>
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/cmdlets/">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
           <strong>Cmdlet reference</strong>
           <span>Syntax, parameters and examples for every cmdlet.</span>
         </a>

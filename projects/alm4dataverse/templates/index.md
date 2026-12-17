@@ -18,8 +18,8 @@ description: Source-controlled application lifecycle management for Microsoft Da
           package through test and production on GitHub Actions or Azure DevOps.
         </p>
         <div class="alm-hero__actions">
-          <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
-          <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/">Azure DevOps quickstart</a>
+          <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/"><span class="alm-glyph alm-i-github" aria-hidden="true"></span>GitHub Actions quickstart</a>
+          <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/"><span class="alm-glyph alm-i-azdo" aria-hidden="true"></span>Azure DevOps quickstart</a>
         </div>
         <p class="alm-hero__faq">
           Not sure which platform?
@@ -37,24 +37,28 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <ul>
           <li>
             <a href="getting-started/quickstart-github/">
+              <span class="alm-glyph alm-i-play alm-start-card__icon" aria-hidden="true"></span>
               <strong>Set up your first application</strong>
               <span>Follow a quickstart from an empty folder to a first test deployment.</span>
             </a>
           </li>
           <li>
             <a href="setup/automated-setup/">
+              <span class="alm-glyph alm-i-sparkles alm-start-card__icon" aria-hidden="true"></span>
               <strong>Run guided setup</strong>
               <span>Choose settings, preview changes, and generate your workflows or pipelines.</span>
             </a>
           </li>
           <li>
             <a href="compatibility/">
+              <span class="alm-glyph alm-i-shield-check alm-start-card__icon" aria-hidden="true"></span>
               <strong>Check version support</strong>
               <span>See which ALM4Dataverse versions support a feature.</span>
             </a>
           </li>
           <li>
             <a href="config/alm-config/">
+              <span class="alm-glyph alm-i-search alm-start-card__icon" aria-hidden="true"></span>
               <strong>Look up a setting</strong>
               <span>Read the reference for application and deployment settings.</span>
             </a>
@@ -72,22 +76,22 @@ description: Source-controlled application lifecycle management for Microsoft Da
       </div>
       <div class="alm-steps">
         <article class="alm-step">
-          <span class="alm-step__name">EXPORT</span>
+          <span class="alm-step__name"><span class="alm-glyph alm-i-upload" aria-hidden="true"></span>EXPORT</span>
           <p>Copy solutions and configuration data from your development environment into source control.</p>
           <a href="usage/exporting-changes/">Exporting changes &rarr;</a>
         </article>
         <article class="alm-step">
-          <span class="alm-step__name">BUILD</span>
+          <span class="alm-step__name"><span class="alm-glyph alm-i-package" aria-hidden="true"></span>BUILD</span>
           <p>Create one numbered deployment package with a dependency lock and optional checks.</p>
           <a href="usage/building-releases/">Building releases &rarr;</a>
         </article>
         <article class="alm-step">
-          <span class="alm-step__name">DEPLOY</span>
+          <span class="alm-step__name"><span class="alm-glyph alm-i-send" aria-hidden="true"></span>DEPLOY</span>
           <p>Deploy that same package to your test and production environments.</p>
           <a href="usage/deploying/">Deploying &rarr;</a>
         </article>
         <article class="alm-step">
-          <span class="alm-step__name">IMPORT</span>
+          <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>IMPORT</span>
           <p>Deploy a development build back to your development environment.</p>
           <a href="usage/importing-changes/">Importing changes &rarr;</a>
         </article>
@@ -103,26 +107,32 @@ description: Source-controlled application lifecycle management for Microsoft Da
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="usage/adding-dataverse-components/">
+          <span class="alm-icon-tile alm-i-layers" aria-hidden="true"></span>
           <strong>Solutions and components</strong>
           <span>Solutions in dependency order, plug-ins, Code Apps, web resources and classic Power Pages sites.</span>
         </a>
         <a class="alm-link-card" href="usage/versioning-configuration-data/">
+          <span class="alm-icon-tile alm-i-database" aria-hidden="true"></span>
           <strong>Configuration data</strong>
           <span>Export and deploy Dataverse records, with optional FetchXML queries.</span>
         </a>
         <a class="alm-link-card" href="usage/adding-azure-resources/">
+          <span class="alm-icon-tile alm-i-cloud" aria-hidden="true"></span>
           <strong>Azure resources</strong>
           <span>Package and deploy Bicep or Terraform modules and SharePoint PnP templates with your application.</span>
         </a>
         <a class="alm-link-card" href="usage/writing-hooks/">
+          <span class="alm-icon-tile alm-i-zap" aria-hidden="true"></span>
           <strong>Hooks</strong>
           <span>Run your own PowerShell at export, build and deployment stages.</span>
         </a>
         <a class="alm-link-card" href="usage/managed-identities/">
+          <span class="alm-icon-tile alm-i-id-card" aria-hidden="true"></span>
           <strong>Managed identities</strong>
           <span>Deploy plug-in managed identities without storing credentials.</span>
         </a>
         <a class="alm-link-card" href="usage/building-releases/">
+          <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
           <strong>Release checks</strong>
           <span>Pinned dependencies, dependency locks, Solution Checker and deployment validation.</span>
         </a>
@@ -138,7 +148,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
       </div>
       <div class="alm-platform-grid">
         <article class="alm-platform">
-          <h3>GitHub Actions</h3>
+          <h3><span class="alm-glyph alm-i-branch" aria-hidden="true"></span>GitHub Actions</h3>
           <p>Guided setup creates GitHub Actions workflows with environments, approvals and OIDC federation.</p>
           <div class="alm-platform__links">
             <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
@@ -146,7 +156,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
           </div>
         </article>
         <article class="alm-platform">
-          <h3>Azure DevOps</h3>
+          <h3><span class="alm-glyph alm-i-cloud" aria-hidden="true"></span>Azure DevOps</h3>
           <p>Guided setup creates Azure Pipelines with service connections, environments and variable groups.</p>
           <div class="alm-platform__links">
             <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-azdo/">Azure DevOps quickstart</a>
@@ -201,18 +211,22 @@ description: Source-controlled application lifecycle management for Microsoft Da
       </div>
       <div class="alm-doc-links">
         <a class="alm-doc-link" href="usage/updating/">
+          <span class="alm-icon-tile alm-i-refresh" aria-hidden="true"></span>
           <strong>Updating</strong>
           <span>Shared-code updates, forks, re-running setup and credentials.</span>
         </a>
         <a class="alm-doc-link" href="config/alm-config/">
+          <span class="alm-icon-tile alm-i-sliders" aria-hidden="true"></span>
           <strong>Configuration reference</strong>
           <span>Settings for builds, deployments and shared workflows.</span>
         </a>
         <a class="alm-doc-link" href="cli/overview/">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
           <strong>alm4d CLI</strong>
           <span>Commands, plans, change sets and day-to-day operations.</span>
         </a>
         <a class="alm-doc-link" href="faqs/">
+          <span class="alm-icon-tile alm-i-help" aria-hidden="true"></span>
           <strong>FAQs</strong>
           <span>Platform choices, responsibilities and common questions.</span>
         </a>
