@@ -1218,12 +1218,14 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             "Data, assets and hooks",
             chapter("Data, assets and hooks", "data-assets-hooks.md"),
             chapter("Data movement principles", "data-movement-principles.md"),
+            chapter("Data migration and reconciliation", "data-migration-and-reconciliation.md"),
             chapter("Data and asset approaches", "data-assets-approaches.md"),
         ),
         group(
             "Artefact guides",
             chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
             chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
+            chapter("Desktop flows and RPA", "artifacts/desktop-flows-rpa.md"),
             chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
             chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
             chapter("Code Apps", "artifacts/code-apps.md"),
@@ -1245,6 +1247,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             "Approvals, promotion and recovery",
             chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
+            chapter("Release cadence, release trains and feature flags", "release-cadence-and-feature-flags.md"),
             chapter("Recovery", "recovery.md"),
         ),
     )
