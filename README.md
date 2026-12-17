@@ -67,9 +67,15 @@ For each project:
 The **Power Platform ALM Fieldbook (Preview)** is a separate branded project with its own landing
 page, navigation group, palette, logo, favicon and social card. Its content is neutral
 fieldbook guidance for Power Apps and Dynamics 365 rather than ALM4Dataverse product
-documentation. The docs-site build loads its project-specific stylesheet and social
-card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
-repository's `brand/` directory.
+documentation. Follow the Fieldbook source repository's `AGENTS.md` for its British
+English voice, page structure, ALM4Dataverse footnote format, glossary, anti-patterns
+and illustration rules. The docs-site build loads its project-specific stylesheet and
+social card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
+repository's `brand/` directory. The Fieldbook landing page is customised in
+`projects/power-platform-alm/templates/index.md`; it links to the four section landing
+pages and the generated PDF/EPUB downloads. The ebook files are produced by
+`scripts/fieldbook_ebook.py` during the Fieldbook build and must stay in step with the
+site's palette, footnotes and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a
