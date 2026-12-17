@@ -3,8 +3,8 @@ hide:
   - navigation
   - toc
   - path
-title: Power Platform ALM Guide
-description: "A neutral field guide to Power Platform ALM for Power Apps and Dynamics 365: principles, environments, source control, delivery, testing, approvals and recovery."
+title: Power Platform ALM Fieldbook (Preview)
+description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, source control, delivery, testing, approvals and recovery."
 ---
 
 <div class="ppalm-home">
@@ -13,22 +13,22 @@ description: "A neutral field guide to Power Platform ALM for Power Apps and Dyn
       <span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span>
     </div>
-    <div class="ppalm-tab">Field note 01</div>
+    <div class="ppalm-tab">Preview / Field note 01</div>
     <div class="ppalm-top">
-      <span><b>Power Platform ALM Guide</b> / Field notebook</span>
-      <span>Edition 1.0 · 2026</span>
+      <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
+      <span>Preview edition 1.0 · 2026</span>
       <span>12 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
-      <h1><mark>Power Platform ALM</mark><br>Guide</h1>
+      <h1><mark>Power Platform ALM</mark><br>Fieldbook <span class="ppalm-preview">(Preview)</span></h1>
       <p class="ppalm-lead">
-        A working manual for testing, proving and promoting a Dataverse release. Write
-        down the evidence you need, compare the ways teams produce it, and choose tools
-        that fit the work.
+        A preview field notebook for testing, proving and promoting a Dataverse release.
+        Write down the evidence you need, compare the ways teams produce it, and choose
+        tools that fit the work.
       </p>
       <div class="ppalm-annotation">
-        Check first: a commit is not a release. A deployment is not proof the app works.
+        Preview edition. Check first: a commit is not a release. A deployment is not proof the app works.
       </div>
       <div class="ppalm-actions">
         <a class="ppalm-btn ppalm-btn--primary" href="overview/">Read the guide map →</a>
@@ -111,16 +111,16 @@ description: "A neutral field guide to Power Platform ALM for Power Apps and Dyn
             pipeline.
           </p>
           <p>
-            <b>Ed. 1.0</b> · Open reference · verify licensing and previews against
-            official docs.
+            <b>Preview · Ed. 1.0</b> · Open reference · verify licensing and previews
+            against official docs.
           </p>
         </div>
       </aside>
     </div>
 
     <div class="ppalm-foot">
-      <span>Power Platform ALM Guide</span>
-      <span>Field notebook / Ed. 1.0</span>
+      <span>Power Platform ALM Fieldbook (Preview)</span>
+      <span>Field notebook / Preview · Ed. 1.0</span>
       <span>Page 01</span>
     </div>
   </div>

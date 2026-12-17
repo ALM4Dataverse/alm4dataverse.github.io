@@ -19,7 +19,7 @@ concurrency:
 
 env:
   ALM4DATAVERSE_REPOSITORY: alm4dataverse/alm4dataverse
-  POWER_PLATFORM_ALM_GUIDE_REPOSITORY: ALM4Dataverse/PowerPlatform-ALM-Guide
+  POWER_PLATFORM_ALM_FIELDBOOK_REPOSITORY: ALM4Dataverse/PowerPlatform-ALM-Fieldbook
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
   MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
@@ -53,7 +53,7 @@ jobs:
             --output manifests/alm4dataverse.json
           python3 scripts/build.py versions \
             --project power-platform-alm \
-            --source-repo "https://github.com/${POWER_PLATFORM_ALM_GUIDE_REPOSITORY}.git" \
+            --source-repo "https://github.com/${POWER_PLATFORM_ALM_FIELDBOOK_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/power-platform-alm.json
           python3 scripts/build.py versions \

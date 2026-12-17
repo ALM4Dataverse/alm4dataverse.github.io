@@ -26,10 +26,10 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout Power Platform ALM Guide documentation source
+      - name: Checkout Power Platform ALM Fieldbook (Preview) documentation source
         uses: actions/checkout@v4
         with:
-          repository: ALM4Dataverse/PowerPlatform-ALM-Guide
+          repository: ALM4Dataverse/PowerPlatform-ALM-Fieldbook
           ref: main
           path: source-power-platform-alm
           fetch-depth: 1
@@ -218,7 +218,7 @@ jobs:
           guide = (site / "power-platform-alm" / "latest" / "index.html").read_text(encoding="utf-8")
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
-          assert "<title>Power Platform ALM Guide - ALM for Power Apps and Dynamics 365</title>" in guide
+          assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
 
           robots = (site / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots

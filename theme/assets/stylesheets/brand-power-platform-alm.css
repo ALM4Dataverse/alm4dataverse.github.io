@@ -548,6 +548,17 @@ body {
   color: inherit;
 }
 
+.ppalm-preview {
+  display: inline-block;
+  color: var(--pp-red-deep);
+  font-family: var(--pp-mono);
+  font-size: 0.44em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
 .ppalm-lead {
   max-width: 660px;
   margin: 0;
