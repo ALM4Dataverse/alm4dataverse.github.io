@@ -34,8 +34,9 @@ instructions for the site live here.
   the author's British English voice, implementation-tab format, page-size limits, glossary,
   anti-patterns, diagram rules and section landings. The book covers enterprise ALM in every
   chapter through three implementation routes: ALM4Dataverse, custom Azure DevOps pipelines
-  and custom GitHub Actions workflows. Power Platform Pipelines is context and comparison only,
-  never an implementation route or tab. Repeated provider setup belongs in the shared standard
+  and custom GitHub Actions workflows. Power Platform Pipelines, manual delivery and
+  Dataverse Git integration are context and comparison only, never a fourth implementation
+  route or implementation tabs. Repeated provider setup belongs in the shared standard
   implementation setup chapter, `implementation-setup.md`, linked from chapter tabs; tabs add
   only topic-specific notes and quirks. Keep the Power Platform Enterprise ALM Bible landing
   copy, navigation labels, implementation-tab description and styling, and PDF/EPUB ebook

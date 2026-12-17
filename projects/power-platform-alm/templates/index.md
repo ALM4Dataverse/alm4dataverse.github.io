@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: Power Platform Enterprise ALM Bible
-description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynamics 365 with implementation tabs for ALM4Dataverse, custom Azure DevOps and GitHub Actions."
+description: "Power Platform Enterprise ALM Bible: a practical enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse, with implementation tabs for ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows."
 ---
 
 <div class="ppalm-home">
@@ -13,21 +13,22 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
       <span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span>
     </div>
-    <div class="ppalm-tab">Preview / Field note 01</div>
+    <div class="ppalm-tab">Preview / Enterprise ALM reference</div>
     <div class="ppalm-top">
-      <span><b>Power Platform Enterprise ALM Bible</b> / Field notebook</span>
+      <span><b>Power Platform Enterprise ALM Bible</b> / Enterprise reference</span>
       <span>Preview edition 1.0 · 2026</span>
       <span>72 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
-      <div class="ppalm-eyebrow">Subject: enterprise application lifecycle management for Power Apps &amp; Dynamics 365</div>
+      <div class="ppalm-eyebrow">Subject: enterprise application lifecycle management for Power Platform, Dynamics 365 and Copilot apps on Dataverse</div>
       <h1><mark>Power Platform</mark><br>Enterprise ALM Bible</h1>
       <p class="ppalm-lead">
-        A practical field notebook for getting Power Platform, Dynamics 365 and
-        Copilot apps into production without losing your grip on what went where.
-        Each chapter explains the trade-offs and evidence you need, then opens tabs for
-        <strong>ALM4Dataverse</strong>, a <strong>custom Azure DevOps pipeline</strong>
-        and a <strong>custom GitHub Actions workflow</strong> so you can implement each route.
+        A practical enterprise application lifecycle management reference for Power
+        Platform, Dynamics 365 and Copilot apps on Dataverse. Every chapter explains
+        the general techniques and trade-offs first, then opens
+        <strong>Implementation by approach</strong> tabs for
+        <strong>ALM4Dataverse</strong>, <strong>custom Azure DevOps pipelines</strong>
+        and <strong>custom GitHub Actions workflows</strong>.
       </p>
       <div class="ppalm-annotation">Preview - We're working on it!</div>
       <div class="ppalm-actions">
@@ -42,7 +43,8 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
         <p>
           Take the whole book with you. The PDF keeps the printed notebook
           layout for desktop reading or printing; the EPUB reflows for e-readers,
-          phones and tablets. Both include the implementation tabs.
+          phones and tablets. Both cover the full lifecycle and include the
+          <strong>Implementation by approach</strong> tabs for all three routes.
         </p>
       </div>
       <div class="ppalm-actions">
@@ -58,9 +60,10 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
           <div>
             <h2><a href="foundations/">01 / Foundations <span aria-hidden="true">→</span></a></h2>
             <p>
-              Principles, environments, solution design, branching, source control and
-              delivery approaches. Start here if you're working out how enterprise delivery
-              should hang together.
+              Foundation and principles, environments, solution design, branching, source
+              control and delivery approaches, including where Power Platform Pipelines,
+              manual delivery and Dataverse Git integration fit. Start here if you're
+              working out how enterprise delivery should hang together.
               <a href="overview/">Guide overview</a> ·
               <a href="quick-answers/">Quick answers</a> ·
               <a href="principles/">Principles</a> ·
@@ -77,9 +80,9 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
           <div>
             <h2><a href="delivery-pipeline/">02 / Delivery pipeline <span aria-hidden="true">→</span></a></h2>
             <p>
-              Shared setup baselines, immutable builds, target settings and identities,
-              connections, data, assets, hooks, testing, approvals and recovery. This is the
-              practical mechanics of shipping a release and knowing what actually happened.
+              Shared setup baselines, builds and artefacts, deployment settings, connections
+              and identities, data, assets, hooks, testing, approvals and recovery. This is
+              the practical mechanics of shipping a release and knowing what actually happened.
               <a href="implementation-setup/">Standard implementation setup</a> ·
               <a href="build-and-artifacts/">Builds and artefacts</a> ·
               <a href="build-process/">Build process</a> ·
@@ -96,8 +99,9 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
           <div>
             <h2><a href="operations-and-reference/">03 / Operations &amp; reference <span aria-hidden="true">→</span></a></h2>
             <p>
-              Security, governance, day-to-day operations and platform guides for Copilot
-              Studio, Copilot Managed Runtime, canvas apps, cloud flows and Teams environments.
+              Security and supply chain, release cadence, governance and day-to-day
+              operations, plus platform guides for Copilot Studio, Copilot Managed Runtime,
+              canvas apps, cloud flows and Teams environments.
               <a href="security-governance/">Security and governance</a> ·
               <a href="release-supply-chain/">Release supply chain</a> ·
               <a href="copilot-managed-runtime/">Copilot Managed Runtime</a> ·
@@ -110,6 +114,8 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
           <div>
             <h2><a href="choose-a-route/">04 / Choose a route <span aria-hidden="true">→</span></a></h2>
             <p>
+              Find your starting point, compare the three routes and plan your first
+              production release.
               <a href="overview/">New to ALM</a> ·
               <a href="quick-answers/">Quick answers</a> ·
               <a href="choosing-an-approach/">Choosing an approach</a> ·
@@ -136,11 +142,16 @@ description: "Power Platform Enterprise ALM Bible: ALM for Power Apps and Dynami
         <div class="ppalm-note">
           <div class="ppalm-note__label">Implementation tabs</div>
           <p>
-            Every chapter opens <strong>ALM4Dataverse</strong>, <strong>custom Azure DevOps
-            pipeline</strong> and <strong>custom GitHub Actions workflow</strong> tabs, giving
-            the tasks, actions, commands and controls for that route. Power Platform
-            Pipelines remains in the comparisons where it affects a decision, but this book
-            concentrates its implementation depth on the three enterprise paths.
+            Every chapter opens <strong>Implementation by approach</strong> tabs for
+            <strong>ALM4Dataverse</strong>, <strong>custom Azure DevOps pipelines</strong>
+            and <strong>custom GitHub Actions workflows</strong>. The tabs share a common
+            baseline in <strong>Standard implementation setup</strong>, then add only the
+            topic-specific commands, configuration and quirks for each route.
+          </p>
+          <p>
+            Power Platform Pipelines, manual delivery and Dataverse Git integration appear as
+            comparisons and context where they affect a decision. They aren't a fourth
+            implementation route, and this isn't a full Pipelines implementation manual.
           </p>
           <p>
             <b>Preview · Ed. 1.0</b> · Open reference. Check licensing, preview status and
