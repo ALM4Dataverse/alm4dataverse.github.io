@@ -1239,6 +1239,11 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Release artefacts and evidence", "artifacts/release-artifacts-evidence.md"),
         ),
         group(
+            "Copilot Studio agents",
+            chapter("Copilot Studio agents in ALM", "copilot-studio-agents.md"),
+            chapter("Copilot harness and lifecycle quirks", "copilot-harness-quirks.md"),
+        ),
+        group(
             "Testing and validation",
             chapter("Testing and validation", "testing-validation.md"),
             chapter("Testing and validation strategy", "testing-strategy.md"),
