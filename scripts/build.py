@@ -66,7 +66,7 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "social_image_path": "brand/social-card.png",
         "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
         "seo_title": "Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365",
-        "seo_description": "A neutral preview fieldbook for Power Platform ALM: principles, environments, source control, delivery, testing, approvals and recovery.",
+        "seo_description": "A practical British preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, builds, delivery, testing and recovery.",
         "seo_operating_system": "Web",
     },
     "powershell": {
@@ -1145,22 +1145,75 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     overview = chapter("Guide overview", "overview.md")
     if overview:
         nav.append(overview)
+    quick_answers = chapter("Quick answers", "quick-answers.md")
+    if quick_answers:
+        nav.append(quick_answers)
     foundations = group(
         "Foundations",
-        chapter("Principles and best practices", "principles.md"),
-        chapter("Environments, solutions and branching", "environments-and-solutions.md"),
-        chapter("Source control and repositories", "source-control.md"),
-        chapter("Approaches compared", "approaches.md"),
+        group(
+            "Principles",
+            chapter("Principles and best practices", "principles.md"),
+            chapter("Core principles and anti-patterns", "core-principles.md"),
+        ),
+        group(
+            "Environments and solutions",
+            chapter("Environments, solutions and branching", "environments-and-solutions.md"),
+            chapter("Environment roles and topology", "environment-topology.md"),
+            chapter("Designing solutions and branching", "solutions-and-branching.md"),
+        ),
+        group(
+            "Source control",
+            chapter("Source control and repositories", "source-control.md"),
+            chapter("Repository structure and layout", "repository-structure.md"),
+            chapter("Branches, reviews and governance", "branches-and-reviews.md"),
+        ),
+        group(
+            "Approaches",
+            chapter("Approaches compared", "approaches.md"),
+            chapter("Comparing the approaches", "approach-comparison.md"),
+            chapter("Choosing and migrating", "choosing-an-approach.md"),
+        ),
+        chapter("Glossary", "glossary.md"),
     )
     if foundations:
         nav.append(foundations)
+    anti_patterns = group(
+        "Anti-patterns",
+        chapter("Anti-patterns overview", "anti-patterns.md"),
+        chapter("Editing production directly", "anti-patterns/editing-production-directly.md"),
+        chapter("Desktop zip releases", "anti-patterns/desktop-zip-releases.md"),
+        chapter("Rebuilding for every environment", "anti-patterns/rebuilding-for-every-environment.md"),
+        chapter("Target values and secrets in Git", "anti-patterns/target-values-and-secrets-in-git.md"),
+        chapter("Giant or uncontrolled solutions", "anti-patterns/giant-or-uncontrolled-solutions.md"),
+        chapter("Unmanaged customisations downstream", "anti-patterns/unmanaged-customizations-downstream.md"),
+        chapter("Broad, long-lived credentials", "anti-patterns/broad-long-lived-credentials.md"),
+        chapter("Approval after deployment", "anti-patterns/approval-after-deployment.md"),
+        chapter("Successful import as a working release", "anti-patterns/successful-import-as-working-release.md"),
+    )
+    if anti_patterns:
+        nav.append(anti_patterns)
     delivery = group(
         "Delivery pipeline",
-        chapter("Builds and release artifacts", "build-and-artifacts.md"),
-        chapter("Deployment settings and identities", "deployment-settings.md"),
-        chapter("Data, assets and hooks", "data-assets-hooks.md"),
         group(
-            "Artifact guides",
+            "Builds and release artefacts",
+            chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
+            chapter("Building releases reproducibly", "build-process.md"),
+            chapter("Managing release artefacts", "artifact-management.md"),
+        ),
+        group(
+            "Deployment settings and identities",
+            chapter("Deployment settings, connections and identities", "deployment-settings.md"),
+            chapter("Settings, values and secrets", "settings-and-secrets.md"),
+            chapter("Deployment identities and authentication", "deployment-identities.md"),
+        ),
+        group(
+            "Data, assets and hooks",
+            chapter("Data, assets and hooks", "data-assets-hooks.md"),
+            chapter("Data movement principles", "data-movement-principles.md"),
+            chapter("Data and asset approaches", "data-assets-approaches.md"),
+        ),
+        group(
+            "Artefact guides",
             chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
             chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
             chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
@@ -1172,17 +1225,37 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Environment settings and secrets", "artifacts/environment-settings-secrets.md"),
             chapter("Security roles and assignments", "artifacts/security-roles-assignments.md"),
             chapter("Deployment hooks and scripts", "artifacts/deployment-hooks-scripts.md"),
-            chapter("Release artifacts and evidence", "artifacts/release-artifacts-evidence.md"),
+            chapter("Release artefacts and evidence", "artifacts/release-artifacts-evidence.md"),
         ),
-        chapter("Testing and validation", "testing-validation.md"),
-        chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
+        group(
+            "Testing and validation",
+            chapter("Testing and validation", "testing-validation.md"),
+            chapter("Testing and validation strategy", "testing-strategy.md"),
+        ),
+        group(
+            "Approvals, promotion and recovery",
+            chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
+            chapter("Approvals and promotion", "approvals-and-promotion.md"),
+            chapter("Recovery", "recovery.md"),
+        ),
     )
     if delivery:
         nav.append(delivery)
     operations = group(
         "Operations",
-        chapter("Security, governance and operations", "security-governance.md"),
-        chapter("Custom pipeline reference map", "custom-pipeline-reference.md"),
+        group(
+            "Security and governance",
+            chapter("Security, governance and operations", "security-governance.md"),
+            chapter("Securing the release supply chain", "release-supply-chain.md"),
+            chapter("Governance and operations", "governance-and-operations.md"),
+        ),
+        group(
+            "Custom pipeline reference",
+            chapter("Custom pipeline reference map", "custom-pipeline-reference.md"),
+            chapter("Lifecycle stages and building blocks", "lifecycle-stages-reference.md"),
+            chapter("Security and reliability checklist", "custom-pipeline-checklist.md"),
+            chapter("References and building blocks", "custom-pipeline-references.md"),
+        ),
     )
     if operations:
         nav.append(operations)
