@@ -11,9 +11,7 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.png" alt="Migration4Dataverse">
-        </div>
+        <div class="alm-hero__eyebrow">Data migration engine for Microsoft Dataverse</div>
         <h1>Migration4Dataverse</h1>
         <p class="alm-hero__lead">
           A flexible, fast migration engine optimized for Microsoft Dataverse. Describe a
@@ -25,6 +23,12 @@ description: A flexible, fast migration engine optimized for Microsoft Dataverse
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="cli/">Standalone CLI guide</a>
           <a class="alm-btn alm-btn--ghost" href="concepts/migration-basics/">Migration basics</a>
+        </div>
+        <div class="alm-hero__meta">
+          <span>Readable <code>.m4d</code> files</span>
+          <span>Sources and targets</span>
+          <span>SQL and custom transforms</span>
+          <span>Batching and recovery</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">

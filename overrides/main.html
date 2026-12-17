@@ -45,6 +45,7 @@
   release builds ask crawlers to follow links without indexing the page.
 -#}
 {% block extrahead %}
+  <meta name="alm-project" content="{{ config.extra.current_project | e }}">
   {% set seo_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
   {% if page.is_homepage %}
     {% set seo_title = config.extra.home_title %}

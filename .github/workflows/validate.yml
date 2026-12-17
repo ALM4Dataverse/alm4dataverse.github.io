@@ -192,6 +192,14 @@ jobs:
               data = json.loads(json_ld.group(1))
               assert data["@context"] == "https://schema.org"
           assert len(descriptions) == len(projects), "project landing descriptions should be unique"
+          theme = (site / "latest" / "assets" / "stylesheets" / "brand.css").read_text(encoding="utf-8")
+          assert "White Utility reference platform" in theme
+          landing = (site / "latest" / "index.html").read_text(encoding="utf-8")
+          assert 'class="alm-header-brand"' in landing
+          assert "Build once. Promote with" in landing
+          assert "Guided setup prepares the workflows or pipelines" in landing
+          assert "Set up your workflows or pipelines automatically" in landing
+          assert "caller" not in landing.lower()
 
           robots = (site / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots

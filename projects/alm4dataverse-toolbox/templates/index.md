@@ -11,9 +11,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__brand">
-          <img src="assets/images/logo.png" alt="ALM4Dataverse Setup and Dashboard">
-        </div>
+        <div class="alm-hero__eyebrow">Desktop tool for Power Platform ToolBox and XrmToolBox</div>
         <h1>ALM4Dataverse Setup and Dashboard</h1>
         <p class="alm-hero__lead">
           Install ALM4Dataverse Setup and Dashboard in Power Platform ToolBox or XrmToolBox.
@@ -23,6 +21,12 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
           <a class="alm-btn alm-btn--ghost" href="#screenshots">See screenshots</a>
+        </div>
+        <div class="alm-hero__meta">
+          <span>Guided setup</span>
+          <span>Preview changes</span>
+          <span>Setup results</span>
+          <span>Project dashboard</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
@@ -147,7 +151,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         </a>
         <a class="alm-link-card" href="{{MAIN_DOCS_BASE}}/config/alm-config/">
           <strong>Configuration reference</strong>
-          <span>Every setting in <code>alm-config.psd1</code>.</span>
+          <span>Every setup and deployment setting.</span>
         </a>
       </div>
     </div>
