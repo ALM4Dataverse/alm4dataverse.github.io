@@ -9,6 +9,7 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | Project | Source repository | Published path |
 | --- | --- | --- |
 | ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
+| Power Platform ALM Guide | [ALM4Dataverse/PowerPlatform-ALM-Guide](https://github.com/ALM4Dataverse/PowerPlatform-ALM-Guide) | `/power-platform-alm/` |
 | Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
 | Migration4Dataverse | [alm4dataverse/Migration4Dataverse](https://github.com/alm4dataverse/Migration4Dataverse) | `/migration4dataverse/` |
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
@@ -50,6 +51,13 @@ For each project:
   targets. ALM4Dataverse ToolBox reads `pptb/setup/pinned-release.json`; PowerShell
   ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
   future version changes.
+
+The **Power Platform ALM Guide** is a separate branded project with its own landing
+page, navigation group, palette, logo, favicon and social card. Its content is neutral
+guidance for Power Apps and Dynamics 365 rather than ALM4Dataverse product
+documentation. The docs-site build loads its project-specific stylesheet and social
+card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
+repository's `brand/` directory.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

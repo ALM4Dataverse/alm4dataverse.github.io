@@ -19,6 +19,7 @@ concurrency:
 
 env:
   ALM4DATAVERSE_REPOSITORY: alm4dataverse/alm4dataverse
+  POWER_PLATFORM_ALM_GUIDE_REPOSITORY: ALM4Dataverse/PowerPlatform-ALM-Guide
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
   MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
@@ -51,6 +52,11 @@ jobs:
             --limit 10 \
             --output manifests/alm4dataverse.json
           python3 scripts/build.py versions \
+            --project power-platform-alm \
+            --source-repo "https://github.com/${POWER_PLATFORM_ALM_GUIDE_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/power-platform-alm.json
+          python3 scripts/build.py versions \
             --project powershell \
             --source-repo "https://github.com/${POWERSHELL_REPOSITORY}.git" \
             --limit 10 \
@@ -80,6 +86,7 @@ jobs:
           builds = []
           for project in (
               "alm4dataverse",
+              "power-platform-alm",
               "powershell",
               "migration4dataverse",
               "azdo-extensions",
@@ -172,6 +179,7 @@ jobs:
           fi
           case "${DOCS_PROJECT}" in
             alm4dataverse) project_base="${pages_base}" ;;
+            power-platform-alm) project_base="${pages_base}power-platform-alm/" ;;
             powershell) project_base="${pages_base}powershell/" ;;
             migration4dataverse) project_base="${pages_base}migration4dataverse/" ;;
             azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;

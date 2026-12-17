@@ -26,6 +26,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout Power Platform ALM Guide documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: ALM4Dataverse/PowerPlatform-ALM-Guide
+          ref: main
+          path: source-power-platform-alm
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Checkout PowerShell module documentation source
         uses: actions/checkout@v4
         with:
@@ -95,6 +104,14 @@ jobs:
             --ref main \
             --site-url https://alm4dataverse.github.io/latest/
           python scripts/build.py build \
+            --project power-platform-alm \
+            --source-root source-power-platform-alm \
+            --output-dir build/power-platform-alm/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/power-platform-alm/latest/
+          python scripts/build.py build \
             --project powershell \
             --source-root source-powershell \
             --output-dir build/powershell/latest \
@@ -136,6 +153,11 @@ jobs:
             --site-url https://alm4dataverse.github.io/powershell-toolbox/latest/
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
+          test -f build/power-platform-alm/latest/index.html
+          test -f build/power-platform-alm/latest/overview/index.html
+          test -f build/power-platform-alm/latest/principles/index.html
+          test -f build/power-platform-alm/latest/approaches/index.html
+          test -f build/power-platform-alm/latest/custom-pipeline-reference/index.html
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
@@ -144,7 +166,7 @@ jobs:
           test ! -e build/alm4dataverse/latest/sitemap.xml
           test ! -e build/alm4dataverse/latest/sitemap.xml.gz
           mkdir -p validate-versions validate-manifests
-          for project in alm4dataverse powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox; do
+          for project in alm4dataverse power-platform-alm powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox; do
             mkdir -p "validate-versions/${project}"
             cp -R "build/${project}/latest" "validate-versions/${project}/latest"
             printf '{"project":"%s","stable":null,"builds":[{"version":"latest"}],"selector":[{"version":"latest"}]}\n' "${project}" > "validate-manifests/${project}.json"
@@ -166,6 +188,7 @@ jobs:
           site = Path("build/site")
           projects = (
               "alm4dataverse",
+              "power-platform-alm",
               "powershell",
               "migration4dataverse",
               "azdo-extensions",
@@ -192,6 +215,10 @@ jobs:
               data = json.loads(json_ld.group(1))
               assert data["@context"] == "https://schema.org"
           assert len(descriptions) == len(projects), "project landing descriptions should be unique"
+          guide = (site / "power-platform-alm" / "latest" / "index.html").read_text(encoding="utf-8")
+          assert "brand-power-platform-alm.css" in guide
+          assert "social-card.png" in guide
+          assert "<title>Power Platform ALM Guide - ALM for Power Apps and Dynamics 365</title>" in guide
 
           robots = (site / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots
