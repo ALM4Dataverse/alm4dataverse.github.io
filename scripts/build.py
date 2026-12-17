@@ -1223,6 +1223,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
         group(
             "Artefact guides",
             chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
+            chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
             chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
             chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
             chapter("Code Apps", "artifacts/code-apps.md"),

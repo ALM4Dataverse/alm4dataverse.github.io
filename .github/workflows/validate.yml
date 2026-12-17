@@ -207,6 +207,7 @@ jobs:
           test -f build/power-platform-alm/latest/anti-patterns/successful-import-as-working-release/index.html
           test -f build/power-platform-alm/latest/anti-patterns/solutions-only-thinking/index.html
           test -f build/power-platform-alm/latest/artifacts/solutions-and-packages/index.html
+          test -f build/power-platform-alm/latest/artifacts/custom-connectors/index.html
           test -f build/power-platform-alm/latest/artifacts/plugins-controls-identities/index.html
           test -f build/power-platform-alm/latest/artifacts/web-resources-frontend/index.html
           test -f build/power-platform-alm/latest/artifacts/code-apps/index.html
@@ -291,7 +292,7 @@ jobs:
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
-          assert "64 chapters" in guide
+          assert "65 chapters" in guide
           assert 'href="branching-strategies/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
