@@ -1955,6 +1955,16 @@ def build_site(args: argparse.Namespace) -> None:
             sitemap_path = output_dir / sitemap_name
             if sitemap_path.exists():
                 sitemap_path.unlink()
+        if project_id == "power-platform-alm":
+            from fieldbook_ebook import build_fieldbook_ebooks
+
+            build_fieldbook_ebooks(
+                output_dir=output_dir,
+                nav=nav,
+                site_url=site_url,
+                version=version,
+                ref=ref,
+            )
         print(
             f"Built {project_id} documentation '{version}' into {output_dir} "
             f"({len(nav)} navigation sections, {len(warnings)} warnings)."

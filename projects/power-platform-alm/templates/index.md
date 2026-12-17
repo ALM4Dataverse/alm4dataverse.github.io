@@ -35,6 +35,21 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
       </div>
     </section>
 
+    <section class="ppalm-download" aria-label="Download the Fieldbook ebook">
+      <div>
+        <div class="ppalm-note__label">Download the fieldbook</div>
+        <p>
+          Take the whole fieldbook with you. The PDF keeps the printed notebook
+          layout for desktop reading or printing; the EPUB reflows for e-readers,
+          phones and tablets.
+        </p>
+      </div>
+      <div class="ppalm-actions">
+        <a class="ppalm-btn ppalm-btn--primary" href="ebook/power-platform-alm-fieldbook.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <a class="ppalm-btn ppalm-btn--alt" href="ebook/power-platform-alm-fieldbook.epub">Download EPUB <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
     <div class="ppalm-row">
       <section class="ppalm-steps">
         <div class="ppalm-step">
