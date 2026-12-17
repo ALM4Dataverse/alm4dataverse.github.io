@@ -1148,8 +1148,12 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     quick_answers = chapter("Quick answers", "quick-answers.md")
     if quick_answers:
         nav.append(quick_answers)
+    choose_route = chapter("Choose a route", "choose-a-route.md")
+    if choose_route:
+        nav.append(choose_route)
     foundations = group(
         "Foundations",
+        chapter("Foundations overview", "foundations.md"),
         group(
             "Principles",
             chapter("Principles and best practices", "principles.md"),
@@ -1189,11 +1193,13 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
         chapter("Broad, long-lived credentials", "anti-patterns/broad-long-lived-credentials.md"),
         chapter("Approval after deployment", "anti-patterns/approval-after-deployment.md"),
         chapter("Successful import as a working release", "anti-patterns/successful-import-as-working-release.md"),
+        chapter("Solutions-only thinking", "anti-patterns/solutions-only-thinking.md"),
     )
     if anti_patterns:
         nav.append(anti_patterns)
     delivery = group(
         "Delivery pipeline",
+        chapter("Delivery pipeline overview", "delivery-pipeline.md"),
         group(
             "Builds and release artefacts",
             chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
@@ -1243,6 +1249,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
         nav.append(delivery)
     operations = group(
         "Operations",
+        chapter("Operations and reference overview", "operations-and-reference.md"),
         group(
             "Security and governance",
             chapter("Security, governance and operations", "security-governance.md"),
