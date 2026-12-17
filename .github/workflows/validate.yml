@@ -214,6 +214,10 @@ jobs:
           test -f build/power-platform-alm/latest/release-cadence-and-feature-flags/index.html
           test -f build/power-platform-alm/latest/copilot-studio-agents/index.html
           test -f build/power-platform-alm/latest/copilot-harness-quirks/index.html
+          test -f build/power-platform-alm/latest/connections-and-connection-references/index.html
+          test -f build/power-platform-alm/latest/power-apps-canvas/index.html
+          test -f build/power-platform-alm/latest/power-automate-cloud-flows/index.html
+          test -f build/power-platform-alm/latest/dataverse-for-teams/index.html
           test -f build/power-platform-alm/latest/artifacts/web-resources-frontend/index.html
           test -f build/power-platform-alm/latest/artifacts/code-apps/index.html
           test -f build/power-platform-alm/latest/artifacts/power-pages-sites/index.html
@@ -297,7 +301,7 @@ jobs:
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
-          assert "70 chapters" in guide
+          assert "74 chapters" in guide
           assert 'href="branching-strategies/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
