@@ -254,7 +254,7 @@ jobs:
           for project in projects:
               project_root = site if project == "alm4dataverse" else site / project
               project_redirect = (project_root / "index.html").read_text(encoding="utf-8")
-              assert 'class="alm-redirect"' in project_redirect, f"unstyled redirect in {project}"
+              assert 'class="alm-redirect' in project_redirect, f"unstyled redirect in {project}"
               if project == "power-platform-alm":
                   assert 'class="alm-redirect alm-redirect--notebook"' in project_redirect
               else:
