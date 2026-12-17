@@ -305,6 +305,28 @@ def _setup_styles() -> None:
         fontSize=22,
         spaceBefore=0,
     )
+    footnote_title = ParagraphStyle(
+        "FieldbookFootnoteTitle",
+        parent=callout_title,
+        fontSize=6.8,
+        leading=9,
+        textColor=MUTED,
+        spaceAfter=3,
+    )
+    footnote_body = ParagraphStyle(
+        "FieldbookFootnoteBody",
+        parent=callout_body,
+        fontSize=8.7,
+        leading=13.0,
+        spaceAfter=3,
+    )
+    footnote_bullet = ParagraphStyle(
+        "FieldbookFootnoteBullet",
+        parent=callout_bullet,
+        fontSize=8.7,
+        leading=13.0,
+        spaceAfter=2,
+    )
 
     PDF_STYLES.update(
         {
@@ -327,6 +349,9 @@ def _setup_styles() -> None:
             "front_title": front_title,
             "front_kicker": front_kicker,
             "contents_title": contents_title,
+            "footnote_title": footnote_title,
+            "footnote_body": footnote_body,
+            "footnote_bullet": footnote_bullet,
         }
     )
 
@@ -1018,6 +1043,8 @@ def _html_blocks_to_flowables(
             style_key = "body"
             if context == "callout":
                 style_key = "callout_body"
+            elif context == "footnote":
+                style_key = "footnote_body"
             elif context == "quote":
                 style_key = "quote"
             elif re.match(r"^Figure\s+\d+\.", _inline_text(node)):
@@ -1053,6 +1080,39 @@ def _html_blocks_to_flowables(
                     CalloutBox(inner, width, background=colors.HexColor("#f7f2e2"), border=RED)
                 )
                 flowables.append(Spacer(1, 8))
+            continue
+        if name in {"aside", "div"} and "fieldbook-footnote" in classes:
+            copy_soup = BeautifulSoup(str(node), "html.parser")
+            copy_node = copy_soup.find("aside") or copy_soup.find("div")
+            title = "Footnote · ALM4Dataverse"
+            if copy_node is not None:
+                label_node = copy_node.find(class_="fieldbook-footnote__label")
+                if label_node is not None:
+                    label_title = _clean_text(label_node.get_text(" ", strip=True))
+                    if label_title:
+                        title = label_title
+                    label_node.extract()
+            inner_source = copy_node if copy_node is not None else copy_soup
+            inner = _html_blocks_to_flowables(
+                inner_source, chapter, output_dir, width=width, context="footnote", depth=depth + 1
+            )
+            if inner:
+                flowables.append(CondPageBreak(95))
+                flowables.append(Spacer(1, 5))
+                flowables.append(
+                    HRFlowable(
+                        width="100%",
+                        thickness=0.6,
+                        color=colors.HexColor("#c9bfa3"),
+                        spaceBefore=0,
+                        spaceAfter=5,
+                    )
+                )
+                flowables.append(
+                    Paragraph(html.escape(title.upper()), PDF_STYLES["footnote_title"])
+                )
+                flowables.extend(inner)
+                flowables.append(Spacer(1, 6))
             continue
         if name == "div" and "admonition" in classes:
             kind = next(
@@ -1126,7 +1186,7 @@ def _html_blocks_to_flowables(
         # Inline tags at block level: wrap in a paragraph.
         markup = _paragraph_text(_inline_markup(node, chapter))
         if markup:
-            style_key = "callout_body" if context == "callout" else "body"
+            style_key = "callout_body" if context == "callout" else ("footnote_body" if context == "footnote" else "body")
             flowables.append(Paragraph(markup, PDF_STYLES[style_key]))
 
     return flowables
@@ -1166,6 +1226,13 @@ def _list_flowables(
                     parent=PDF_STYLES["callout_bullet"],
                     leftIndent=12 + depth * 10,
                     bulletIndent=1 + depth * 10,
+                )
+            elif context == "footnote":
+                style = ParagraphStyle(
+                    f"FootnoteBullet{depth}",
+                    parent=PDF_STYLES["footnote_bullet"],
+                    leftIndent=15 + depth * 12,
+                    bulletIndent=3 + depth * 12,
                 )
             else:
                 style = ParagraphStyle(
@@ -1560,6 +1627,29 @@ blockquote {
   text-transform: uppercase;
 }
 .admonition p:last-child, .admonition ul:last-child, .admonition ol:last-child { margin-bottom: 0; }
+.fieldbook-footnote {
+  margin: 1.4em 0 1.5em;
+  padding: 0.6em 0.85em 0.65em;
+  border: 1px dashed #b8ae93;
+  border-left: 3px solid #cbb55a;
+  background: #faf7ea;
+  color: #364563;
+  font-size: 0.88em;
+  line-height: 1.5;
+}
+.fieldbook-footnote__label {
+  margin: 0 0 0.35em;
+  color: #5f6776;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.82em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.fieldbook-footnote p { margin: 0.45em 0; }
+.fieldbook-footnote ul, .fieldbook-footnote ol { margin: 0.4em 0 0.45em; }
+.fieldbook-footnote li { margin-bottom: 0.2em; }
+.fieldbook-footnote p:last-child, .fieldbook-footnote ul:last-child { margin-bottom: 0; }
 table {
   border-collapse: collapse;
   width: 100%;
