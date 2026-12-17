@@ -248,9 +248,6 @@
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') {
         return;
       }
-      if (isFieldbook) {
-        return;
-      }
       var toggle = document.getElementById('__search');
       var searchInput = document.querySelector('.md-search__input');
       if (!toggle || !searchInput) {
@@ -260,7 +257,9 @@
       if (!toggle.checked) {
         toggle.click();
       }
-      searchInput.focus();
+      window.setTimeout(function () {
+        searchInput.focus();
+      }, 0);
     });
   }
 
