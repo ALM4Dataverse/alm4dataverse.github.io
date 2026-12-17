@@ -17,7 +17,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
     <div class="ppalm-top">
       <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>57 chapters · 25+ diagrams</span>
+      <span>62 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
@@ -40,7 +40,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
         <div class="ppalm-step">
           <div class="ppalm-check ppalm-check--done" aria-hidden="true"></div>
           <div>
-            <h2>01 / Foundations</h2>
+            <h2><a href="foundations/">01 / Foundations <span aria-hidden="true">→</span></a></h2>
             <p>
               Principles, environments, solution design, branching, source control and
               delivery approaches. Start here if you're working out how delivery should
@@ -58,7 +58,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
         <div class="ppalm-step">
           <div class="ppalm-check ppalm-check--done" aria-hidden="true"></div>
           <div>
-            <h2>02 / Delivery pipeline</h2>
+            <h2><a href="delivery-pipeline/">02 / Delivery pipeline <span aria-hidden="true">→</span></a></h2>
             <p>
               Immutable builds, target settings and identities, data, assets, hooks,
               testing, approvals and recovery. This is the practical mechanics of shipping
@@ -74,7 +74,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
         <div class="ppalm-step">
           <div class="ppalm-check" aria-hidden="true"></div>
           <div>
-            <h2>03 / Operations &amp; reference</h2>
+            <h2><a href="operations-and-reference/">03 / Operations &amp; reference <span aria-hidden="true">→</span></a></h2>
             <p>
               Security, governance, day-to-day operations and a reference map for building
               your own pipeline from provider tooling.
@@ -86,7 +86,7 @@ description: "A practical British preview fieldbook for Power Apps and Dynamics 
         <div class="ppalm-step">
           <div class="ppalm-check" aria-hidden="true"></div>
           <div>
-            <h2>04 / Choose a route</h2>
+            <h2><a href="choose-a-route/">04 / Choose a route <span aria-hidden="true">→</span></a></h2>
             <p>
               <a href="overview/">New to ALM</a> ·
               <a href="quick-answers/">Quick answers</a> ·
