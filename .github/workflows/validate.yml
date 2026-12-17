@@ -155,9 +155,50 @@ jobs:
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/power-platform-alm/latest/index.html
           test -f build/power-platform-alm/latest/overview/index.html
+          test -f build/power-platform-alm/latest/quick-answers/index.html
           test -f build/power-platform-alm/latest/principles/index.html
+          test -f build/power-platform-alm/latest/core-principles/index.html
+          test -f build/power-platform-alm/latest/environments-and-solutions/index.html
+          test -f build/power-platform-alm/latest/environment-topology/index.html
+          test -f build/power-platform-alm/latest/solutions-and-branching/index.html
+          test -f build/power-platform-alm/latest/source-control/index.html
+          test -f build/power-platform-alm/latest/repository-structure/index.html
+          test -f build/power-platform-alm/latest/branches-and-reviews/index.html
           test -f build/power-platform-alm/latest/approaches/index.html
+          test -f build/power-platform-alm/latest/approach-comparison/index.html
+          test -f build/power-platform-alm/latest/choosing-an-approach/index.html
+          test -f build/power-platform-alm/latest/build-and-artifacts/index.html
+          test -f build/power-platform-alm/latest/build-process/index.html
+          test -f build/power-platform-alm/latest/artifact-management/index.html
+          test -f build/power-platform-alm/latest/deployment-settings/index.html
+          test -f build/power-platform-alm/latest/settings-and-secrets/index.html
+          test -f build/power-platform-alm/latest/deployment-identities/index.html
+          test -f build/power-platform-alm/latest/data-assets-hooks/index.html
+          test -f build/power-platform-alm/latest/data-movement-principles/index.html
+          test -f build/power-platform-alm/latest/data-assets-approaches/index.html
+          test -f build/power-platform-alm/latest/testing-validation/index.html
+          test -f build/power-platform-alm/latest/testing-strategy/index.html
+          test -f build/power-platform-alm/latest/approvals-recovery/index.html
+          test -f build/power-platform-alm/latest/approvals-and-promotion/index.html
+          test -f build/power-platform-alm/latest/recovery/index.html
+          test -f build/power-platform-alm/latest/security-governance/index.html
+          test -f build/power-platform-alm/latest/release-supply-chain/index.html
+          test -f build/power-platform-alm/latest/governance-and-operations/index.html
           test -f build/power-platform-alm/latest/custom-pipeline-reference/index.html
+          test -f build/power-platform-alm/latest/lifecycle-stages-reference/index.html
+          test -f build/power-platform-alm/latest/custom-pipeline-checklist/index.html
+          test -f build/power-platform-alm/latest/custom-pipeline-references/index.html
+          test -f build/power-platform-alm/latest/glossary/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/editing-production-directly/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/desktop-zip-releases/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/rebuilding-for-every-environment/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/target-values-and-secrets-in-git/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/giant-or-uncontrolled-solutions/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/unmanaged-customizations-downstream/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/broad-long-lived-credentials/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/approval-after-deployment/index.html
+          test -f build/power-platform-alm/latest/anti-patterns/successful-import-as-working-release/index.html
           test -f build/power-platform-alm/latest/artifacts/solutions-and-packages/index.html
           test -f build/power-platform-alm/latest/artifacts/plugins-controls-identities/index.html
           test -f build/power-platform-alm/latest/artifacts/web-resources-frontend/index.html
@@ -240,6 +281,10 @@ jobs:
           assert "brand-power-platform-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Power Platform ALM Fieldbook (Preview) - Practical ALM for Power Apps and Dynamics 365</title>" in guide
+          assert "57 chapters" in guide
+          assert 'href="glossary/"' in guide
+          assert 'href="anti-patterns/"' in guide
+          assert 'href="quick-answers/"' in guide
 
           robots = (site / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots

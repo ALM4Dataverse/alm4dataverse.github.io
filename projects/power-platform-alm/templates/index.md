@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: Power Platform ALM Fieldbook (Preview)
-description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, source control, delivery, testing, approvals and recovery."
+description: "A practical British preview fieldbook for Power Apps and Dynamics 365 ALM: principles, environments, builds, delivery, testing and recovery."
 ---
 
 <div class="ppalm-home">
@@ -17,15 +17,16 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
     <div class="ppalm-top">
       <span><b>Power Platform ALM Fieldbook</b> / Field notebook</span>
       <span>Preview edition 1.0 · 2026</span>
-      <span>24 chapters · 25+ diagrams</span>
+      <span>57 chapters · 25+ diagrams</span>
     </div>
     <section class="ppalm-hero">
       <div class="ppalm-eyebrow">Subject: application lifecycle management for Power Apps &amp; Dynamics 365</div>
       <h1><mark>Power Platform ALM</mark><br>Fieldbook <span class="ppalm-preview">(Preview)</span></h1>
       <p class="ppalm-lead">
-        A preview field notebook for testing, proving and promoting a Dataverse release.
-        Write down the evidence you need, compare the ways teams produce it, and choose
-        tools that fit the work.
+        A practical field notebook for getting Power Platform and Dynamics 365 changes
+        into production without losing your grip on what went where. It's a preview, so
+        expect rough edges, but it explains the trade-offs, the evidence you need and how
+        to pick tools that actually fit the job.
       </p>
       <div class="ppalm-annotation">Preview - We're working on it!</div>
       <div class="ppalm-actions">
@@ -41,13 +42,16 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
           <div>
             <h2>01 / Foundations</h2>
             <p>
-              Principles, environment topology, solution segmentation, branching, source
-              control and delivery approaches.
+              Principles, environments, solution design, branching, source control and
+              delivery approaches. Start here if you're working out how delivery should
+              hang together.
               <a href="overview/">Guide overview</a> ·
+              <a href="quick-answers/">Quick answers</a> ·
               <a href="principles/">Principles</a> ·
               <a href="environments-and-solutions/">Environments and solutions</a> ·
               <a href="source-control/">Source control</a> ·
-              <a href="approaches/">Approaches compared</a>
+              <a href="approaches/">Approaches compared</a> ·
+              <a href="glossary/">Glossary</a>
             </p>
           </div>
         </div>
@@ -56,9 +60,10 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
           <div>
             <h2>02 / Delivery pipeline</h2>
             <p>
-              Immutable builds, deployment settings and identities, data, assets, hooks,
-              testing, approvals and recovery.
-              <a href="build-and-artifacts/">Builds and artifacts</a> ·
+              Immutable builds, target settings and identities, data, assets, hooks,
+              testing, approvals and recovery. This is the practical mechanics of shipping
+              a release and knowing what actually happened.
+              <a href="build-and-artifacts/">Builds and artefacts</a> ·
               <a href="deployment-settings/">Deployment settings</a> ·
               <a href="data-assets-hooks/">Data, assets and hooks</a> ·
               <a href="testing-validation/">Testing and validation</a> ·
@@ -71,8 +76,8 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
           <div>
             <h2>03 / Operations &amp; reference</h2>
             <p>
-              Security, governance, platform controls and a reference map for building your
-              own pipeline.
+              Security, governance, day-to-day operations and a reference map for building
+              your own pipeline from provider tooling.
               <a href="security-governance/">Security and governance</a> ·
               <a href="custom-pipeline-reference/">Custom pipeline reference map</a>
             </p>
@@ -84,9 +89,12 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
             <h2>04 / Choose a route</h2>
             <p>
               <a href="overview/">New to ALM</a> ·
-              <a href="approaches/">Choosing an approach</a> ·
+              <a href="quick-answers/">Quick answers</a> ·
+              <a href="choosing-an-approach/">Choosing an approach</a> ·
               <a href="custom-pipeline-reference/">Building my own pipeline</a> ·
-              <a href="approvals-recovery/">Preparing for production</a>
+              <a href="approvals-recovery/">Preparing for production</a> ·
+              <a href="anti-patterns/">Anti-patterns</a> ·
+              <a href="glossary/">Glossary</a>
             </p>
           </div>
         </div>
@@ -98,20 +106,21 @@ description: "A neutral preview fieldbook for Power Apps and Dynamics 365 ALM: p
           <p>
             This fieldbook is written by the
             <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a>, but
-            tries to stay <span class="ppalm-highlight">neutral</span>. Every approach is
-            described with its fit and limits; ALM4Dataverse is one option among several.
+            tries to stay <span class="ppalm-highlight">neutral</span>. I've tried to give
+            every approach a fair hearing — where it fits, where it doesn't — and to treat
+            ALM4Dataverse as one option among several.
           </p>
         </div>
         <div class="ppalm-note">
           <div class="ppalm-note__label">Reference list</div>
           <p>
-            Each chapter ends with official Microsoft Learn, Azure DevOps, GitHub, Entra,
-            PAC CLI and Power Platform references for teams implementing their own
-            pipeline.
+            Every chapter finishes with the official Microsoft Learn, Azure DevOps, GitHub,
+            Entra, PAC CLI and Power Platform references you'll want if you're building your
+            own pipeline.
           </p>
           <p>
-            <b>Preview · Ed. 1.0</b> · Open reference · verify licensing and previews
-            against official docs.
+            <b>Preview · Ed. 1.0</b> · Open reference. Check licensing, preview status and
+            platform limits against current official docs.
           </p>
         </div>
       </aside>
