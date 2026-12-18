@@ -73,25 +73,27 @@ publishes only the latest stable tag and `main`: `/stable/` is the default entry
 `/latest/` is reachable by URL, older tags are not built, and the docs version selector is
 hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
 and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
-primary enterprise implementation route the book uses and recommends. Every chapter has
+primary enterprise implementation route the book uses and recommends. The book is
+organised into six sections: Foundations, Delivery lifecycle, Components and platforms,
+Adjacent technologies, Operations and security, and Reference. Every chapter has
 `## Implementation with ALM4Dataverse` guidance linked to the shared
 `implementation-setup.md` baseline, followed by a `## Capability and extension comparison`
 covering custom Azure DevOps pipelines and custom GitHub Actions workflows on native
-capability and extension effort only. The book also covers adjacent technologies (Microsoft
-Fabric and Power BI, Azure infrastructure and SharePoint templates), tools and building
-blocks, and scaling across many repositories. Power Platform Pipelines and manual
-export/import are comparison context only and don't fit enterprise ALM. See the
+capability and extension effort only. Section landings explain each section's intent and
+reading order; reference pages are lookup material (consolidated anti-patterns, the tools
+catalogue and the glossary). The book also covers Fabric and Power BI, Azure infrastructure,
+SharePoint templates and scaling across many repositories. Power Platform Pipelines and
+manual export/import are comparison context only and don't fit enterprise ALM. See the
 [comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
 Follow the Enterprise ALM for Power Platform source repository's `AGENTS.md` for its
-British English voice, page structure, implementation-section format, glossary, anti-patterns
-and illustration rules. The docs-site build loads its project-specific stylesheet and
-social card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source
-repository's `brand/` directory. The Enterprise ALM for Power Platform landing page is
-customised in `projects/enterprise-alm-for-power-platform/templates/index.md`; it links to
-the five section landing pages and the generated PDF/EPUB downloads. The ebook files are
-produced by `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform
-build and must stay in step with the site's palette, implementation guidance and content
-structure.
+British English voice, page structure, section intent, glossary, anti-patterns and
+illustration rules. The docs-site build loads its project-specific stylesheet and social
+card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source repository's
+`brand/` directory. The Enterprise ALM for Power Platform landing page is customised in
+`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the six
+section landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
+`scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
+must stay in step with the site's palette, implementation guidance and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

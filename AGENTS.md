@@ -40,7 +40,18 @@ instructions for the site live here.
   with `### Custom Azure DevOps pipeline` and `### Custom GitHub Actions workflow` covering
   native provider capability only and what a team would have to build or extend to match
   ALM4Dataverse. Do not turn those two subsections into implementation tutorials or YAML/task
-  recipes. Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
+  recipes. Section landings (`foundations.md`, `delivery-pipeline.md`,
+  `components-and-platforms.md`, `adjacent-technologies.md`, `operations.md`,
+  `reference.md`) and reference pages (`anti-patterns.md`, `tools-and-building-blocks.md`,
+  `glossary.md`) are exempt from the chapter implementation/comparison contract and should
+  stay focused on orientation, signposting, lookup or catalogue material. Keep the six
+  sections' intents distinct: Foundations (decisions before tooling), Delivery lifecycle
+  (the ALM4Dataverse pipeline stages), Components and platforms (component/platform
+  playbooks), Adjacent technologies (non-solution technologies), Operations and security
+  (supply chain, governance and operations) and Reference (anti-patterns, tools, glossary).
+  Do not reintroduce the removed quick-answers, choose-a-route, separate hub or repeated
+  anti-pattern detail pages; their URLs redirect through `LEGACY_PAGE_REDIRECTS`.
+  Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
   costs; ALM4Dataverse's own responsibilities and limits stay explicit.
   Be explicit in intro copy that Power Platform Pipelines
   and manual export/import do not fit enterprise ALM: manual export/import depends on a person,
@@ -72,10 +83,11 @@ instructions for the site live here.
   `/latest/` reachable by URL. Keep its version limits in the project configuration and
   publish workflow.
 - Unversioned documentation URLs redirect to `/stable/`; links between pages stay in the selected
-  version; source links point to the matching release tag. Retired project prefixes and old
-  ebook filenames generate redirect pages to the new project path, and moved pages keep their
-  old URLs redirecting. Keep `LEGACY_PROJECT_PREFIXES`, `LEGACY_PAGE_REDIRECTS` and
-  `LEGACY_EBOOK_FILENAMES` in `scripts/build.py` and the validation checks in step with renames.
+  version; source links point to the matching release tag. Retired project prefixes, old
+  ebook filenames and pages removed or merged during the restructure generate
+  redirect pages to their new targets. Keep `LEGACY_PROJECT_PREFIXES`,
+  `LEGACY_PAGE_REDIRECTS` and `LEGACY_EBOOK_FILENAMES` in `scripts/build.py` and the
+  validation checks in step with renames and page removals.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
 - Search-engine indexing is limited to each project's current stable documentation (or `/latest/`

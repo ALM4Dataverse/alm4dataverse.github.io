@@ -154,83 +154,55 @@ jobs:
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/enterprise-alm-for-power-platform/latest/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/overview/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/quick-answers/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/choose-a-route/index.html
           test -f build/enterprise-alm-for-power-platform/latest/foundations/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/delivery-pipeline/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/implementation-setup/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/operations-and-reference/index.html
           test -f build/enterprise-alm-for-power-platform/latest/principles/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/core-principles/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/environments-and-solutions/index.html
           test -f build/enterprise-alm-for-power-platform/latest/environment-topology/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/branching-strategies/index.html
           test -f build/enterprise-alm-for-power-platform/latest/solutions-and-branching/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/source-control/index.html
           test -f build/enterprise-alm-for-power-platform/latest/repository-structure/index.html
           test -f build/enterprise-alm-for-power-platform/latest/branches-and-reviews/index.html
           test -f build/enterprise-alm-for-power-platform/latest/choosing-azure-devops-or-github/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/approaches/index.html
           test -f build/enterprise-alm-for-power-platform/latest/approach-comparison/index.html
           test -f build/enterprise-alm-for-power-platform/latest/choosing-an-approach/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/build-and-artifacts/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/delivery-pipeline/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/implementation-setup/index.html
           test -f build/enterprise-alm-for-power-platform/latest/build-process/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifact-management/index.html
           test -f build/enterprise-alm-for-power-platform/latest/dependencies-and-pinning/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/deployment-settings/index.html
           test -f build/enterprise-alm-for-power-platform/latest/settings-and-secrets/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/connections-and-connection-references/index.html
           test -f build/enterprise-alm-for-power-platform/latest/deployment-identities/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/artifacts/security-roles-assignments/index.html
           test -f build/enterprise-alm-for-power-platform/latest/data-assets-hooks/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/data-movement-principles/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/data-assets-approaches/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/data-migration-and-reconciliation/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/artifacts/deployment-hooks-scripts/index.html
           test -f build/enterprise-alm-for-power-platform/latest/testing-validation/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/testing-strategy/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/approvals-recovery/index.html
           test -f build/enterprise-alm-for-power-platform/latest/approvals-and-promotion/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/release-cadence-and-feature-flags/index.html
           test -f build/enterprise-alm-for-power-platform/latest/recovery/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/security-governance/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/release-supply-chain/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/governance-and-operations/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/glossary/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/editing-production-directly/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/desktop-zip-releases/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/rebuilding-for-every-environment/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/target-values-and-secrets-in-git/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/giant-or-uncontrolled-solutions/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/unmanaged-customizations-downstream/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/broad-long-lived-credentials/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/approval-after-deployment/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/successful-import-as-working-release/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/solutions-only-thinking/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/components-and-platforms/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/solutions-and-packages/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/custom-connectors/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/desktop-flows-rpa/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/plugins-controls-identities/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/data-migration-and-reconciliation/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/release-cadence-and-feature-flags/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/copilot-studio-agents/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/copilot-harness-quirks/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/copilot-managed-runtime/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/connections-and-connection-references/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/power-apps-canvas/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/power-automate-cloud-flows/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/dataverse-for-teams/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/web-resources-frontend/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/code-apps/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/power-pages-sites/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/artifacts/desktop-flows-rpa/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/power-apps-canvas/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/power-automate-cloud-flows/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/copilot-studio-agents/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/copilot-managed-runtime/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent-technologies/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent/fabric-and-power-bi/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent/azure-infrastructure/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent/sharepoint-templates/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/operations/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/release-supply-chain/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/governance-and-operations/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/reference/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/index.html
           test -f build/enterprise-alm-for-power-platform/latest/tools-and-building-blocks/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/configuration-reference-data/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/environment-settings-secrets/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/security-roles-assignments/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/deployment-hooks-scripts/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/artifacts/release-artifacts-evidence/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/glossary/index.html
           test -s build/enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.pdf
           test -s build/enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.epub
           test -f build/powershell/latest/index.html
@@ -316,15 +288,16 @@ jobs:
           assert "brand-enterprise-alm.css" in guide
           assert "social-card.png" in guide
           assert "<title>Enterprise ALM for Power Platform - Using ALM4Dataverse</title>" in guide
-          assert "77 chapters" in guide
           assert "custom GitHub Actions workflow" in guide
           assert "Using ALM4Dataverse" in guide
-          assert 'href="branching-strategies/"' in guide
+          assert 'href="overview/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
-          assert 'href="quick-answers/"' in guide
+          assert 'href="implementation-setup/"' in guide
+          assert 'href="components-and-platforms/"' in guide
           assert 'href="tools-and-building-blocks/"' in guide
-          for section in ("foundations", "delivery-pipeline", "adjacent-technologies", "operations-and-reference", "choose-a-route"):
+          assert 'href="choosing-azure-devops-or-github/"' in guide
+          for section in ("foundations", "delivery-pipeline", "components-and-platforms", "adjacent-technologies", "operations", "reference"):
               assert f'href="{section}/"' in guide
           assert 'href="ebook/enterprise-alm-for-power-platform.pdf"' in guide
           assert 'href="ebook/enterprise-alm-for-power-platform.epub"' in guide
@@ -371,6 +344,18 @@ jobs:
           assert "enterprise-alm-for-power-platform/stable/overview/" in legacy_stable
           legacy_latest = (site / "power-platform-alm" / "latest" / "overview" / "index.html").read_text(encoding="utf-8")
           assert "enterprise-alm-for-power-platform/latest/overview/" in legacy_latest
+          for old_page, new_page in (
+              ("approaches", "approach-comparison"),
+              ("quick-answers", "overview"),
+              ("testing-strategy", "testing-validation"),
+              ("anti-patterns/editing-production-directly", "anti-patterns"),
+              ("operations-and-reference", "operations"),
+              ("copilot-harness-quirks", "copilot-studio-agents"),
+          ):
+              redirect = (site / "power-platform-alm" / "stable" / old_page / "index.html").read_text(encoding="utf-8")
+              assert f"enterprise-alm-for-power-platform/stable/{new_page}/" in redirect, old_page
+          new_prefix_redirect = (site / "enterprise-alm-for-power-platform" / "quick-answers" / "index.html").read_text(encoding="utf-8")
+          assert "stable/overview/" in new_prefix_redirect
           legacy_ebook = (site / "power-platform-alm" / "latest" / "ebook" / "power-platform-enterprise-alm-bible.pdf").read_text(encoding="utf-8")
           assert "enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.pdf" in legacy_ebook
           moved_page = (site / "enterprise-alm-for-power-platform" / "artifacts" / "azure-infrastructure" / "index.html").read_text(encoding="utf-8")

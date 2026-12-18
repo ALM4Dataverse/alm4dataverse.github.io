@@ -5,7 +5,7 @@ The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
 book: reading order comes from the MkDocs navigation, code blocks, tables,
 callouts, implementation sections, comparison sections, links and SVG diagrams are preserved, and both editions carry the
-notebook styling. The PDF is a fixed-layout A4 book built with ReportLab; the
+modern technical styling. The PDF is a fixed-layout A4 book built with ReportLab; the
 EPUB 3 edition uses reflowable CSS and a generated JPEG cover for e-readers.
 """
 
@@ -53,30 +53,30 @@ from svglib.svglib import svg2rlg
 PDF_FILENAME = "enterprise-alm-for-power-platform.pdf"
 EPUB_FILENAME = "enterprise-alm-for-power-platform.epub"
 
-INK = colors.HexColor("#1c2f54")
-INK_SOFT = colors.HexColor("#364563")
-RED = colors.HexColor("#c8493c")
-RED_DEEP = colors.HexColor("#a63a2f")
-YELLOW = colors.HexColor("#f0d95a")
-YELLOW_SOFT = colors.HexColor("#fff3b8")
-PAPER = colors.HexColor("#fbf8ea")
-PAPER_DEEP = colors.HexColor("#eee7d3")
-NOTE = colors.HexColor("#fffdf4")
-CODE_BG = colors.HexColor("#f4eedc")
-MUTED = colors.HexColor("#5f6776")
-BORDER = colors.HexColor("#d2c8ac")
+INK = colors.HexColor("#10233f")
+INK_SOFT = colors.HexColor("#2d3f56")
+RED = colors.HexColor("#0d7668")
+RED_DEEP = colors.HexColor("#085c51")
+YELLOW = colors.HexColor("#0d7668")
+YELLOW_SOFT = colors.HexColor("#e3f2ef")
+PAPER = colors.HexColor("#ffffff")
+PAPER_DEEP = colors.HexColor("#f1f5f4")
+NOTE = colors.HexColor("#ffffff")
+CODE_BG = colors.HexColor("#f2f5f5")
+MUTED = colors.HexColor("#60707e")
+BORDER = colors.HexColor("#d7e0e3")
 
-INK_HEX = "#1c2f54"
-INK_SOFT_HEX = "#364563"
-RED_HEX = "#c8493c"
-RED_DEEP_HEX = "#a63a2f"
-YELLOW_HEX = "#f0d95a"
-YELLOW_SOFT_HEX = "#fff3b8"
-PAPER_HEX = "#fbf8ea"
-PAPER_DEEP_HEX = "#eee7d3"
-NOTE_HEX = "#fffdf4"
-CODE_BG_HEX = "#f4eedc"
-MUTED_HEX = "#5f6776"
+INK_HEX = "#10233f"
+INK_SOFT_HEX = "#2d3f56"
+RED_HEX = "#0d7668"
+RED_DEEP_HEX = "#085c51"
+YELLOW_HEX = "#0d7668"
+YELLOW_SOFT_HEX = "#e3f2ef"
+PAPER_HEX = "#ffffff"
+PAPER_DEEP_HEX = "#f1f5f4"
+NOTE_HEX = "#ffffff"
+CODE_BG_HEX = "#f2f5f5"
+MUTED_HEX = "#60707e"
 
 A4_WIDTH, A4_HEIGHT = A4
 MARGIN_LEFT = 22 * mm
@@ -90,7 +90,7 @@ BOOK_TITLE = "Enterprise ALM for Power Platform"
 BOOK_SUBTITLE = "Using ALM4Dataverse"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
-BOOK_EDITION = "Preview edition 1.0"
+BOOK_EDITION = "Edition 1.0"
 BOOK_URL = "https://alm4dataverse.github.io/enterprise-alm-for-power-platform/"
 NEUTRALITY_LINK = "https://alm4dataverse.github.io/"
 
@@ -174,9 +174,9 @@ def _setup_styles() -> None:
     )
     h1 = ParagraphStyle(
         "EnterpriseAlmH1",
-        fontName=FONT_BOLD,
-        fontSize=23.5,
-        leading=27.5,
+        fontName="Times-Bold",
+        fontSize=25.0,
+        leading=29.0,
         textColor=INK,
         spaceBefore=0,
         spaceAfter=13,
@@ -184,9 +184,9 @@ def _setup_styles() -> None:
     )
     h2 = ParagraphStyle(
         "EnterpriseAlmH2",
-        fontName=FONT_BOLD,
-        fontSize=14.2,
-        leading=18,
+        fontName="Times-Bold",
+        fontSize=15.5,
+        leading=19,
         textColor=INK,
         spaceBefore=14,
         spaceAfter=5,
@@ -285,9 +285,9 @@ def _setup_styles() -> None:
     )
     front_title = ParagraphStyle(
         "EnterpriseAlmFrontTitle",
-        fontName=FONT_BOLD,
-        fontSize=27,
-        leading=32,
+        fontName="Times-Bold",
+        fontSize=28,
+        leading=33,
         textColor=INK,
         spaceAfter=8,
     )
@@ -536,7 +536,7 @@ def _inline_markup(
         return f"<i>{inner}</i>"
     if name in {"code", "kbd", "samp"}:
         size_attr = f' size="{code_size}"' if code_size else ""
-        return f'<font name="{FONT_MONO}"{size_attr} color="#7a2e25">{inner}</font>'
+        return f'<font name="{FONT_MONO}"{size_attr} color="#0d7668">{inner}</font>'
     if name in {"sup"}:
         return f"<super>{inner}</super>"
     if name in {"sub"}:
@@ -636,7 +636,7 @@ class CodeBlock(Flowable):
         c = self.canv
         c.saveState()
         c.setFillColor(CODE_BG)
-        c.setStrokeColor(colors.HexColor("#d7cdb2"))
+        c.setStrokeColor(colors.HexColor("#b8c7cd"))
         c.setLineWidth(0.45)
         c.roundRect(0, 0, self.width, self.height, 2, fill=1, stroke=1)
         c.setFillColor(RED)
@@ -719,7 +719,7 @@ class CalloutBox(Flowable):
 
 
 class FrontMatterFlowable(Flowable):
-    """Paints the notebook cover on page one."""
+    """Paints the cover on page one."""
 
     def __init__(self, logo_path: Path | None) -> None:
         super().__init__()
@@ -740,120 +740,113 @@ def _draw_cover(
     logo_path: Path | None,
     width: float,
     height: float,
-    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     c.saveState()
-    c.setFillColor(PAPER)
-    c.rect(0, 0, width, height, fill=1, stroke=0)
-    # Subtle field-notebook grid
-    c.saveState()
-    c.setStrokeColor(colors.Color(0.31, 0.44, 0.61, alpha=0.08))
-    c.setLineWidth(0.45)
-    step = 22
-    x = 0.0
-    while x <= width:
-        c.line(x, 0, x, height)
-        x += step
-    y = 0.0
-    while y <= height:
-        c.line(0, y, width, y)
-        y += step
-    c.restoreState()
-
-    # Red margin rule and punched holes
-    margin_x = 58 * mm
-    c.setStrokeColor(RED)
-    c.setLineWidth(1.2)
-    c.line(margin_x - 28, 35, margin_x - 28, height - 45)
-    c.setFillColor(PAPER_DEEP)
-    c.setStrokeColor(colors.HexColor("#b9b098"))
-    c.setLineWidth(0.8)
-    for hole_y in (140, 280, 420, 560, 700):
-        c.circle(margin_x - 43, hole_y, 7, fill=1, stroke=1)
-
-    # Top labels
-    c.setFillColor(INK)
-    c.setFont(FONT_MONO_BOLD, 8.2)
-    c.drawString(margin_x, height - 58, "ENTERPRISE ALM FOR POWER PLATFORM")
-    c.setFont(FONT_MONO, 8.2)
-    c.setFillColor(MUTED)
-    c.drawRightString(width - 42, height - 58, f"PREVIEW EDITION 1.0  ·  {BOOK_YEAR}")
-    c.setStrokeColor(INK)
-    c.setLineWidth(1.4)
-    c.line(margin_x, height - 69, width - 42, height - 69)
-
-    if logo_path and logo_path.exists():
-        try:
-            c.drawImage(
-                str(logo_path),
-                42,
-                height - 112,
-                width=56,
-                height=56,
-                mask="auto",
-                preserveAspectRatio=True,
+    # Deep navy cover with a subtle vertical tonal gradient.
+    for i in range(32):
+        ratio = i / 31
+        c.setFillColor(
+            colors.Color(
+                0.041 + 0.031 * ratio,
+                0.102 + 0.058 * ratio,
+                0.184 + 0.082 * ratio,
             )
-        except Exception:
-            pass
+        )
+        c.rect(0, height * i / 32, width, height / 32 + 1, fill=1, stroke=0)
+    c.setFillColor(RED)
+    c.rect(0, 0, 6.5, height, fill=1, stroke=0)
+    margin_x = 52
+    right = width - 42
+    teal_light = colors.HexColor("#7fd3c4")
+    pale = colors.HexColor("#cbd6df")
+    line_col = colors.HexColor("#3a526c")
+    label_col = colors.HexColor("#a8b8c8")
 
-    # Sticky note
-    c.saveState()
-    c.translate(width - 155, height - 170)
-    c.rotate(2.6)
-    c.setFillColor(YELLOW)
-    c.setStrokeColor(colors.HexColor("#cbb55a"))
+    c.setFillColor(teal_light)
+    c.setFont(FONT_MONO_BOLD, 7.8)
+    c.drawString(margin_x, height - 52, "ENTERPRISE ALM")
+    c.setFillColor(label_col)
+    c.setFont(FONT_MONO, 7.0)
+    c.drawString(margin_x, height - 66, "USING ALM4DATAVERSE")
+    c.setStrokeColor(line_col)
     c.setLineWidth(0.8)
-    c.rect(-82, -27, 188, 54, fill=1, stroke=1)
-    c.setFillColor(colors.HexColor("#4d421a"))
-    c.setFont(FONT_MONO_BOLD, 9)
-    c.drawCentredString(12, 6, "Preview - We're working on it!")
-    c.drawCentredString(12, -8, "Early public preview")
-    c.restoreState()
+    c.line(margin_x, height - 84, right, height - 84)
 
-    # Title with yellow highlighter bar
-    title_y = height - 320
-    c.setFillColor(YELLOW)
-    c.setFillAlpha(0.92)
-    c.rect(margin_x - 4, title_y - 9, width - margin_x - 90, 25, fill=1, stroke=0)
-    c.setFillAlpha(1)
-    c.setFillColor(INK)
-    c.setFont(FONT_BOLD, 42)
-    c.drawString(margin_x, title_y, "Enterprise ALM")
-    c.setFont(FONT_BOLD, 34)
-    c.drawString(margin_x, title_y - 60, "for Power Platform")
-    c.setFillColor(INK_SOFT)
-    c.setFont(FONT_BOLD, 16)
-    subtitle_lines = [
-        "Using ALM4Dataverse",
-    ]
-    sy = title_y - 108
-    for line in subtitle_lines:
-        c.drawString(margin_x, sy, line)
-        sy -= 22
-    c.setFont(FONT_BODY, 12.5)
-    for line in (
-        "A practical enterprise ALM reference for Power Apps,",
-        "Dynamics 365 and Copilot apps built on Dataverse",
-    ):
-        c.drawString(margin_x, sy, line)
-        sy -= 18
+    c.setFillColor(colors.HexColor("#f7f9f8"))
+    c.setFont("Times-Bold", 67)
+    c.drawString(margin_x, height - 218, "Enterprise")
+    c.setFont("Times-Bold", 55)
+    c.drawString(margin_x, height - 284, "ALM for")
+    c.drawString(margin_x, height - 344, "Power")
+    c.drawString(margin_x, height - 404, "Platform")
+    c.setFillColor(RED)
+    c.rect(margin_x, height - 446, 74, 4, fill=1, stroke=0)
+    c.setFillColor(teal_light)
+    c.setFont(FONT_BOLD, 18)
+    c.drawString(margin_x, height - 482, "Using ALM4Dataverse")
+    c.setFillColor(pale)
+    c.setFont(FONT_BODY, 10.2)
+    c.drawString(margin_x, height - 510, "A practical enterprise reference for Power Apps,")
+    c.drawString(margin_x, height - 525, "Dynamics 365 and Copilot apps on Dataverse")
+    c.setStrokeColor(line_col)
+    c.setLineWidth(0.8)
+    c.line(margin_x, height - 558, right, height - 558)
 
-    c.setStrokeColor(YELLOW)
-    c.setLineWidth(4)
-    c.line(margin_x, sy - 4, margin_x + 168, sy - 4)
-    c.setStrokeColor(RED)
-    c.setLineWidth(1.6)
-    c.line(margin_x, sy - 10, margin_x + 92, sy - 10)
+    c.setFillColor(teal_light)
+    c.setFont(FONT_MONO_BOLD, 6.6)
+    c.drawString(margin_x, height - 578, "RELEASE FLOW")
+    flow_y = height - 622
+    xs = [margin_x + 34, margin_x + 162, margin_x + 292, margin_x + 424]
+    c.setStrokeColor(colors.HexColor("#6f93a8"))
+    c.setFillColor(colors.HexColor("#6f93a8"))
+    c.setLineWidth(1.2)
+    for i in range(3):
+        x1 = xs[i] + (12 if i == 0 else 22)
+        x2 = xs[i + 1] - (22 if i == 1 else 22)
+        c.line(x1, flow_y, x2, flow_y)
+        c.saveState()
+        p = c.beginPath()
+        p.moveTo(x2, flow_y)
+        p.lineTo(x2 - 5, flow_y + 3.5)
+        p.lineTo(x2 - 5, flow_y - 3.5)
+        p.close()
+        c.drawPath(p, fill=1, stroke=0)
+        c.restoreState()
+    c.setFillColor(RED)
+    c.circle(xs[0], flow_y, 8, fill=1, stroke=0)
+    c.setFillColor(colors.HexColor("#18314f"))
+    c.setStrokeColor(colors.HexColor("#6f93a8"))
+    c.setLineWidth(1)
+    c.roundRect(xs[1] - 22, flow_y - 17, 44, 34, 5, fill=1, stroke=1)
+    c.setFillColor(colors.HexColor("#2a394e"))
+    c.setStrokeColor(colors.HexColor("#e3c18a"))
+    p = c.beginPath()
+    p.moveTo(xs[2], flow_y + 19)
+    p.lineTo(xs[2] + 22, flow_y)
+    p.lineTo(xs[2], flow_y - 19)
+    p.lineTo(xs[2] - 22, flow_y)
+    p.close()
+    c.drawPath(p, fill=1, stroke=1)
+    c.setFillColor(RED)
+    c.setStrokeColor(teal_light)
+    c.roundRect(xs[3] - 22, flow_y - 17, 44, 34, 5, fill=1, stroke=1)
+    c.setFillColor(label_col)
+    c.setFont(FONT_MONO, 5.6)
+    for x, label in zip(xs, ["PLAN", "BUILD", "PROMOTE", "OPERATE"]):
+        c.drawCentredString(x, flow_y - 34, label)
 
-    # Footer details
-    c.setFillColor(INK)
+    c.setStrokeColor(line_col)
+    c.setLineWidth(0.8)
+    c.line(margin_x, 98, right, 98)
+    c.setFillColor(colors.HexColor("#f7f9f8"))
     c.setFont(FONT_BOLD, 11.5)
-    c.drawString(margin_x, 112, BOOK_AUTHOR)
-    c.setFont(FONT_MONO, 8)
-    c.setFillColor(MUTED)
-    c.drawString(margin_x, 96, "ALM4Dataverse · Preview edition 1.0")
-    c.drawString(margin_x, 82, "alm4dataverse.github.io/enterprise-alm-for-power-platform")
-    c.drawRightString(width - 42, 96, stats_text)
+    c.drawString(margin_x, 75, BOOK_AUTHOR)
+    c.setFillColor(label_col)
+    c.setFont(FONT_MONO, 6.8)
+    c.drawRightString(right, 75, f"EDITION 1.0  ·  {BOOK_YEAR}")
+    c.setFillColor(teal_light)
+    c.setFont(FONT_MONO_BOLD, 6.8)
+    c.drawString(margin_x, 54, "ALM4DATAVERSE")
     c.restoreState()
 
 
@@ -863,7 +856,6 @@ class _EbookBuilder(BaseDocTemplate):
         filename: str,
         *,
         logo_path: Path | None,
-        stats_text: str = "77 chapters · 25+ diagrams",
     ) -> None:
         super().__init__(
             filename,
@@ -878,7 +870,6 @@ class _EbookBuilder(BaseDocTemplate):
             creator="ALM4Dataverse Enterprise ALM for Power Platform documentation build",
         )
         self.logo_path = logo_path
-        self.stats_text = stats_text
         self._chapter_title = ""
         cover_frame = Frame(0, 0, A4_WIDTH, A4_HEIGHT, id="cover", showBoundary=0)
         front_frame = Frame(
@@ -908,33 +899,31 @@ class _EbookBuilder(BaseDocTemplate):
     def _on_page(self, canv: pdfcanvas.Canvas, doc: BaseDocTemplate) -> None:
         template = doc.pageTemplate.id
         if template == "cover":
-            _draw_cover(canv, self.logo_path, A4_WIDTH, A4_HEIGHT, self.stats_text)
+            _draw_cover(canv, self.logo_path, A4_WIDTH, A4_HEIGHT)
             return
         canv.saveState()
         canv.setFillColor(PAPER)
         canv.rect(0, 0, A4_WIDTH, A4_HEIGHT, fill=1, stroke=0)
-        # Header
         top_y = A4_HEIGHT - 17 * mm
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 6.8)
         canv.drawString(MARGIN_LEFT, top_y, "ENTERPRISE ALM FOR POWER PLATFORM")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
-        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "PREVIEW EDITION 1.0")
-        canv.setStrokeColor(INK)
+        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "EDITION 1.0")
+        canv.setStrokeColor(BORDER)
         canv.setLineWidth(0.65)
         canv.line(MARGIN_LEFT, top_y - 5, A4_WIDTH - MARGIN_RIGHT, top_y - 5)
-        canv.setStrokeColor(YELLOW)
-        canv.setLineWidth(2.2)
-        canv.line(MARGIN_LEFT, top_y - 5, MARGIN_LEFT + 48, top_y - 5)
-        # Footer
+        canv.setStrokeColor(RED)
+        canv.setLineWidth(1.6)
+        canv.line(MARGIN_LEFT, top_y - 5, MARGIN_LEFT + 42, top_y - 5)
         foot_y = 13 * mm
         canv.setStrokeColor(BORDER)
         canv.setLineWidth(0.45)
         canv.line(MARGIN_LEFT, foot_y + 9, A4_WIDTH - MARGIN_RIGHT, foot_y + 9)
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.7)
-        canv.drawString(MARGIN_LEFT, foot_y, "Preview edition 1.0")
+        canv.drawString(MARGIN_LEFT, foot_y, "Edition 1.0")
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 7.2)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, foot_y, f"Page {doc.page}")
@@ -1090,7 +1079,7 @@ def _html_blocks_to_flowables(
             )
             if inner:
                 flowables.append(
-                    CalloutBox(inner, width, background=colors.HexColor("#f7f2e2"), border=RED)
+                    CalloutBox(inner, width, background=colors.HexColor("#f1f5f4"), border=RED)
                 )
                 flowables.append(Spacer(1, 8))
             continue
@@ -1172,14 +1161,14 @@ def _html_blocks_to_flowables(
             bg = NOTE
             border = RED_DEEP
             if kind == "tip":
-                bg = colors.HexColor("#fffdf0")
-                border = colors.HexColor("#c9ad32")
+                bg = colors.HexColor("#eef7f5")
+                border = colors.HexColor("#0d7668")
             elif kind in {"warning", "caution", "danger"}:
-                bg = colors.HexColor("#fff6e8")
-                border = RED
+                bg = colors.HexColor("#fbf2e2")
+                border = colors.HexColor("#c47a1a")
             elif kind in {"important"}:
-                bg = colors.HexColor("#fff9ed")
-                border = INK
+                bg = colors.HexColor("#f1f5f4")
+                border = INK_SOFT
             if inner:
                 flowables.append(CalloutBox(inner, width, background=bg, border=border, title=title))
                 flowables.append(Spacer(1, 8))
@@ -1387,10 +1376,10 @@ def _table_flowable(table_node: Tag, chapter: _Chapter, width: float) -> Table |
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("LINEBELOW", (0, 0), (-1, -1), 0.35, BORDER),
-        ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#b8ae93")),
+        ("BOX", (0, 0), (-1, -1), 0.55, colors.HexColor("#d7e0e3")),
     ]
     if repeat < len(table_data):
-        style_cmds.append(("ROWBACKGROUNDS", (0, repeat), (-1, -1), [PAPER, colors.HexColor("#f6f1e2")]))
+        style_cmds.append(("ROWBACKGROUNDS", (0, repeat), (-1, -1), [PAPER, colors.HexColor("#f1f5f4")]))
     table.setStyle(TableStyle(style_cmds))
     return table
 
@@ -1445,15 +1434,21 @@ def _front_matter_story() -> list[Flowable]:
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
     flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
-    flowables.append(Paragraph("Enterprise ALM for Power Platform: Using ALM4Dataverse", PDF_STYLES["front_title"]))
+    flowables.append(
+        Paragraph(
+            "Enterprise ALM for Power Platform: Using ALM4Dataverse",
+            PDF_STYLES["front_title"],
+        )
+    )
     flowables.append(
         Paragraph(
             "Getting Power Platform, Dynamics 365 and Copilot apps on Dataverse through the whole lifecycle without losing your grip "
-            "on what went where. This practical, opinionated reference covers environments and solutions, source control, builds, deployment "
-            "settings and identities, configuration data and assets, testing, approvals and recovery, security and operations, plus "
-            "adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates. "
-            "Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. "
-            "This early public preview gives you the trade-offs, the evidence you need and how to pick tools that fit the job.",
+            "on what went where. This practical, opinionated reference covers the decisions to make before tooling, then the "
+            "ALM4Dataverse delivery lifecycle: environments and solutions, source control, builds, deployment settings and "
+            "identities, configuration data and assets, testing, approvals, recovery, security and operations. Component and "
+            "platform guides cover solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas "
+            "apps, cloud flows, Copilot Studio agents and Copilot Managed Runtime; adjacent technology guides cover Microsoft "
+            "Fabric and Power BI, Azure infrastructure and SharePoint templates.",
             PDF_STYLES["lead"],
         )
     )
@@ -1473,15 +1468,15 @@ def _front_matter_story() -> list[Flowable]:
             ],
             FRAME_WIDTH,
             background=YELLOW_SOFT,
-            border=colors.HexColor("#cbb55a"),
+            border=colors.HexColor("#b7d9d2"),
             title="Perspective · using ALM4Dataverse",
-            title_color=colors.HexColor("#4d421a"),
+            title_color=colors.HexColor("#085c51"),
         )
     )
     flowables.append(Spacer(1, 10))
     flowables.append(
         Paragraph(
-            "Every chapter starts with the general explanation and trade-offs, then sets out <b>Implementation with "
+            "Chapters start with the general explanation and trade-offs, then set out <b>Implementation with "
             "ALM4Dataverse</b> guidance linked to the shared <b>ALM4Dataverse implementation setup</b> baseline, followed by a "
             "<b>Capability and extension comparison</b> for custom Azure DevOps pipelines and custom GitHub Actions workflows. "
             "Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. "
@@ -1500,51 +1495,31 @@ def _front_matter_story() -> list[Flowable]:
         Paragraph(
             "This edition is generated directly from the same source as the online book, so chapters, diagrams, "
             "tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
-            "the contents page lists every chapter. The PDF keeps the book's printed notebook layout; an EPUB edition is available "
+            "the contents page lists every chapter. The PDF keeps a clean technical layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
             PDF_STYLES["body"],
         )
     )
-    flowables.append(Spacer(1, 4))
-    flowables.append(
-        CalloutBox(
-            [
-                Paragraph(
-                    "<b>Preview - We're working on it!</b> This book is an early public preview. Content, comparisons "
-                    "and examples are still being reviewed and may change.",
-                    PDF_STYLES["callout_body"],
-                )
-            ],
-            FRAME_WIDTH,
-            background=YELLOW,
-            border=colors.HexColor("#cbb55a"),
-            title="Preview edition 1.0 · 2026",
-            title_color=colors.HexColor("#4d421a"),
-        )
-    )
-    flowables.append(Spacer(1, 14))
-    flowables.append(HRFlowable(width="100%", thickness=1.2, color=INK, spaceBefore=2, spaceAfter=8))
+    flowables.append(Spacer(1, 16))
+    flowables.append(HRFlowable(width="100%", thickness=1.0, color=BORDER, spaceBefore=2, spaceAfter=8))
     flowables.append(
         Paragraph(
             "Every chapter ends with official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
-            "references, plus a related-reading list. Check licensing, preview status and platform limits against current "
+            "references, plus a related-reading list. Check licensing, product preview status and platform limits against current "
             "official documentation before making a design decision.",
             PDF_STYLES["body"],
         )
     )
     return flowables
 
-
 def _build_pdf(
     chapters: list[_Chapter],
     output_dir: Path,
     out_path: Path,
-    *,
-    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     _setup_styles()
     logo = output_dir / "assets" / "images" / "logo.png"
-    doc = _EbookBuilder(str(out_path), logo_path=logo, stats_text=stats_text)
+    doc = _EbookBuilder(str(out_path), logo_path=logo)
     story: list[Flowable] = [
         Spacer(1, 0.1),
         NextPageTemplate("front"),
@@ -1558,7 +1533,6 @@ def _build_pdf(
     toc.dotsMinLevel = 0
     story.append(toc)
     story.append(NextPageTemplate("body"))
-    story.append(PageBreak())
 
     for idx, chapter in enumerate(chapters):
         story.append(PageBreak())
@@ -1591,217 +1565,76 @@ EPUB_CSS = """
 html, body { margin: 0; padding: 0; }
 body {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  color: #24314d;
-  line-height: 1.56;
+  color: #2d3f56;
+  background: #ffffff;
+  line-height: 1.6;
   font-size: 1em;
   padding: 0 1.2em;
 }
 h1, h2, h3, h4 {
-  color: #1c2f54;
+  color: #10233f;
   page-break-after: avoid;
   break-after: avoid;
 }
 h1 {
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 1.65em;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7em;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
   margin: 1.2em 0 0.7em;
-  padding-bottom: 0.28em;
-  border-bottom: 0.28em solid #f0d95a;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid #0d7668;
 }
 h1:first-child { margin-top: 0.2em; }
 h2 {
-  font-size: 1.26em;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3em;
   line-height: 1.25;
   margin: 1.4em 0 0.4em;
-  padding-bottom: 0.15em;
-  border-bottom: 1px solid #c9bfa3;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid #d7e0e3;
 }
 h3 { font-size: 1.08em; margin: 1.1em 0 0.3em; }
 h4 { font-size: 1em; margin: 0.9em 0 0.25em; }
-p { margin: 0 0 0.72em; }
-a {
-  color: #1c2f54;
-  text-decoration: underline;
-  text-decoration-color: #c8493c;
-}
-strong, b { color: #1c2f54; }
-code, kbd, samp, pre {
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-}
-code {
-  background: #f4eedc;
-  color: #7a2e25;
-  padding: 0 0.15em;
-  border-radius: 2px;
-  font-size: 0.88em;
-}
-pre {
-  background: #f6f1df;
-  border: 1px solid #d7cdb2;
-  border-left: 3px solid #c8493c;
-  padding: 0.65em 0.75em;
-  margin: 0.85em 0 1em;
-  font-size: 0.8em;
-  line-height: 1.4;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  overflow-wrap: anywhere;
-}
-pre code {
-  background: transparent;
-  color: #1c2f54;
-  padding: 0;
-  font-size: 1em;
-}
+p { margin: 0 0 0.75em; }
+a { color: #0d7668; text-decoration: underline; }
+strong, b { color: #10233f; }
+code, kbd, samp, pre { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; }
+code { background: #f1f5f4; color: #10233f; padding: 0 0.15em; border-radius: 3px; font-size: 0.88em; }
+pre { background: #f4f7f6; border: 1px solid #d7e0e3; border-left: 3px solid #0d7668; border-radius: 5px; padding: 0.65em 0.75em; margin: 0.85em 0 1em; font-size: 0.8em; line-height: 1.42; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; }
+pre code { background: transparent; color: #10233f; padding: 0; font-size: 1em; }
 ul, ol { margin: 0.45em 0 0.9em; padding-left: 1.45em; }
 li { margin: 0 0 0.3em; }
 li p { margin: 0 0 0.25em; }
-blockquote {
-  margin: 0.9em 0;
-  padding: 0.45em 0.85em;
-  border-left: 3px solid #c8493c;
-  background: #f7f2e2;
-  color: #364563;
-  font-style: italic;
-}
-.admonition {
-  margin: 1em 0;
-  padding: 0.65em 0.85em;
-  border: 1px solid #d2c8ac;
-  border-left: 4px solid #c8493c;
-  border-radius: 2px;
-  background: #fffdf4;
-  page-break-inside: avoid;
-}
-.admonition.tip { border-left-color: #c9ad32; background: #fffdf0; }
-.admonition.warning, .admonition.caution, .admonition.danger { border-left-color: #c8493c; background: #fff6e8; }
-.admonition.important { border-left-color: #1c2f54; background: #fff9ed; }
-.admonition-title {
-  margin: 0 0 0.35em;
-  color: #a63a2f;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.76em;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
+blockquote { margin: 0.9em 0; padding: 0.45em 0.85em; border-left: 3px solid #0d7668; background: #f1f5f4; color: #2d3f56; font-style: italic; }
+.admonition { margin: 1em 0; padding: 0.65em 0.85em; border: 1px solid #b7d9d2; border-left: 4px solid #0d7668; border-radius: 6px; background: #eef7f5; page-break-inside: avoid; }
+.admonition.tip { border-left-color: #0d7668; background: #eef7f5; }
+.admonition.warning, .admonition.caution, .admonition.danger { border-color: #ead2a8; border-left-color: #c47a1a; background: #fbf2e2; }
+.admonition.important { border-left-color: #10233f; background: #f1f5f4; }
+.admonition-title { margin: 0 0 0.35em; color: #085c51; font-family: "Segoe UI", Arial, sans-serif; font-size: 0.8em; font-weight: bold; letter-spacing: 0.01em; text-transform: none; }
+.admonition.warning .admonition-title, .admonition.caution .admonition-title, .admonition.danger .admonition-title { color: #8a5410; }
 .admonition p:last-child, .admonition ul:last-child, .admonition ol:last-child { margin-bottom: 0; }
-.enterprise-alm-footnote {
-  margin: 1.4em 0 1.5em;
-  padding: 0.6em 0.85em 0.65em;
-  border: 1px dashed #b8ae93;
-  border-left: 3px solid #cbb55a;
-  background: #faf7ea;
-  color: #364563;
-  font-size: 0.88em;
-  line-height: 1.5;
-}
-.enterprise-alm-footnote__label {
-  margin: 0 0 0.35em;
-  color: #5f6776;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.82em;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.enterprise-alm-footnote p { margin: 0.45em 0; }
-.enterprise-alm-footnote ul, .enterprise-alm-footnote ol { margin: 0.4em 0 0.45em; }
-.enterprise-alm-footnote li { margin-bottom: 0.2em; }
-.enterprise-alm-footnote p:last-child, .enterprise-alm-footnote ul:last-child { margin-bottom: 0; }
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin: 1em 0 1.2em;
-  font-size: 0.78em;
-  line-height: 1.35;
-}
+table { border-collapse: collapse; width: 100%; margin: 1em 0 1.2em; font-size: 0.78em; line-height: 1.38; }
 thead { display: table-header-group; }
-th {
-  background: #1c2f54;
-  color: #fbf8ea;
-  text-align: left;
-  font-weight: bold;
-  padding: 0.4em 0.45em;
-  border: 1px solid #1c2f54;
-}
-td {
-  padding: 0.4em 0.45em;
-  border: 1px solid #d2c8ac;
-  vertical-align: top;
-}
-tbody tr:nth-child(even) td { background: #f6f1e2; }
+th { background: #10233f; color: #ffffff; text-align: left; font-weight: bold; padding: 0.42em 0.5em; border: 1px solid #10233f; }
+td { padding: 0.42em 0.5em; border: 1px solid #d7e0e3; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f4f7f6; }
 p.diagram { text-align: center; margin: 0.9em 0 0.25em; page-break-inside: avoid; break-inside: avoid; }
 img { max-width: 100%; height: auto; }
 img[src$=".svg"] { width: 100%; max-width: 36em; height: auto; }
-em { color: #364563; }
-p.caption { text-align: center; color: #5f6776; font-style: italic; font-size: 0.88em; margin-top: 0.15em; }
-hr { border: 0; border-top: 2px solid #f0d95a; margin: 1.3em 0; }
-/* Front matter and title page */
+em { color: #2d3f56; }
+p.caption { text-align: center; color: #60707e; font-style: italic; font-size: 0.88em; margin-top: 0.15em; }
+hr { border: 0; border-top: 1px solid #d7e0e3; margin: 1.3em 0; }
 .frontmatter { padding-top: 1.2em; }
-.frontmatter .kicker {
-  color: #a63a2f;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.76em;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.7em;
-}
-.frontmatter h1 {
-  font-size: 2em;
-  border-bottom: 0.26em solid #f0d95a;
-  margin-bottom: 0.4em;
-}
-.frontmatter .subtitle { font-size: 1.15em; color: #364563; margin-bottom: 1.1em; }
-.frontmatter .preview-note {
-  border: 1px solid #cbb55a;
-  background: #f0d95a;
-  color: #4d421a;
-  padding: 0.7em 0.85em;
-  margin: 1em 0;
-  font-weight: bold;
-}
-.frontmatter .perspective-note {
-  border: 1px solid #cbb55a;
-  border-left: 4px solid #c8513c;
-  background: #fff9ed;
-  padding: 0.7em 0.85em;
-  margin: 1em 0;
-}
-.frontmatter .edition {
-  margin-top: 1.6em;
-  color: #5f6776;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.78em;
-}
-.approach-tabs {
-  margin: 1em 0 1.2em;
-  padding: 0.65em 0.85em 0.75em;
-  border: 1px solid #d2c8ac;
-  border-left: 4px solid #f0d95a;
-  background: #fffdf4;
-}
-.approach-tabs .tab-label {
-  margin: 0.9em 0 0.35em;
-  padding-top: 0.55em;
-  border-top: 1px solid #e5dcc5;
-  color: #a63a2f;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 0.8em;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.approach-tabs .tab-label:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.approach-tabs .tab-content p:last-child,
-.approach-tabs .tab-content ul:last-child,
-.approach-tabs .tab-content ol:last-child { margin-bottom: 0; }
+.frontmatter .kicker { color: #0d7668; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: 0.76em; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.7em; }
+.frontmatter h1 { font-family: Georgia, "Times New Roman", serif; font-size: 2.05em; border-bottom: 2px solid #0d7668; margin-bottom: 0.4em; }
+.frontmatter .subtitle { font-size: 1.18em; color: #0d7668; font-weight: bold; margin-bottom: 1.1em; }
+.frontmatter .perspective-note { border: 1px solid #b7d9d2; border-left: 4px solid #0d7668; border-radius: 5px; background: #eef7f5; padding: 0.7em 0.85em; margin: 1em 0; }
+.frontmatter .edition { margin-top: 1.6em; color: #60707e; font-family: "Cascadia Mono", Consolas, "Courier New", monospace; font-size: 0.78em; }
 """.strip()
 
 
-def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
+def _epub_frontmatter_html() -> str:
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-GB" xml:lang="en-GB">
 <head>
@@ -1813,17 +1646,15 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
   <p class="kicker">Enterprise ALM for Power Platform · Using ALM4Dataverse</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
-  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle, from environments and solutions to source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security and operations, plus adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates. Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. This early public preview gives you the trade-offs, the evidence you need and the tools that fit the job.</p>
-  <div class="preview-note">Preview - We're working on it! This book is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
+  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle across six sections: Foundations, Delivery lifecycle, Components and platforms, Adjacent technologies, Operations and security, and Reference. It covers environments and solutions, source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security, operations, and adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates.</p>
   <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
   <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Implementation with ALM4Dataverse</strong> guidance linked to the shared <strong>ALM4Dataverse implementation setup</strong> baseline, followed by a <strong>Capability and extension comparison</strong> for custom Azure DevOps pipelines and custom GitHub Actions workflows. Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
-  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation guidance, comparison sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
-  <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
+  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation guidance, comparison sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p class="edition">Edition 1.0 · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
 </html>
 """
-
 
 def _clean_epub_article(
     chapter: _Chapter,
@@ -1964,8 +1795,6 @@ def _build_epub(
     chapters: list[_Chapter],
     output_dir: Path,
     out_path: Path,
-    *,
-    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     from ebooklib import epub
 
@@ -1997,7 +1826,7 @@ def _build_epub(
         "ALM4Dataverse; Azure DevOps; GitHub Actions",
     )
 
-    cover_bytes = _make_cover_jpeg(output_dir, stats_text)
+    cover_bytes = _make_cover_jpeg(output_dir)
     book.set_cover("cover.jpg", cover_bytes)
 
     image_assets: dict[Path, str] = {}
@@ -2039,7 +1868,7 @@ def _build_epub(
         title="About this book",
         file_name="text/about.xhtml",
         lang="en-GB",
-        content=_epub_frontmatter_html(len(chapters), stats_text),
+        content=_epub_frontmatter_html(),
     )
     front_item.add_link(href="../styles/enterprise-alm.css", rel="stylesheet", type="text/css")
     book.add_item(front_item)
@@ -2060,52 +1889,29 @@ def _build_epub(
     epub.write_epub(str(out_path), book, {})
 
 
-def _make_cover_jpeg(output_dir: Path, stats_text: str = "77 chapters · 25+ diagrams") -> bytes:
+def _make_cover_jpeg(output_dir: Path) -> bytes:
     from PIL import Image as PILImage, ImageDraw, ImageFont
 
     width, height = 1600, 2400
-    bg = _hex_to_rgb(PAPER_HEX)
-    img = PILImage.new("RGB", (width, height), bg)
+    img = PILImage.new("RGB", (width, height), (11, 27, 49))
     draw = ImageDraw.Draw(img, "RGBA")
-
-    # Grid
-    grid_line = (78, 111, 155, 22)
-    step = 80
-    for x in range(0, width + 1, step):
-        draw.line([(x, 0), (x, height)], fill=grid_line, width=2)
-    for y in range(0, height + 1, step):
-        draw.line([(0, y), (width, y)], fill=grid_line, width=2)
-
-    ink = _hex_to_rgb(INK_HEX)
-    ink_soft = _hex_to_rgb(INK_SOFT_HEX)
-    red = _hex_to_rgb(RED_HEX)
-    red_deep = _hex_to_rgb(RED_DEEP_HEX)
-    yellow = _hex_to_rgb(YELLOW_HEX)
-    muted = _hex_to_rgb(MUTED_HEX)
-    paper_deep = _hex_to_rgb(PAPER_DEEP_HEX)
-    yellow_text = _hex_to_rgb("#4d421a")
-
-    # Margin rule and holes
-    margin_x = 186
-    draw.line([(margin_x - 88, 86), (margin_x - 88, height - 86)], fill=red, width=5)
-    for hole_y in (330, 650, 970, 1290, 1610, 1930):
-        draw.ellipse(
-            (margin_x - 136, hole_y - 21, margin_x - 94, hole_y + 21),
-            fill=paper_deep,
-            outline=(185, 176, 152),
-            width=3,
-        )
-
+    for y in range(height):
+        t = y / (height - 1)
+        draw.line([(0, y), (width, y)], fill=(int(11 + 9 * t), int(27 + 13 * t), int(49 + 21 * t)))
+    teal = _hex_to_rgb("#0d7668")
+    teal_light = (127, 211, 196)
+    pale = (203, 214, 223)
+    label_col = (168, 184, 200)
+    line_col = (58, 82, 108)
+    white = (247, 249, 248)
+    amber = (227, 193, 138)
     font_dir = Path(__file__).resolve().parent
+    serif_dir = font_dir / "fonts"
     try:
         import reportlab
-
         rl_fonts = Path(reportlab.__file__).resolve().parent / "fonts"
     except Exception:
         rl_fonts = font_dir
-    regular_path = rl_fonts / "Vera.ttf"
-    bold_path = rl_fonts / "VeraBd.ttf"
-
     def load_font(path: Path | None, size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
         if path and path.exists():
             try:
@@ -2113,81 +1919,64 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "77 chapters · 25+ dia
             except Exception:
                 pass
         return ImageFont.load_default()
-
+    serif_bold = serif_dir / "SourceSerif4-Bold.ttf"
+    if not serif_bold.exists():
+        serif_bold = rl_fonts / "VeraBd.ttf"
+    sans = rl_fonts / "Vera.ttf"
+    sans_bold = rl_fonts / "VeraBd.ttf"
     def text_w(text: str, font: ImageFont.ImageFont) -> int:
         try:
             return int(draw.textlength(text, font=font))
         except Exception:
             box = draw.textbbox((0, 0), text, font=font)
             return box[2] - box[0]
-
-    f_top = load_font(regular_path, 30)
-    f_title = load_font(bold_path, 132)
-    f_title2 = load_font(bold_path, 100)
-    f_preview = load_font(regular_path, 58)
-    f_sub = load_font(regular_path, 48)
-    f_author = load_font(bold_path, 46)
-    f_meta = load_font(regular_path, 30)
-
-    # Top labels
-    draw.text((margin_x, 150), "ENTERPRISE ALM FOR POWER PLATFORM", font=f_top, fill=ink)
-    right_label = "PREVIEW EDITION 1.0  ·  2026"
-    draw.text((width - 130 - text_w(right_label, f_top), 150), right_label, font=f_top, fill=muted)
-    draw.line([(margin_x, 210), (width - 130, 210)], fill=ink, width=4)
-
-    # Logo
-    logo_path = output_dir / "assets" / "images" / "logo.png"
-    if logo_path.exists():
-        try:
-            with PILImage.open(logo_path) as logo:
-                logo = logo.convert("RGBA")
-                logo.thumbnail((170, 170), PILImage.Resampling.LANCZOS)
-                img.paste(logo, (110, 270), logo)
-        except Exception:
-            pass
-
-    # Sticky note rotated with alpha layer
-    note = PILImage.new("RGBA", (650, 210), (0, 0, 0, 0))
-    nd = ImageDraw.Draw(note)
-    nd.rectangle((8, 8, 636, 190), fill=yellow + (255,), outline=(203, 181, 90, 255), width=4)
-    f_note1 = load_font(bold_path, 34)
-    f_note2 = load_font(regular_path, 30)
-    nd.text((28, 44), "Preview - We're working on it!", font=f_note1, fill=yellow_text + (255,))
-    nd.text((28, 104), "Early public preview", font=f_note2, fill=yellow_text + (255,))
-    note = note.rotate(-2.8, expand=True, resample=PILImage.Resampling.BICUBIC)
-    img.paste(note, (width - 735, 270), note)
-
-    # Main title with highlighter
-    y_title = 930
-    draw.rectangle((margin_x - 10, y_title + 132, margin_x + 1190, y_title + 186), fill=yellow + (235,))
-    draw.text((margin_x, y_title), "Enterprise ALM", font=f_title, fill=ink)
-    draw.text((margin_x, y_title + 170), "for Power Platform", font=f_title2, fill=ink)
-
-    # Subtitle
-    y_sub = y_title + 385
-    f_sub_bold = load_font(bold_path, 46)
-    draw.text((margin_x, y_sub), "Using ALM4Dataverse", font=f_sub_bold, fill=ink, stroke_width=1, stroke_fill=ink)
-    draw.text((margin_x, y_sub + 82), "A practical enterprise ALM reference for", font=f_sub, fill=ink_soft)
-    draw.text((margin_x, y_sub + 146), "Power Apps, Dynamics 365 and Copilot apps", font=f_sub, fill=ink_soft)
-    draw.line([(margin_x, y_sub + 230), (margin_x + 580, y_sub + 230)], fill=yellow, width=14)
-    draw.line([(margin_x, y_sub + 258), (margin_x + 300, y_sub + 258)], fill=red, width=5)
-
-    # Footer
-    draw.text((margin_x, height - 390), BOOK_AUTHOR, font=f_author, fill=ink)
-    draw.text(
-        (margin_x, height - 322),
-        "ALM4Dataverse · Preview edition 1.0",
-        font=f_meta,
-        fill=muted,
-    )
-    draw.text((margin_x, height - 272), "alm4dataverse.github.io/enterprise-alm-for-power-platform", font=f_meta, fill=muted)
-    right_footer = stats_text
-    draw.text((width - 130 - text_w(right_footer, f_meta), height - 322), right_footer, font=f_meta, fill=muted)
-
+    margin_x = 166
+    right = width - 130
+    draw.rectangle([0, 0, 18, height], fill=teal)
+    f_label = load_font(sans_bold, 27)
+    f_label2 = load_font(sans, 24)
+    draw.text((margin_x, 146), "ENTERPRISE ALM", font=f_label, fill=teal_light)
+    draw.text((margin_x, 188), "USING ALM4DATAVERSE", font=f_label2, fill=label_col)
+    draw.line([(margin_x, 248), (right, 248)], fill=line_col, width=3)
+    f_title1 = load_font(serif_bold, 205)
+    f_title2 = load_font(serif_bold, 176)
+    draw.text((margin_x, 520), "Enterprise", font=f_title1, fill=white)
+    draw.text((margin_x, 790), "ALM for", font=f_title2, fill=white)
+    draw.text((margin_x, 1015), "Power", font=f_title2, fill=white)
+    draw.text((margin_x, 1230), "Platform", font=f_title2, fill=white)
+    draw.rectangle([margin_x, 1550, margin_x + 330, 1570], fill=teal)
+    f_sub = load_font(sans_bold, 77)
+    draw.text((margin_x, 1620), "Using ALM4Dataverse", font=f_sub, fill=teal_light)
+    f_body = load_font(sans, 42)
+    draw.text((margin_x, 1755), "A practical enterprise reference for Power Apps,", font=f_body, fill=pale)
+    draw.text((margin_x, 1815), "Dynamics 365 and Copilot apps on Dataverse", font=f_body, fill=pale)
+    draw.line([(margin_x, 1915), (right, 1915)], fill=line_col, width=3)
+    f_flow_label = load_font(sans_bold, 23)
+    draw.text((margin_x, 1950), "RELEASE FLOW", font=f_flow_label, fill=teal_light)
+    flow_y = 2070
+    xs = [300, 650, 1010, 1370]
+    for i in range(3):
+        x1 = xs[i] + (28 if i == 0 else 68)
+        x2 = xs[i + 1] - 72
+        draw.line([(x1, flow_y), (x2, flow_y)], fill=(111, 147, 168), width=8)
+        draw.polygon([(x2, flow_y), (x2 - 24, flow_y - 15), (x2 - 24, flow_y + 15)], fill=(111, 147, 168))
+    draw.ellipse([xs[0] - 26, flow_y - 26, xs[0] + 26, flow_y + 26], fill=teal)
+    draw.rounded_rectangle([xs[1] - 66, flow_y - 52, xs[1] + 66, flow_y + 52], radius=15, fill=(24, 49, 79), outline=(111, 147, 168), width=6)
+    draw.polygon([(xs[2], flow_y - 60), (xs[2] + 68, flow_y), (xs[2], flow_y + 60), (xs[2] - 68, flow_y)], fill=(42, 57, 78), outline=amber)
+    draw.line([(xs[2], flow_y - 60), (xs[2] + 68, flow_y), (xs[2], flow_y + 60), (xs[2] - 68, flow_y), (xs[2], flow_y - 60)], fill=amber, width=6)
+    draw.rounded_rectangle([xs[3] - 66, flow_y - 52, xs[3] + 66, flow_y + 52], radius=15, fill=teal, outline=teal_light, width=6)
+    f_flow = load_font(sans_bold, 23)
+    for x, label in zip(xs, ["PLAN", "BUILD", "PROMOTE", "OPERATE"]):
+        draw.text((x - text_w(label, f_flow) / 2, flow_y + 82), label, font=f_flow, fill=label_col)
+    draw.line([(margin_x, 2240), (right, 2240)], fill=line_col, width=3)
+    draw.text((margin_x, 2270), BOOK_AUTHOR, font=load_font(sans_bold, 48), fill=white)
+    f_meta = load_font(sans, 27)
+    right_label = f"EDITION 1.0  ·  {BOOK_YEAR}"
+    draw.text((right - text_w(right_label, f_meta), 2278), right_label, font=f_meta, fill=label_col)
+    draw.text((margin_x, 2330), "ALM4DATAVERSE", font=load_font(sans_bold, 25), fill=teal_light)
     buffer = io.BytesIO()
     img.save(buffer, format="JPEG", quality=92, optimize=True)
     return buffer.getvalue()
-
 
 def build_enterprise_alm_ebooks(
     *,
@@ -2200,19 +1989,12 @@ def build_enterprise_alm_ebooks(
     """Generate PDF and EPUB editions into ``output_dir/ebook``."""
     _setup_styles()
     chapters = _load_chapters(output_dir, nav, site_url)
-    diagram_dir = output_dir / "assets" / "diagrams"
-    diagram_count = len(list(diagram_dir.glob("*.svg"))) if diagram_dir.is_dir() else 0
-    stats_text = (
-        f"{len(chapters)} chapters · {diagram_count} diagrams"
-        if diagram_count
-        else f"{len(chapters)} chapters"
-    )
     ebook_dir = output_dir / "ebook"
     ebook_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = ebook_dir / PDF_FILENAME
     epub_path = ebook_dir / EPUB_FILENAME
-    _build_pdf(chapters, output_dir, pdf_path, stats_text=stats_text)
-    _build_epub(chapters, output_dir, epub_path, stats_text=stats_text)
+    _build_pdf(chapters, output_dir, pdf_path)
+    _build_epub(chapters, output_dir, epub_path)
     print(
         f"Built Enterprise ALM for Power Platform ebooks for {version} ({ref}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
