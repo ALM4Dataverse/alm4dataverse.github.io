@@ -26,10 +26,28 @@ from urllib.parse import unquote
 DEFAULT_SITE_URL = "https://alm4dataverse.github.io/"
 DEFAULT_SOCIAL_IMAGE_URL = "https://alm4dataverse.github.io/stable/assets/images/logo.png"
 
+# Retired project prefixes stay reachable through generated client-side redirects.
+LEGACY_PROJECT_PREFIXES = {
+    "power-platform-alm": "enterprise-alm-for-power-platform",
+}
+# Pages moved within a project keep their old unversioned, stable and latest URLs working.
+LEGACY_PAGE_REDIRECTS = {
+    "enterprise-alm-for-power-platform": {
+        "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
+        "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
+    },
+}
+LEGACY_EBOOK_FILENAMES = {
+    "enterprise-alm-for-power-platform": {
+        "power-platform-enterprise-alm-bible.pdf": "enterprise-alm-for-power-platform.pdf",
+        "power-platform-enterprise-alm-bible.epub": "enterprise-alm-for-power-platform.epub",
+    },
+}
+
 SITE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ORDER = [
     "alm4dataverse",
-    "power-platform-alm",
+    "enterprise-alm-for-power-platform",
     "powershell",
     "migration4dataverse",
     "azdo-extensions",
@@ -52,23 +70,23 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.",
         "seo_operating_system": "Windows, Linux, macOS",
     },
-    "power-platform-alm": {
-        "id": "power-platform-alm",
-        "site_name": "Power Platform Enterprise ALM Bible",
-        "switcher_title": "Enterprise ALM Bible",
-        "prefix": "power-platform-alm",
-        "repository": "ALM4Dataverse/PowerPlatform-ALM-Fieldbook",
+    "enterprise-alm-for-power-platform": {
+        "id": "enterprise-alm-for-power-platform",
+        "site_name": "Enterprise ALM for Power Platform",
+        "switcher_title": "Enterprise ALM",
+        "prefix": "enterprise-alm-for-power-platform",
+        "repository": "ALM4Dataverse/Enterprise-ALM-for-Power-Platform",
         "docs_path": "docs",
         "tag_pattern": r"^v\d+\.\d+\.\d+$",
         "has_compatibility": False,
         "logo_path": "brand/logo.png",
         "favicon_path": "brand/favicon.svg",
         "social_image_path": "brand/social-card.png",
-        "brand_css": "assets/stylesheets/brand-power-platform-alm.css",
+        "brand_css": "assets/stylesheets/brand-enterprise-alm.css",
         "version_selector": False,
         "stable_version_limit": 1,
-        "seo_title": "Power Platform Enterprise ALM Bible - Practical ALM for Power Apps and Dynamics 365",
-        "seo_description": "Power Platform Enterprise ALM Bible: principles, environments, builds, delivery, testing, recovery and implementation tabs for ALM4Dataverse, Azure DevOps and GitHub Actions.",
+        "seo_title": "Enterprise ALM for Power Platform - Using ALM4Dataverse",
+        "seo_description": "Enterprise ALM for Power Platform: Using ALM4Dataverse. Principles, environments, builds, delivery, testing, recovery and ALM4Dataverse implementation guidance.",
         "seo_operating_system": "Web",
     },
     "powershell": {
@@ -1137,7 +1155,7 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
-def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
+def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
 
@@ -1176,6 +1194,8 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Source control and repositories", "source-control.md"),
             chapter("Repository structure and layout", "repository-structure.md"),
             chapter("Branches, reviews and governance", "branches-and-reviews.md"),
+            chapter("Choosing Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
+            chapter("Scaling across repositories", "scaling-across-repositories.md"),
         ),
         group(
             "Approaches",
@@ -1187,6 +1207,12 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     )
     if foundations:
         nav.append(foundations)
+    tools = group(
+        "Tools and building blocks",
+        chapter("Tools and building blocks catalogue", "tools-and-building-blocks.md"),
+    )
+    if tools:
+        nav.append(tools)
     anti_patterns = group(
         "Anti-patterns",
         chapter("Anti-patterns overview", "anti-patterns.md"),
@@ -1206,7 +1232,7 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery pipeline",
         chapter("Delivery pipeline overview", "delivery-pipeline.md"),
-        chapter("Standard implementation setup", "implementation-setup.md"),
+        chapter("ALM4Dataverse implementation setup", "implementation-setup.md"),
         group(
             "Builds and release artefacts",
             chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
@@ -1237,8 +1263,6 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
             chapter("Code Apps", "artifacts/code-apps.md"),
             chapter("Power Pages sites", "artifacts/power-pages-sites.md"),
-            chapter("Azure infrastructure", "artifacts/azure-infrastructure.md"),
-            chapter("SharePoint templates", "artifacts/sharepoint-templates.md"),
             chapter("Configuration and reference data", "artifacts/configuration-reference-data.md"),
             chapter("Environment settings and secrets", "artifacts/environment-settings-secrets.md"),
             chapter("Security roles and assignments", "artifacts/security-roles-assignments.md"),
@@ -1269,6 +1293,15 @@ def build_power_platform_alm_nav(staged_docs: Path) -> list[Any]:
     )
     if delivery:
         nav.append(delivery)
+    adjacent = group(
+        "Adjacent technologies",
+        chapter("Adjacent technologies overview", "adjacent-technologies.md"),
+        chapter("Fabric and Power BI", "adjacent/fabric-and-power-bi.md"),
+        chapter("Azure infrastructure", "adjacent/azure-infrastructure.md"),
+        chapter("SharePoint templates", "adjacent/sharepoint-templates.md"),
+    )
+    if adjacent:
+        nav.append(adjacent)
     operations = group(
         "Operations",
         chapter("Operations and reference overview", "operations-and-reference.md"),
@@ -1842,7 +1875,7 @@ def build_site(args: argparse.Namespace) -> None:
 
         nav_builders = {
             "alm4dataverse": build_alm4dataverse_nav,
-            "power-platform-alm": build_power_platform_alm_nav,
+            "enterprise-alm-for-power-platform": build_enterprise_alm_nav,
             "powershell": build_powershell_nav,
             "migration4dataverse": build_migration4dataverse_nav,
             "azdo-extensions": build_azdo_extensions_nav,
@@ -1971,10 +2004,10 @@ def build_site(args: argparse.Namespace) -> None:
             sitemap_path = output_dir / sitemap_name
             if sitemap_path.exists():
                 sitemap_path.unlink()
-        if project_id == "power-platform-alm":
-            from fieldbook_ebook import build_fieldbook_ebooks
+        if project_id == "enterprise-alm-for-power-platform":
+            from enterprise_alm_ebook import build_enterprise_alm_ebooks
 
-            build_fieldbook_ebooks(
+            build_enterprise_alm_ebooks(
                 output_dir=output_dir,
                 nav=nav,
                 site_url=site_url,
@@ -2354,7 +2387,7 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
-                    variant="notebook" if project_id == "power-platform-alm" else "utility",
+                    variant="notebook" if project_id == "enterprise-alm-for-power-platform" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",
@@ -2386,13 +2419,89 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
-                    variant="notebook" if project_id == "power-platform-alm" else "utility",
+                    variant="notebook" if project_id == "enterprise-alm-for-power-platform" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",
             )
             stable_aliases += 1
 
+    legacy_redirects = 0
+
+    def write_legacy_page_redirect(
+        destination_dir: Path,
+        target_dir: Path,
+        title: str,
+        variant: str,
+    ) -> None:
+        destination = destination_dir / "index.html"
+        if destination.exists() or not target_dir.exists():
+            return
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        relative_url = os.path.relpath(target_dir, destination.parent).replace("\\", "/") + "/"
+        canonical = site_page_url(site_url, target_dir.relative_to(output_dir))
+        destination.write_text(
+            redirect_html(relative_url, canonical, title=title, variant=variant),
+            encoding="utf-8",
+            newline="\n",
+        )
+        nonlocal legacy_redirects
+        legacy_redirects += 1
+
+    for legacy_prefix, project_id in LEGACY_PROJECT_PREFIXES.items():
+        if project_id not in manifests:
+            continue
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix
+        legacy_dir = output_dir / legacy_prefix
+        title = str(project["site_name"]) + " documentation"
+        variant = "notebook" if project_id == "enterprise-alm-for-power-platform" else "utility"
+        for version in ("stable", "latest"):
+            source_version_dir = prefix_dir / version
+            if not source_version_dir.exists():
+                continue
+            for source_index in sorted(source_version_dir.rglob("index.html")):
+                relative = source_index.relative_to(source_version_dir)
+                target_dir = prefix_dir / version / relative.parent
+                write_legacy_page_redirect(legacy_dir / version / relative.parent, target_dir, title, variant)
+                if version == "stable":
+                    write_legacy_page_redirect(legacy_dir / relative.parent, target_dir, title, variant)
+        for old_path, new_path in LEGACY_PAGE_REDIRECTS.get(project_id, {}).items():
+            for version in ("stable", "latest"):
+                target_dir = prefix_dir / version / new_path
+                if target_dir.exists():
+                    write_legacy_page_redirect(prefix_dir / version / old_path, target_dir, title, variant)
+                    write_legacy_page_redirect(legacy_dir / version / old_path, target_dir, title, variant)
+            stable_target = prefix_dir / "stable" / new_path
+            if stable_target.exists():
+                write_legacy_page_redirect(prefix_dir / old_path, stable_target, title, variant)
+                write_legacy_page_redirect(legacy_dir / old_path, stable_target, title, variant)
+        for old_name, new_name in LEGACY_EBOOK_FILENAMES.get(project_id, {}).items():
+            for version in ("stable", "latest"):
+                target_file = prefix_dir / version / "ebook" / new_name
+                if not target_file.exists():
+                    continue
+                for destination_dir in (
+                    legacy_dir / version / "ebook",
+                    legacy_dir / "ebook" if version == "stable" else None,
+                ):
+                    if destination_dir is None:
+                        continue
+                    destination = destination_dir / old_name
+                    if destination.exists():
+                        continue
+                    destination_dir.mkdir(parents=True, exist_ok=True)
+                    relative_url = os.path.relpath(target_file, destination_dir).replace("\\", "/")
+                    canonical = site_url.rstrip("/") + "/" + target_file.relative_to(output_dir).as_posix()
+                    destination.write_text(
+                        redirect_html(relative_url, canonical, title=title, variant=variant),
+                        encoding="utf-8",
+                        newline="\n",
+                    )
+                    legacy_redirects += 1
+    if legacy_redirects:
+        print(f"Generated {legacy_redirects} legacy project redirects.")
     sitemap_urls = write_root_seo_files(output_dir, manifests, site_url)
     print(
         f"Assembled {len(copied)} documentation versions into {output_dir} "

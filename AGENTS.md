@@ -30,29 +30,52 @@ instructions for the site live here.
 - Any user-facing README or example in this repository must follow the same style: accurate
   commands, current headings/anchors, no contradictory or stale instructions, and no implemented
   behavior described vaguely.
-- For Power Platform Enterprise ALM Bible changes, follow the source repository's `AGENTS.md` for
-  the author's British English voice, implementation-tab format, page-size limits, glossary,
-  anti-patterns, diagram rules and section landings. The book covers enterprise ALM in every
-  chapter through three implementation routes: ALM4Dataverse, custom Azure DevOps pipelines
-  and custom GitHub Actions workflows. Power Platform Pipelines, manual delivery and
-  Dataverse Git integration are context and comparison only, never a fourth implementation
-  route or implementation tabs. Repeated provider setup belongs in the shared standard
-  implementation setup chapter, `implementation-setup.md`, linked from chapter tabs; tabs add
-  only topic-specific notes and quirks. Keep the Power Platform Enterprise ALM Bible landing
-  copy, navigation labels, implementation-tab description and styling, and PDF/EPUB ebook
-  output in step with that source. Do not introduce an ALM4Dataverse-primary heading on
-  Power Platform Enterprise ALM Bible pages; keep all three implementation tabs.
+- For Enterprise ALM for Power Platform changes, follow the source repository's `AGENTS.md` for
+  the author's British English voice, implementation-section format, page-size limits, glossary,
+  anti-patterns, diagram rules and section landings. The book is titled
+  **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
+  ALM4Dataverse as the primary enterprise implementation route this book uses and recommends.
+  Every chapter has `## Implementation with ALM4Dataverse` containing the
+  `how-alm4dataverse-approaches-this` anchor, followed by `## Capability and extension comparison`
+  with `### Custom Azure DevOps pipeline` and `### Custom GitHub Actions workflow` covering
+  native provider capability only and what a team would have to build or extend to match
+  ALM4Dataverse. Do not turn those two subsections into implementation tutorials or YAML/task
+  recipes. Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
+  costs; ALM4Dataverse's own responsibilities and limits stay explicit.
+  Be explicit in intro copy that Power Platform Pipelines
+  and manual export/import do not fit enterprise ALM: manual export/import depends on a person,
+  is non-repeatable and gives weak review, audit and evidence; Power Platform Pipelines is an
+  in-product, maker-led, single-solution deployment tool with managed-target and licensing
+  constraints, one development environment per solution, no multi-solution dependency builds,
+  no arbitrary data, assets or hooks, no custom build logic, limited repository review and no
+  cross-tenant delivery, so it suits simple single-solution cases rather than enterprise
+  delivery. Keep them comparison and context only, never implementation sections or an
+  implementation route, and link the source repository's `approach-comparison.md` page as the
+  base comparison. Dataverse Git integration is comparison and context only where relevant.
+  Repeated ALM4Dataverse setup belongs in the shared `implementation-setup.md` chapter, linked
+  from each chapter's Implementation with ALM4Dataverse section; those sections add only
+  topic-specific notes and quirks. Keep the Enterprise ALM for Power Platform landing page,
+  navigation labels, implementation-section description and styling, and PDF/EPUB ebook output
+  in step with that source. In user-facing landing, ebook and README copy, call the
+  implementation guidance "Implementation with ALM4Dataverse" and the comparison
+  "Capability and extension comparison"; do not use tab terminology in reader-facing prose.
+  The landing page's perspective note explains that the book is written by the author of
+  ALM4Dataverse and uses it as the primary route; do not restore a neutrality claim that
+  contradicts the book's stated perspective.
 
 ## Publishing and versioning
 
 - `/stable/` is the latest stable release; `/latest/` is the `main` preview; `/vX.Y.Z/` is an
   immutable release path. Projects without a stable release redirect `/stable/` to `/latest/`.
-  Power Platform Enterprise ALM Bible publishes only the latest stable tag and `main`, hides
+  Enterprise ALM for Power Platform publishes only the latest stable tag and `main`, hides
   the docs version selector for this project, and defaults users to `/stable/` while keeping
   `/latest/` reachable by URL. Keep its version limits in the project configuration and
   publish workflow.
 - Unversioned documentation URLs redirect to `/stable/`; links between pages stay in the selected
-  version; source links point to the matching release tag.
+  version; source links point to the matching release tag. Retired project prefixes and old
+  ebook filenames generate redirect pages to the new project path, and moved pages keep their
+  old URLs redirecting. Keep `LEGACY_PROJECT_PREFIXES`, `LEGACY_PAGE_REDIRECTS` and
+  `LEGACY_EBOOK_FILENAMES` in `scripts/build.py` and the validation checks in step with renames.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
 - Search-engine indexing is limited to each project's current stable documentation (or `/latest/`

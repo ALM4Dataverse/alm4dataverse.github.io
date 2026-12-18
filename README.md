@@ -9,7 +9,7 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | Project | Source repository | Published path |
 | --- | --- | --- |
 | ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
-| Power Platform Enterprise ALM Bible | [ALM4Dataverse/PowerPlatform-ALM-Fieldbook](https://github.com/ALM4Dataverse/PowerPlatform-ALM-Fieldbook) | `/power-platform-alm/` |
+| Enterprise ALM for Power Platform | [ALM4Dataverse/Enterprise-ALM-for-Power-Platform](https://github.com/ALM4Dataverse/Enterprise-ALM-for-Power-Platform) | `/enterprise-alm-for-power-platform/` |
 | Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
 | Migration4Dataverse | [alm4dataverse/Migration4Dataverse](https://github.com/alm4dataverse/Migration4Dataverse) | `/migration4dataverse/` |
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
@@ -43,7 +43,10 @@ For each project:
 - `/vX.Y.Z/` is an immutable release path for recent tags.
 - `/` for ALM4Dataverse (and `/powershell/` for the module) redirects to that project's
   `/stable/` path.
-- Unversioned documentation URLs redirect to the matching `/stable/` page.
+- Unversioned documentation URLs redirect to the matching `/stable/` page. Retired project
+  prefixes (`/power-platform-alm/`) redirect to the equivalent
+  `/enterprise-alm-for-power-platform/` stable, latest or unversioned page, including old
+  ebook filenames, and pages moved between sections keep their old URLs redirecting.
 - Older release documentation shows a notice linking to the current stable documentation
   and its GitHub release.
 - Search engines only index each project's current stable documentation. `/latest/` and
@@ -64,27 +67,31 @@ For each project:
   ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
   future version changes.
 
-**Power Platform Enterprise ALM Bible** is a separate branded project with its own landing
-page, navigation group, palette, logo, favicon and social card. It publishes only the latest
-stable tag and `main`: `/stable/` is the default entry point, `/latest/` is reachable by URL,
-older tags are not built, and the docs version selector is hidden for this project. Its
-content is neutral enterprise ALM guidance for Power Apps and Dynamics 365 rather than
-ALM4Dataverse product documentation. Every chapter gives implementation tabs for
-ALM4Dataverse, custom Azure DevOps pipelines and custom GitHub Actions workflows.
-Power Platform Pipelines, manual delivery and Dataverse Git integration are context and
-comparison only, never a fourth implementation route or documented in implementation
-detail. The shared standard implementation setup chapter, `implementation-setup.md`, holds
-the repeated provider setup baselines for the three routes; chapter tabs link to it and add
-only topic-specific notes and quirks.
-Follow the Power Platform Enterprise ALM Bible source repository's `AGENTS.md` for its
-British English voice, page structure, implementation-tab format, glossary, anti-patterns
+**Enterprise ALM for Power Platform: Using ALM4Dataverse** is a separate branded project
+with its own landing page, navigation group, palette, logo, favicon and social card. It
+publishes only the latest stable tag and `main`: `/stable/` is the default entry point,
+`/latest/` is reachable by URL, older tags are not built, and the docs version selector is
+hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
+and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
+primary enterprise implementation route the book uses and recommends. Every chapter has
+`## Implementation with ALM4Dataverse` guidance linked to the shared
+`implementation-setup.md` baseline, followed by a `## Capability and extension comparison`
+covering custom Azure DevOps pipelines and custom GitHub Actions workflows on native
+capability and extension effort only. The book also covers adjacent technologies (Microsoft
+Fabric and Power BI, Azure infrastructure and SharePoint templates), tools and building
+blocks, and scaling across many repositories. Power Platform Pipelines and manual
+export/import are comparison context only and don't fit enterprise ALM. See the
+[comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
+Follow the Enterprise ALM for Power Platform source repository's `AGENTS.md` for its
+British English voice, page structure, implementation-section format, glossary, anti-patterns
 and illustration rules. The docs-site build loads its project-specific stylesheet and
-social card from `theme/assets/stylesheets/brand-power-platform-alm.css` and the source
-repository's `brand/` directory. The Power Platform Enterprise ALM Bible landing page is
-customised in `projects/power-platform-alm/templates/index.md`; it links to the four section
-landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
-`scripts/fieldbook_ebook.py` during the Power Platform Enterprise ALM Bible build and must
-stay in step with the site's palette, implementation tabs and content structure.
+social card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source
+repository's `brand/` directory. The Enterprise ALM for Power Platform landing page is
+customised in `projects/enterprise-alm-for-power-platform/templates/index.md`; it links to
+the five section landing pages and the generated PDF/EPUB downloads. The ebook files are
+produced by `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform
+build and must stay in step with the site's palette, implementation guidance and content
+structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

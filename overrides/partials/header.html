@@ -1,6 +1,6 @@
 {#-
   Shared header override: White Utility reference theme for product sites and
-  the notebook-style header for Power Platform Enterprise ALM Bible. Project,
+  the notebook-style header for Enterprise ALM for Power Platform. Project,
   documentation version and product version selectors remain available in the
   drawer on small screens.
 -#}
@@ -10,8 +10,8 @@
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
-{% set is_fieldbook = config.extra.current_project == "power-platform-alm" %}
-<header class="{{ class }}{% if not is_fieldbook %} alm-header--utility{% endif %}" data-md-component="header">
+{% set is_enterprise_alm = config.extra.current_project == "enterprise-alm-for-power-platform" %}
+<header class="{{ class }}{% if not is_enterprise_alm %} alm-header--utility{% endif %}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
       {% include "partials/logo.html" %}
@@ -20,7 +20,7 @@
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
-    {% if is_fieldbook %}
+    {% if is_enterprise_alm %}
       <div class="md-header__title" data-md-component="header-title">
         <div class="md-header__ellipsis">
           <div class="md-header__topic">
@@ -101,7 +101,7 @@
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}
-    {% if is_fieldbook and "material/search" in config.plugins %}
+    {% if is_enterprise_alm and "material/search" in config.plugins %}
       {% set search = config.plugins["material/search"] | attr("config") %}
       {% if search.enabled %}
         <label class="md-header__button md-icon" for="__search" title="Search documentation" aria-label="Search documentation">

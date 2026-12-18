@@ -19,7 +19,7 @@ concurrency:
 
 env:
   ALM4DATAVERSE_REPOSITORY: alm4dataverse/alm4dataverse
-  POWER_PLATFORM_ALM_FIELDBOOK_REPOSITORY: ALM4Dataverse/PowerPlatform-ALM-Fieldbook
+  ENTERPRISE_ALM_REPOSITORY: ALM4Dataverse/Enterprise-ALM-for-Power-Platform
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
   MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
@@ -52,10 +52,10 @@ jobs:
             --limit 10 \
             --output manifests/alm4dataverse.json
           python3 scripts/build.py versions \
-            --project power-platform-alm \
-            --source-repo "https://github.com/${POWER_PLATFORM_ALM_FIELDBOOK_REPOSITORY}.git" \
+            --project enterprise-alm-for-power-platform \
+            --source-repo "https://github.com/${ENTERPRISE_ALM_REPOSITORY}.git" \
             --limit 1 \
-            --output manifests/power-platform-alm.json
+            --output manifests/enterprise-alm-for-power-platform.json
           python3 scripts/build.py versions \
             --project powershell \
             --source-repo "https://github.com/${POWERSHELL_REPOSITORY}.git" \
@@ -86,7 +86,7 @@ jobs:
           builds = []
           for project in (
               "alm4dataverse",
-              "power-platform-alm",
+              "enterprise-alm-for-power-platform",
               "powershell",
               "migration4dataverse",
               "azdo-extensions",
@@ -179,7 +179,7 @@ jobs:
           fi
           case "${DOCS_PROJECT}" in
             alm4dataverse) project_base="${pages_base}" ;;
-            power-platform-alm) project_base="${pages_base}power-platform-alm/" ;;
+            enterprise-alm-for-power-platform) project_base="${pages_base}enterprise-alm-for-power-platform/" ;;
             powershell) project_base="${pages_base}powershell/" ;;
             migration4dataverse) project_base="${pages_base}migration4dataverse/" ;;
             azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;

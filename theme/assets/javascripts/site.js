@@ -235,15 +235,15 @@
     }
     var project = projectMeta.getAttribute('content');
     document.documentElement.classList.add(
-      project === 'power-platform-alm' ? 'alm-site-fieldbook' : 'alm-site-utility'
+      project === 'enterprise-alm-for-power-platform' ? 'alm-site-enterprise-alm' : 'alm-site-utility'
     );
   }
 
   function initSearchShortcut() {
     var projectMeta = document.querySelector('meta[name="alm-project"]');
-    var isFieldbook = projectMeta && projectMeta.getAttribute('content') === 'power-platform-alm';
+    var isEnterpriseAlm = projectMeta && projectMeta.getAttribute('content') === 'enterprise-alm-for-power-platform';
     var form = document.querySelector('.md-search__form');
-    if (form && !isFieldbook && !form.querySelector('.alm-search-hint')) {
+    if (form && !isEnterpriseAlm && !form.querySelector('.alm-search-hint')) {
       var hint = document.createElement('span');
       hint.className = 'alm-search-hint';
       hint.setAttribute('aria-hidden', 'true');
@@ -251,7 +251,7 @@
       form.appendChild(hint);
     }
     var field = document.querySelector('.md-search__input');
-    if (field && !isFieldbook) {
+    if (field && !isEnterpriseAlm) {
       field.placeholder = 'Search documentation';
       field.setAttribute('aria-label', 'Search documentation');
     }
@@ -285,8 +285,8 @@
         var dark = document.documentElement.getAttribute('data-md-color-scheme') === 'slate'
           || document.body.getAttribute('data-md-color-scheme') === 'slate';
         var projectMeta = document.querySelector('meta[name="alm-project"]');
-        var isFieldbook = projectMeta && projectMeta.getAttribute('content') === 'power-platform-alm';
-        var themeVariables = isFieldbook
+        var isEnterpriseAlm = projectMeta && projectMeta.getAttribute('content') === 'enterprise-alm-for-power-platform';
+        var themeVariables = isEnterpriseAlm
           ? {
               primaryColor: '#e6faf2',
               primaryTextColor: '#102a23',
