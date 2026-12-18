@@ -288,10 +288,12 @@
         var isEnterpriseAlm = projectMeta && projectMeta.getAttribute('content') === 'enterprise-alm-for-power-platform';
         var themeVariables = isEnterpriseAlm
           ? {
-              primaryColor: '#e6faf2',
-              primaryTextColor: '#102a23',
-              primaryBorderColor: '#1d9a6c',
-              lineColor: '#147a58'
+              primaryColor: '#e3f2ef',
+              primaryTextColor: '#10233f',
+              primaryBorderColor: '#0d7668',
+              lineColor: '#2d3f56',
+              secondaryColor: '#f1f5f4',
+              tertiaryColor: '#ffffff'
             }
           : {
               primaryColor: '#ecfdf5',

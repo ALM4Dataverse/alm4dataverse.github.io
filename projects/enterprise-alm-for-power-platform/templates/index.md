@@ -7,192 +7,170 @@ title: Enterprise ALM for Power Platform
 description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practical enterprise application lifecycle management reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse."
 ---
 
-<div class="ealm-home">
-  <div class="ealm-sheet">
-    <div class="ealm-holes" aria-hidden="true">
-      <span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <div class="ealm-tab">Preview / Enterprise ALM</div>
-    <div class="ealm-top">
-      <span><b>Enterprise ALM for Power Platform</b> / Using ALM4Dataverse</span>
-      <span>Preview edition 1.0 · 2026</span>
-      <span>77 chapters · 25+ diagrams</span>
-    </div>
-    <section class="ealm-hero">
-      <div class="ealm-eyebrow">Subject: enterprise application lifecycle management for Power Platform, Dynamics 365 and Copilot apps on Dataverse</div>
-      <h1><mark>Enterprise ALM</mark><br>for Power Platform</h1>
-      <p class="ealm-subtitle">Using ALM4Dataverse</p>
-      <p class="ealm-lead">
-        A practical, opinionated enterprise application lifecycle management reference
-        for Power Platform, Dynamics 365 and Copilot apps on Dataverse.
-        <strong>ALM4Dataverse</strong> is the primary enterprise route this book
-        implements and recommends. Every chapter first explains the general techniques
-        and trade-offs, then sets out <strong>Implementation with ALM4Dataverse</strong>
-        guidance and a <strong>Capability and extension comparison</strong> for custom
-        Azure DevOps pipelines and custom GitHub Actions workflows.
-      </p>
-      <div class="ealm-annotation">Preview - We're working on it!</div>
-      <div class="ealm-actions">
-        <a class="ealm-btn ealm-btn--primary" href="overview/">Read the guide map →</a>
-        <a class="ealm-btn ealm-btn--alt" href="approach-comparison/">Compare approaches</a>
-      </div>
-    </section>
-
-    <section class="ealm-download" aria-label="Download the book ebook">
-      <div>
-        <div class="ealm-note__label">Download the book</div>
-        <p>
-          Take the whole book with you. The PDF keeps the printed notebook
-          layout for desktop reading or printing; the EPUB reflows for e-readers,
-          phones and tablets. Both cover the full lifecycle and include the
-          <strong>Implementation with ALM4Dataverse</strong> guidance and the
-          capability and extension comparisons.
+<div class="book-home">
+  <section class="book-hero">
+    <div class="book-hero__inner">
+      <div class="book-hero__copy">
+        <div class="book-kicker">
+          <span>Enterprise ALM for Power Platform</span>
+          <span>Edition 1.0 · 2026</span>
+        </div>
+        <h1><span>Enterprise ALM</span><span>for Power Platform</span></h1>
+        <p class="book-subtitle">Using ALM4Dataverse</p>
+        <p class="book-lead">
+          This book is about getting Power Platform applications into production safely
+          and keeping them there. It covers the choices and controls that matter for
+          Power Apps, Dynamics 365 and Copilot apps on Dataverse: where code lives, how
+          releases are built and tested, how environments and data are handled, and how
+          changes reach production with clear approvals and evidence. It covers
+          ALM4Dataverse and explains why it is a good fit for enterprise delivery, then
+          shows how custom Azure DevOps pipelines and GitHub Actions workflows compare.
         </p>
+        <div class="book-actions">
+          <a class="book-btn book-btn--primary" href="overview/">Read the book <span aria-hidden="true">→</span></a>
+          <a class="book-btn book-btn--quiet" href="approach-comparison/">Why ALM4Dataverse</a>
+        </div>
       </div>
-      <div class="ealm-actions">
-        <a class="ealm-btn ealm-btn--primary" href="ebook/enterprise-alm-for-power-platform.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-        <a class="ealm-btn ealm-btn--alt" href="ebook/enterprise-alm-for-power-platform.epub">Download EPUB <span aria-hidden="true">↓</span></a>
+      <div class="book-hero__flow" aria-hidden="true">
+        <div class="book-flow__label">Systems blueprint / release flow</div>
+        <svg viewBox="0 0 460 220" role="presentation" focusable="false">
+          <defs>
+            <marker id="hero-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0 0 L8 4 L0 8 z" fill="#6f93a8"/>
+            </marker>
+          </defs>
+          <line x1="46" y1="96" x2="148" y2="96" stroke="#6f93a8" stroke-width="2" marker-end="url(#hero-arrow)"/>
+          <line x1="210" y1="96" x2="276" y2="96" stroke="#6f93a8" stroke-width="2" marker-end="url(#hero-arrow)"/>
+          <line x1="336" y1="96" x2="394" y2="96" stroke="#6f93a8" stroke-width="2" marker-end="url(#hero-arrow)"/>
+          <circle cx="30" cy="96" r="15" fill="#0d7668" stroke="#a7d9d0" stroke-width="2"/>
+          <rect x="166" y="74" width="44" height="44" rx="6" fill="#18314f" stroke="#6f93a8" stroke-width="2"/>
+          <polygon points="306,66 336,96 306,126 276,96" fill="#22374d" stroke="#e3c18a" stroke-width="2"/>
+          <rect x="398" y="74" width="44" height="44" rx="6" fill="#0d7668" stroke="#a7d9d0" stroke-width="2"/>
+          <g font-family="Consolas, 'Courier New', monospace" font-size="9.5" font-weight="700" fill="#a8b8c8" text-anchor="middle" letter-spacing="0.8">
+            <text x="30" y="136">PLAN</text>
+            <text x="188" y="136">BUILD</text>
+            <text x="306" y="136">PROMOTE</text>
+            <text x="420" y="136">OPERATE</text>
+          </g>
+          <line x1="16" y1="168" x2="444" y2="168" stroke="#3a526c" stroke-width="1"/>
+          <text x="16" y="190" font-family="Consolas, 'Courier New', monospace" font-size="9" fill="#8fa3b5" letter-spacing="0.6">REVIEWED SOURCE · IMMUTABLE BUILD · APPROVAL EVIDENCE</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="book-body">
+    <section class="book-section">
+      <div class="book-section__head">
+        <span class="book-eyebrow">Start here</span>
+        <h2>One route, implemented end to end</h2>
+      </div>
+      <div class="book-start">
+        <a class="book-start__item" href="overview/">
+          <span class="book-num">01</span>
+          <strong>Guide overview</strong>
+          <span>Purpose, reading paths and the complete map of every page.</span>
+        </a>
+        <a class="book-start__item" href="implementation-setup/">
+          <span class="book-num">02</span>
+          <strong>Implementation setup</strong>
+          <span>The shared ALM4Dataverse baseline used by every delivery chapter.</span>
+        </a>
+        <a class="book-start__item" href="approach-comparison/">
+          <span class="book-num">03</span>
+          <strong>Why ALM4Dataverse</strong>
+          <span>How custom Azure DevOps and GitHub Actions compare on capability and extension effort.</span>
+        </a>
       </div>
     </section>
 
-    <div class="ealm-row">
-      <section class="ealm-steps">
-        <div class="ealm-step">
-          <div class="ealm-check ealm-check--done" aria-hidden="true"></div>
+    <section class="book-section">
+      <div class="book-section__head">
+        <span class="book-eyebrow">The book</span>
+        <h2>Six sections, one lifecycle</h2>
+      </div>
+      <div class="book-parts">
+        <article class="book-part">
+          <div class="book-part__num">01</div>
           <div>
-            <h2><a href="foundations/">01 / Foundations <span aria-hidden="true">→</span></a></h2>
-            <p>
-              Principles, environments, solution design, branching, source control and
-              approaches. Start here if you're working out how enterprise delivery should
-              hang together and why ALM4Dataverse is the primary route.
-              <a href="overview/">Guide overview</a> ·
-              <a href="quick-answers/">Quick answers</a> ·
-              <a href="principles/">Principles</a> ·
-              <a href="environments-and-solutions/">Environments and solutions</a> ·
-              <a href="branching-strategies/">Branching strategies</a> ·
-              <a href="source-control/">Source control</a> ·
-              <a href="approach-comparison/">Approaches compared</a> ·
-              <a href="glossary/">Glossary</a>
-            </p>
+            <h3><a href="foundations/">Foundations</a></h3>
+            <p>Decisions to make before configuring tooling: principles and ownership, environments, solutions and branching, source control and reviews, provider choice, why ALM4Dataverse and how alternatives compare, and scaling across repositories.</p>
+            <p class="book-part__links"><a href="principles/">Principles</a><a href="environment-topology/">Environments</a><a href="solutions-and-branching/">Solutions and branching</a><a href="choosing-azure-devops-or-github/">Choose Azure DevOps or GitHub</a><a href="approach-comparison/">Why ALM4Dataverse</a></p>
           </div>
-        </div>
-        <div class="ealm-step">
-          <div class="ealm-check ealm-check--done" aria-hidden="true"></div>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">02</div>
           <div>
-            <h2><a href="delivery-pipeline/">02 / Delivery pipeline <span aria-hidden="true">→</span></a></h2>
-            <p>
-              The ALM4Dataverse baseline, builds and artefacts, deployment settings,
-              connections and identities, data, assets, hooks, testing, approvals and
-              recovery. This is the practical mechanics of shipping a release and knowing
-              what actually happened.
-              <a href="implementation-setup/">ALM4Dataverse implementation setup</a> ·
-              <a href="build-and-artifacts/">Builds and artefacts</a> ·
-              <a href="build-process/">Build process</a> ·
-              <a href="deployment-settings/">Deployment settings</a> ·
-              <a href="connections-and-connection-references/">Connections</a> ·
-              <a href="data-assets-hooks/">Data, assets and hooks</a> ·
-              <a href="testing-validation/">Testing and validation</a> ·
-              <a href="approvals-recovery/">Approvals and recovery</a>
-            </p>
+            <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
+            <p>The ALM4Dataverse path from implementation setup through reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
+            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
           </div>
-        </div>
-        <div class="ealm-step">
-          <div class="ealm-check" aria-hidden="true"></div>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">03</div>
           <div>
-            <h2><a href="operations-and-reference/">03 / Operations &amp; reference <span aria-hidden="true">→</span></a></h2>
-            <p>
-              Security and supply chain, release cadence, governance and day-to-day
-              operations, plus platform guides for Copilot Studio, Copilot Managed Runtime,
-              canvas apps, cloud flows and Teams environments.
-              <a href="security-governance/">Security and governance</a> ·
-              <a href="release-supply-chain/">Release supply chain</a> ·
-              <a href="copilot-managed-runtime/">Copilot Managed Runtime</a> ·
-              <a href="copilot-studio-agents/">Copilot Studio agents</a>
-            </p>
+            <h3><a href="components-and-platforms/">Components and platforms</a></h3>
+            <p>Playbooks for how each component or platform surface changes the release contract: solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
+            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="copilot-studio-agents/">Copilot Studio</a></p>
           </div>
-        </div>
-        <div class="ealm-step">
-          <div class="ealm-check" aria-hidden="true"></div>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">04</div>
           <div>
-            <h2><a href="choose-a-route/">04 / Choose a route <span aria-hidden="true">→</span></a></h2>
-            <p>
-              Find your starting point, compare ALM4Dataverse with custom provider routes
-              and plan your first production release.
-              <a href="overview/">New to ALM</a> ·
-              <a href="quick-answers/">Quick answers</a> ·
-              <a href="choosing-an-approach/">Choosing an approach</a> ·
-              <a href="delivery-pipeline/">Building a pipeline</a> ·
-              <a href="approvals-recovery/">Preparing for production</a> ·
-              <a href="anti-patterns/">Anti-patterns</a> ·
-              <a href="glossary/">Glossary</a>
-            </p>
+            <h3><a href="adjacent-technologies/">Adjacent technologies</a></h3>
+            <p>Technologies outside the Dataverse solution model that real Power Platform systems depend on, managed through the same release path and controls as solutions.</p>
+            <p class="book-part__links"><a href="adjacent/fabric-and-power-bi/">Fabric and Power BI</a><a href="adjacent/azure-infrastructure/">Azure infrastructure</a><a href="adjacent/sharepoint-templates/">SharePoint templates</a></p>
           </div>
-        </div>
-        <div class="ealm-step">
-          <div class="ealm-check" aria-hidden="true"></div>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">05</div>
           <div>
-            <h2><a href="adjacent-technologies/">05 / Adjacent technologies &amp; tools <span aria-hidden="true">→</span></a></h2>
-            <p>
-              Manage the other technologies real Power Platform systems depend on, and
-              choose the Microsoft and community building blocks that fit your route.
-              <a href="adjacent-technologies/">Adjacent technologies</a> ·
-              <a href="adjacent/fabric-and-power-bi/">Fabric and Power BI</a> ·
-              <a href="adjacent/azure-infrastructure/">Azure infrastructure</a> ·
-              <a href="adjacent/sharepoint-templates/">SharePoint templates</a> ·
-              <a href="tools-and-building-blocks/">Tools and building blocks</a>
-            </p>
+            <h3><a href="operations/">Operations and security</a></h3>
+            <p>Securing and governing the release path after go-live: trust boundaries, supply-chain security, identity and environment governance, monitoring and operational improvement.</p>
+            <p class="book-part__links"><a href="release-supply-chain/">Release supply chain</a><a href="governance-and-operations/">Governance and operations</a></p>
           </div>
-        </div>
-      </section>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">06</div>
+          <div>
+            <h3><a href="reference/">Reference</a></h3>
+            <p>Lookup material for diagnosis and tooling: the consolidated anti-patterns guide, the Microsoft and community tools catalogue, and the glossary.</p>
+            <p class="book-part__links"><a href="anti-patterns/">Anti-patterns</a><a href="tools-and-building-blocks/">Tools and building blocks</a><a href="glossary/">Glossary</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
 
-      <aside class="ealm-side">
-        <div class="ealm-note">
-          <div class="ealm-note__label">Perspective · using ALM4Dataverse</div>
-          <p>
-            This book is written by the
-            <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a> and uses
-            <strong>ALM4Dataverse</strong> as the primary enterprise implementation route.
-            It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions
-            workflows are compared on their native capabilities and on what you would have
-            to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own
-            responsibilities and limits are called out where they matter.
-          </p>
-        </div>
-        <div class="ealm-note">
-          <div class="ealm-note__label">Implementation guidance</div>
-          <p>
-            Every chapter explains the general techniques, then sets out
-            <strong>Implementation with ALM4Dataverse</strong> guidance linked to the
-            shared <strong>ALM4Dataverse implementation setup</strong> baseline, followed
-            by a <strong>Capability and extension comparison</strong> for custom Azure
-            DevOps pipelines and custom GitHub Actions workflows. Those alternatives are
-            covered for capability and extension effort, not as parallel implementation
-            manuals.
-          </p>
-          <p>
-            Power Platform Pipelines and manual export/import don't fit enterprise ALM.
-            Manual export/import depends on a person, is non-repeatable, gives weak review,
-            audit and evidence, and cannot enforce build identity, settings or approvals.
-            Power Platform Pipelines is an in-product, maker-led, single-solution deployment
-            tool with managed-target and licensing constraints, one development environment
-            per solution, no multi-solution dependency builds, no arbitrary data, assets or
-            hooks, no custom build logic, limited repository review and no cross-tenant
-            delivery. It suits simple single-solution cases, not enterprise delivery. Read
-            the <a href="approach-comparison/">comparison of approaches</a> for the detail.
-          </p>
-          <p>
-            <b>Preview · Ed. 1.0</b> · Open reference. Check licensing, preview status and
-            platform limits against current official docs.
-          </p>
-        </div>
-      </aside>
-    </div>
+    <section class="book-download">
+      <div>
+        <span class="book-eyebrow">Download</span>
+        <h2>Read offline</h2>
+        <p>The PDF keeps the typeset book layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter implementation guidance, capability and extension comparisons, diagrams and references.</p>
+      </div>
+      <div class="book-actions">
+        <a class="book-btn book-btn--primary" href="ebook/enterprise-alm-for-power-platform.pdf">Download PDF</a>
+        <a class="book-btn book-btn--outline" href="ebook/enterprise-alm-for-power-platform.epub">Download EPUB</a>
+      </div>
+    </section>
 
-    <div class="ealm-foot">
+    <section class="book-notes">
+      <div>
+        <span class="book-eyebrow">Perspective</span>
+        <p>This book is written by the <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a> and uses ALM4Dataverse as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</p>
+      </div>
+      <div>
+        <span class="book-eyebrow">How to read it</span>
+        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Implementation with ALM4Dataverse</strong> guidance linked to the shared setup baseline, followed by a <strong>Capability and extension comparison</strong>. Reference pages are lookup material.</p>
+      </div>
+      <div>
+        <span class="book-eyebrow">Scope boundary</span>
+        <p>Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable and gives weak review, audit and evidence; Power Platform Pipelines is an in-product, maker-led, single-solution tool with managed-target and licensing constraints. Read the <a href="approach-comparison/">comparison of approaches</a> for the detail.</p>
+      </div>
+    </section>
+
+    <div class="book-foot">
       <span>Enterprise ALM for Power Platform</span>
-      <span>Using ALM4Dataverse / Preview · Ed. 1.0</span>
-      <span>Page 01</span>
+      <span>Using ALM4Dataverse · Edition 1.0</span>
     </div>
   </div>
 </div>

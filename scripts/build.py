@@ -35,6 +35,36 @@ LEGACY_PAGE_REDIRECTS = {
     "enterprise-alm-for-power-platform": {
         "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
         "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
+        "quick-answers": "overview",
+        "choose-a-route": "overview",
+        "core-principles": "principles",
+        "environments-and-solutions": "environment-topology",
+        "branching-strategies": "solutions-and-branching",
+        "source-control": "repository-structure",
+        "approaches": "approach-comparison",
+        "build-and-artifacts": "build-process",
+        "artifacts/release-artifacts-evidence": "artifact-management",
+        "deployment-settings": "settings-and-secrets",
+        "artifacts/environment-settings-secrets": "settings-and-secrets",
+        "artifacts/configuration-reference-data": "data-assets-hooks",
+        "data-movement-principles": "data-migration-and-reconciliation",
+        "data-assets-approaches": "data-assets-hooks",
+        "testing-strategy": "testing-validation",
+        "approvals-recovery": "approvals-and-promotion",
+        "security-governance": "release-supply-chain",
+        "copilot-harness-quirks": "copilot-studio-agents",
+        "dataverse-for-teams": "components-and-platforms",
+        "operations-and-reference": "operations",
+        "anti-patterns/approval-after-deployment": "anti-patterns",
+        "anti-patterns/broad-long-lived-credentials": "anti-patterns",
+        "anti-patterns/desktop-zip-releases": "anti-patterns",
+        "anti-patterns/editing-production-directly": "anti-patterns",
+        "anti-patterns/giant-or-uncontrolled-solutions": "anti-patterns",
+        "anti-patterns/rebuilding-for-every-environment": "anti-patterns",
+        "anti-patterns/solutions-only-thinking": "anti-patterns",
+        "anti-patterns/successful-import-as-working-release": "anti-patterns",
+        "anti-patterns/target-values-and-secrets-in-git": "anti-patterns",
+        "anti-patterns/unmanaged-customizations-downstream": "anti-patterns",
     },
 }
 LEGACY_EBOOK_FILENAMES = {
@@ -1168,131 +1198,77 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     overview = chapter("Guide overview", "overview.md")
     if overview:
         nav.append(overview)
-    quick_answers = chapter("Quick answers", "quick-answers.md")
-    if quick_answers:
-        nav.append(quick_answers)
-    choose_route = chapter("Choose a route", "choose-a-route.md")
-    if choose_route:
-        nav.append(choose_route)
     foundations = group(
         "Foundations",
         chapter("Foundations overview", "foundations.md"),
-        group(
-            "Principles",
-            chapter("Principles and best practices", "principles.md"),
-            chapter("Core principles and anti-patterns", "core-principles.md"),
-        ),
-        group(
-            "Environments and solutions",
-            chapter("Environments, solutions and branching", "environments-and-solutions.md"),
-            chapter("Environment roles and topology", "environment-topology.md"),
-            chapter("Branching strategies and environments", "branching-strategies.md"),
-            chapter("Designing solutions and branching", "solutions-and-branching.md"),
-        ),
-        group(
-            "Source control",
-            chapter("Source control and repositories", "source-control.md"),
-            chapter("Repository structure and layout", "repository-structure.md"),
-            chapter("Branches, reviews and governance", "branches-and-reviews.md"),
-            chapter("Choosing Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
-            chapter("Scaling across repositories", "scaling-across-repositories.md"),
-        ),
-        group(
-            "Approaches",
-            chapter("Approaches compared", "approaches.md"),
-            chapter("Comparing the approaches", "approach-comparison.md"),
-            chapter("Choosing and migrating", "choosing-an-approach.md"),
-        ),
-        chapter("Glossary", "glossary.md"),
+        chapter("Principles, ownership and assessment", "principles.md"),
+        chapter("Environments, roles and topology", "environment-topology.md"),
+        chapter("Designing solutions and branching models", "solutions-and-branching.md"),
+        chapter("Source control and repository structure", "repository-structure.md"),
+        chapter("Branches, reviews and repository hygiene", "branches-and-reviews.md"),
+        chapter("Choosing Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
+        chapter("Why ALM4Dataverse and how alternatives compare", "approach-comparison.md"),
+        chapter("Alternatives, coexistence and migration", "choosing-an-approach.md"),
+        chapter("Scaling across repositories", "scaling-across-repositories.md"),
     )
     if foundations:
         nav.append(foundations)
-    tools = group(
-        "Tools and building blocks",
-        chapter("Tools and building blocks catalogue", "tools-and-building-blocks.md"),
-    )
-    if tools:
-        nav.append(tools)
-    anti_patterns = group(
-        "Anti-patterns",
-        chapter("Anti-patterns overview", "anti-patterns.md"),
-        chapter("Editing production directly", "anti-patterns/editing-production-directly.md"),
-        chapter("Desktop zip releases", "anti-patterns/desktop-zip-releases.md"),
-        chapter("Rebuilding for every environment", "anti-patterns/rebuilding-for-every-environment.md"),
-        chapter("Target values and secrets in Git", "anti-patterns/target-values-and-secrets-in-git.md"),
-        chapter("Giant or uncontrolled solutions", "anti-patterns/giant-or-uncontrolled-solutions.md"),
-        chapter("Unmanaged customisations downstream", "anti-patterns/unmanaged-customizations-downstream.md"),
-        chapter("Broad, long-lived credentials", "anti-patterns/broad-long-lived-credentials.md"),
-        chapter("Approval after deployment", "anti-patterns/approval-after-deployment.md"),
-        chapter("Successful import as a working release", "anti-patterns/successful-import-as-working-release.md"),
-        chapter("Solutions-only thinking", "anti-patterns/solutions-only-thinking.md"),
-    )
-    if anti_patterns:
-        nav.append(anti_patterns)
     delivery = group(
-        "Delivery pipeline",
-        chapter("Delivery pipeline overview", "delivery-pipeline.md"),
+        "Delivery lifecycle",
+        chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
         chapter("ALM4Dataverse implementation setup", "implementation-setup.md"),
         group(
-            "Builds and release artefacts",
-            chapter("Builds, packages and release artefacts", "build-and-artifacts.md"),
+            "Build once",
             chapter("Building releases reproducibly", "build-process.md"),
-            chapter("Managing release artefacts", "artifact-management.md"),
+            chapter("Release artefacts, versions and evidence", "artifact-management.md"),
             chapter("Dependencies and pinning", "dependencies-and-pinning.md"),
         ),
         group(
-            "Deployment settings and identities",
-            chapter("Deployment settings, connections and identities", "deployment-settings.md"),
-            chapter("Connections and connection references", "connections-and-connection-references.md"),
+            "Target configuration and identities",
             chapter("Settings, values and secrets", "settings-and-secrets.md"),
+            chapter("Connections and connection references", "connections-and-connection-references.md"),
             chapter("Deployment identities and authentication", "deployment-identities.md"),
-        ),
-        group(
-            "Data, assets and hooks",
-            chapter("Data, assets and hooks", "data-assets-hooks.md"),
-            chapter("Data movement principles", "data-movement-principles.md"),
-            chapter("Data migration and reconciliation", "data-migration-and-reconciliation.md"),
-            chapter("Data and asset approaches", "data-assets-approaches.md"),
-        ),
-        group(
-            "Artefact guides",
-            chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
-            chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
-            chapter("Desktop flows and RPA", "artifacts/desktop-flows-rpa.md"),
-            chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
-            chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
-            chapter("Code Apps", "artifacts/code-apps.md"),
-            chapter("Power Pages sites", "artifacts/power-pages-sites.md"),
-            chapter("Configuration and reference data", "artifacts/configuration-reference-data.md"),
-            chapter("Environment settings and secrets", "artifacts/environment-settings-secrets.md"),
             chapter("Security roles and assignments", "artifacts/security-roles-assignments.md"),
+        ),
+        group(
+            "Data, configuration and hooks",
+            chapter("Data, configuration and hooks in a release", "data-assets-hooks.md"),
+            chapter("Data movement, migration and reconciliation", "data-migration-and-reconciliation.md"),
             chapter("Deployment hooks and scripts", "artifacts/deployment-hooks-scripts.md"),
-            chapter("Release artefacts and evidence", "artifacts/release-artifacts-evidence.md"),
         ),
         group(
-            "Platform guides",
-            chapter("Copilot Studio agents in ALM", "copilot-studio-agents.md"),
-            chapter("Copilot harness and lifecycle quirks", "copilot-harness-quirks.md"),
-            chapter("Copilot Managed Runtime apps in ALM", "copilot-managed-runtime.md"),
-            chapter("Power Apps canvas apps in ALM", "power-apps-canvas.md"),
-            chapter("Power Automate cloud flows in ALM", "power-automate-cloud-flows.md"),
-            chapter("Dataverse for Teams environments in ALM", "dataverse-for-teams.md"),
-        ),
-        group(
-            "Testing and validation",
+            "Quality, release and recovery",
             chapter("Testing and validation", "testing-validation.md"),
-            chapter("Testing and validation strategy", "testing-strategy.md"),
-        ),
-        group(
-            "Approvals, promotion and recovery",
-            chapter("Approvals, promotion and recovery", "approvals-recovery.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
-            chapter("Release cadence, release trains and feature flags", "release-cadence-and-feature-flags.md"),
+            chapter("Release cadence and feature flags", "release-cadence-and-feature-flags.md"),
             chapter("Recovery", "recovery.md"),
         ),
     )
     if delivery:
         nav.append(delivery)
+    components = group(
+        "Components and platforms",
+        chapter("Components and platforms overview", "components-and-platforms.md"),
+        group(
+            "Solution and code components",
+            chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
+            chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
+            chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
+            chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
+            chapter("Code Apps", "artifacts/code-apps.md"),
+            chapter("Power Pages sites", "artifacts/power-pages-sites.md"),
+            chapter("Desktop flows and RPA", "artifacts/desktop-flows-rpa.md"),
+        ),
+        group(
+            "Apps and agents",
+            chapter("Power Apps canvas apps", "power-apps-canvas.md"),
+            chapter("Power Automate cloud flows", "power-automate-cloud-flows.md"),
+            chapter("Copilot Studio agents and harness", "copilot-studio-agents.md"),
+            chapter("Copilot Managed Runtime apps", "copilot-managed-runtime.md"),
+        ),
+    )
+    if components:
+        nav.append(components)
     adjacent = group(
         "Adjacent technologies",
         chapter("Adjacent technologies overview", "adjacent-technologies.md"),
@@ -1303,22 +1279,26 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     if adjacent:
         nav.append(adjacent)
     operations = group(
-        "Operations",
-        chapter("Operations and reference overview", "operations-and-reference.md"),
-        group(
-            "Security and governance",
-            chapter("Security, governance and operations", "security-governance.md"),
-            chapter("Securing the release supply chain", "release-supply-chain.md"),
-            chapter("Governance and operations", "governance-and-operations.md"),
-        ),
+        "Operations and security",
+        chapter("Operations and security overview", "operations.md"),
+        chapter("Securing the release supply chain", "release-supply-chain.md"),
+        chapter("Governance and operations", "governance-and-operations.md"),
     )
     if operations:
         nav.append(operations)
+    reference = group(
+        "Reference",
+        chapter("Reference overview", "reference.md"),
+        chapter("Anti-patterns overview", "anti-patterns.md"),
+        chapter("Tools and building blocks catalogue", "tools-and-building-blocks.md"),
+        chapter("Glossary", "glossary.md"),
+    )
+    if reference:
+        nav.append(reference)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
         nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
     return nav
-
 
 def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
