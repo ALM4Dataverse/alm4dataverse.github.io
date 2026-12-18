@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build downloadable PDF and EPUB editions of the Power Platform Enterprise ALM Bible.
+"""Build downloadable PDF and EPUB editions of the Enterprise ALM for Power Platform.
 
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
 book: reading order comes from the MkDocs navigation, code blocks, tables,
-callouts, tabbed implementation blocks, links and SVG diagrams are preserved, and both editions carry the
+callouts, implementation sections, comparison sections, links and SVG diagrams are preserved, and both editions carry the
 notebook styling. The PDF is a fixed-layout A4 book built with ReportLab; the
 EPUB 3 edition uses reflowable CSS and a generated JPEG cover for e-readers.
 """
@@ -50,8 +50,8 @@ from reportlab.platypus import (
 from reportlab.platypus.tableofcontents import TableOfContents
 from svglib.svglib import svg2rlg
 
-PDF_FILENAME = "power-platform-enterprise-alm-bible.pdf"
-EPUB_FILENAME = "power-platform-enterprise-alm-bible.epub"
+PDF_FILENAME = "enterprise-alm-for-power-platform.pdf"
+EPUB_FILENAME = "enterprise-alm-for-power-platform.epub"
 
 INK = colors.HexColor("#1c2f54")
 INK_SOFT = colors.HexColor("#364563")
@@ -86,12 +86,12 @@ MARGIN_BOTTOM = 22 * mm
 FRAME_WIDTH = A4_WIDTH - MARGIN_LEFT - MARGIN_RIGHT
 FRAME_HEIGHT = A4_HEIGHT - MARGIN_TOP - MARGIN_BOTTOM
 
-BOOK_TITLE = "Power Platform Enterprise ALM Bible"
-BOOK_SUBTITLE = "A practical enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse"
+BOOK_TITLE = "Enterprise ALM for Power Platform"
+BOOK_SUBTITLE = "Using ALM4Dataverse"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
 BOOK_EDITION = "Preview edition 1.0"
-BOOK_URL = "https://alm4dataverse.github.io/power-platform-alm/"
+BOOK_URL = "https://alm4dataverse.github.io/enterprise-alm-for-power-platform/"
 NEUTRALITY_LINK = "https://alm4dataverse.github.io/"
 
 PDF_STYLES: dict[str, ParagraphStyle] = {}
@@ -143,7 +143,7 @@ def _setup_styles() -> None:
         return
 
     body = ParagraphStyle(
-        "FieldbookBody",
+        "EnterpriseAlmBody",
         fontName=FONT_BODY,
         fontSize=9.9,
         leading=15.2,
@@ -154,7 +154,7 @@ def _setup_styles() -> None:
         allowOrphans=0,
     )
     lead = ParagraphStyle(
-        "FieldbookLead",
+        "EnterpriseAlmLead",
         parent=body,
         fontSize=11.2,
         leading=17.0,
@@ -162,7 +162,7 @@ def _setup_styles() -> None:
         spaceAfter=10,
     )
     caption = ParagraphStyle(
-        "FieldbookCaption",
+        "EnterpriseAlmCaption",
         parent=body,
         fontName=FONT_ITALIC,
         fontSize=8.2,
@@ -173,7 +173,7 @@ def _setup_styles() -> None:
         spaceAfter=10,
     )
     h1 = ParagraphStyle(
-        "FieldbookH1",
+        "EnterpriseAlmH1",
         fontName=FONT_BOLD,
         fontSize=23.5,
         leading=27.5,
@@ -183,7 +183,7 @@ def _setup_styles() -> None:
         keepWithNext=1,
     )
     h2 = ParagraphStyle(
-        "FieldbookH2",
+        "EnterpriseAlmH2",
         fontName=FONT_BOLD,
         fontSize=14.2,
         leading=18,
@@ -193,7 +193,7 @@ def _setup_styles() -> None:
         keepWithNext=1,
     )
     h3 = ParagraphStyle(
-        "FieldbookH3",
+        "EnterpriseAlmH3",
         fontName=FONT_BOLD,
         fontSize=11.1,
         leading=14.5,
@@ -203,7 +203,7 @@ def _setup_styles() -> None:
         keepWithNext=1,
     )
     h4 = ParagraphStyle(
-        "FieldbookH4",
+        "EnterpriseAlmH4",
         parent=h3,
         fontName=FONT_BOLD,
         fontSize=10.2,
@@ -211,7 +211,7 @@ def _setup_styles() -> None:
         textColor=INK_SOFT,
     )
     bullet = ParagraphStyle(
-        "FieldbookBullet",
+        "EnterpriseAlmBullet",
         parent=body,
         leftIndent=15,
         firstLineIndent=0,
@@ -219,14 +219,14 @@ def _setup_styles() -> None:
         spaceAfter=3.5,
     )
     quote = ParagraphStyle(
-        "FieldbookQuote",
+        "EnterpriseAlmQuote",
         parent=body,
         fontName=FONT_ITALIC,
         textColor=INK_SOFT,
         spaceAfter=4,
     )
     callout_title = ParagraphStyle(
-        "FieldbookCalloutTitle",
+        "EnterpriseAlmCalloutTitle",
         fontName=FONT_MONO_BOLD,
         fontSize=7.4,
         leading=9.5,
@@ -234,7 +234,7 @@ def _setup_styles() -> None:
         spaceAfter=4,
     )
     callout_body = ParagraphStyle(
-        "FieldbookCalloutBody",
+        "EnterpriseAlmCalloutBody",
         parent=body,
         fontSize=9.2,
         leading=14,
@@ -242,14 +242,14 @@ def _setup_styles() -> None:
         spaceAfter=3,
     )
     callout_bullet = ParagraphStyle(
-        "FieldbookCalloutBullet",
+        "EnterpriseAlmCalloutBullet",
         parent=callout_body,
         leftIndent=12,
         bulletIndent=1,
         spaceAfter=2,
     )
     table_cell = ParagraphStyle(
-        "FieldbookTableCell",
+        "EnterpriseAlmTableCell",
         parent=body,
         fontSize=7.35,
         leading=9.6,
@@ -257,7 +257,7 @@ def _setup_styles() -> None:
         spaceAfter=0,
     )
     table_head = ParagraphStyle(
-        "FieldbookTableHead",
+        "EnterpriseAlmTableHead",
         parent=table_cell,
         fontName=FONT_BOLD,
         fontSize=7.2,
@@ -265,7 +265,7 @@ def _setup_styles() -> None:
         textColor=PAPER,
     )
     toc_chapter = ParagraphStyle(
-        "FieldbookTocChapter",
+        "EnterpriseAlmTocChapter",
         fontName=FONT_BODY,
         fontSize=9.5,
         leading=14.2,
@@ -276,7 +276,7 @@ def _setup_styles() -> None:
         spaceBefore=1.5,
     )
     toc_section = ParagraphStyle(
-        "FieldbookTocSection",
+        "EnterpriseAlmTocSection",
         parent=toc_chapter,
         fontSize=8.4,
         leading=12.2,
@@ -284,7 +284,7 @@ def _setup_styles() -> None:
         textColor=INK_SOFT,
     )
     front_title = ParagraphStyle(
-        "FieldbookFrontTitle",
+        "EnterpriseAlmFrontTitle",
         fontName=FONT_BOLD,
         fontSize=27,
         leading=32,
@@ -292,7 +292,7 @@ def _setup_styles() -> None:
         spaceAfter=8,
     )
     front_kicker = ParagraphStyle(
-        "FieldbookFrontKicker",
+        "EnterpriseAlmFrontKicker",
         fontName=FONT_MONO_BOLD,
         fontSize=8,
         leading=11,
@@ -300,13 +300,13 @@ def _setup_styles() -> None:
         spaceAfter=9,
     )
     contents_title = ParagraphStyle(
-        "FieldbookContentsTitle",
+        "EnterpriseAlmContentsTitle",
         parent=h1,
         fontSize=22,
         spaceBefore=0,
     )
     footnote_title = ParagraphStyle(
-        "FieldbookFootnoteTitle",
+        "EnterpriseAlmFootnoteTitle",
         parent=callout_title,
         fontSize=6.8,
         leading=9,
@@ -314,21 +314,21 @@ def _setup_styles() -> None:
         spaceAfter=3,
     )
     footnote_body = ParagraphStyle(
-        "FieldbookFootnoteBody",
+        "EnterpriseAlmFootnoteBody",
         parent=callout_body,
         fontSize=8.7,
         leading=13.0,
         spaceAfter=3,
     )
     footnote_bullet = ParagraphStyle(
-        "FieldbookFootnoteBullet",
+        "EnterpriseAlmFootnoteBullet",
         parent=callout_bullet,
         fontSize=8.7,
         leading=13.0,
         spaceAfter=2,
     )
     tab_title = ParagraphStyle(
-        "FieldbookTabTitle",
+        "EnterpriseAlmTabTitle",
         fontName=FONT_MONO_BOLD,
         fontSize=8.2,
         leading=11,
@@ -459,7 +459,7 @@ def _load_chapters(
             _Chapter(len(chapters) + 1, label, markdown_rel, html_path, built_rel, page_url)
         )
     if not chapters:
-        raise RuntimeError("No chapters found for Power Platform Enterprise ALM Bible ebook")
+        raise RuntimeError("No chapters found for Enterprise ALM for Power Platform ebook")
     return chapters
 
 
@@ -740,7 +740,7 @@ def _draw_cover(
     logo_path: Path | None,
     width: float,
     height: float,
-    stats_text: str = "72 chapters · 25+ diagrams",
+    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     c.saveState()
     c.setFillColor(PAPER)
@@ -774,7 +774,7 @@ def _draw_cover(
     # Top labels
     c.setFillColor(INK)
     c.setFont(FONT_MONO_BOLD, 8.2)
-    c.drawString(margin_x, height - 58, "POWER PLATFORM ENTERPRISE ALM BIBLE")
+    c.drawString(margin_x, height - 58, "ENTERPRISE ALM FOR POWER PLATFORM")
     c.setFont(FONT_MONO, 8.2)
     c.setFillColor(MUTED)
     c.drawRightString(width - 42, height - 58, f"PREVIEW EDITION 1.0  ·  {BOOK_YEAR}")
@@ -817,20 +817,26 @@ def _draw_cover(
     c.rect(margin_x - 4, title_y - 9, width - margin_x - 90, 25, fill=1, stroke=0)
     c.setFillAlpha(1)
     c.setFillColor(INK)
-    c.setFont(FONT_BOLD, 43)
-    c.drawString(margin_x, title_y, "Power Platform")
-    c.setFont(FONT_BOLD, 40)
-    c.drawString(margin_x, title_y - 62, "Enterprise ALM Bible")
+    c.setFont(FONT_BOLD, 42)
+    c.drawString(margin_x, title_y, "Enterprise ALM")
+    c.setFont(FONT_BOLD, 34)
+    c.drawString(margin_x, title_y - 60, "for Power Platform")
     c.setFillColor(INK_SOFT)
-    c.setFont(FONT_BODY, 13.5)
+    c.setFont(FONT_BOLD, 16)
     subtitle_lines = [
-        "Enterprise ALM for Power Platform, Dynamics 365",
-        "and Copilot apps built on Dataverse",
+        "Using ALM4Dataverse",
     ]
-    sy = title_y - 116
+    sy = title_y - 108
     for line in subtitle_lines:
         c.drawString(margin_x, sy, line)
-        sy -= 19
+        sy -= 22
+    c.setFont(FONT_BODY, 12.5)
+    for line in (
+        "A practical enterprise ALM reference for Power Apps,",
+        "Dynamics 365 and Copilot apps built on Dataverse",
+    ):
+        c.drawString(margin_x, sy, line)
+        sy -= 18
 
     c.setStrokeColor(YELLOW)
     c.setLineWidth(4)
@@ -846,8 +852,8 @@ def _draw_cover(
     c.setFont(FONT_MONO, 8)
     c.setFillColor(MUTED)
     c.drawString(margin_x, 96, "ALM4Dataverse · Preview edition 1.0")
-    c.drawString(margin_x, 82, "alm4dataverse.github.io/power-platform-alm")
-    c.drawRightString(width - 42, 82, stats_text)
+    c.drawString(margin_x, 82, "alm4dataverse.github.io/enterprise-alm-for-power-platform")
+    c.drawRightString(width - 42, 96, stats_text)
     c.restoreState()
 
 
@@ -857,7 +863,7 @@ class _EbookBuilder(BaseDocTemplate):
         filename: str,
         *,
         logo_path: Path | None,
-        stats_text: str = "72 chapters · 25+ diagrams",
+        stats_text: str = "77 chapters · 25+ diagrams",
     ) -> None:
         super().__init__(
             filename,
@@ -869,7 +875,7 @@ class _EbookBuilder(BaseDocTemplate):
             title=BOOK_TITLE,
             author=BOOK_AUTHOR,
             subject=BOOK_SUBTITLE,
-            creator="ALM4Dataverse Power Platform Enterprise ALM Bible documentation build",
+            creator="ALM4Dataverse Enterprise ALM for Power Platform documentation build",
         )
         self.logo_path = logo_path
         self.stats_text = stats_text
@@ -911,7 +917,7 @@ class _EbookBuilder(BaseDocTemplate):
         top_y = A4_HEIGHT - 17 * mm
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 6.8)
-        canv.drawString(MARGIN_LEFT, top_y, "POWER PLATFORM ENTERPRISE ALM BIBLE")
+        canv.drawString(MARGIN_LEFT, top_y, "ENTERPRISE ALM FOR POWER PLATFORM")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "PREVIEW EDITION 1.0")
@@ -1114,12 +1120,12 @@ def _html_blocks_to_flowables(
                     )
             flowables.append(Spacer(1, 4))
             continue
-        if name in {"aside", "div"} and "fieldbook-footnote" in classes:
+        if name in {"aside", "div"} and "enterprise-alm-footnote" in classes:
             copy_soup = BeautifulSoup(str(node), "html.parser")
             copy_node = copy_soup.find("aside") or copy_soup.find("div")
             title = "Footnote · ALM4Dataverse"
             if copy_node is not None:
-                label_node = copy_node.find(class_="fieldbook-footnote__label")
+                label_node = copy_node.find(class_="enterprise-alm-footnote__label")
                 if label_node is not None:
                     label_title = _clean_text(label_node.get_text(" ", strip=True))
                     if label_title:
@@ -1269,7 +1275,7 @@ def _list_flowables(
                 )
             else:
                 style = ParagraphStyle(
-                    f"FieldbookBullet{depth}",
+                    f"EnterpriseAlmBullet{depth}",
                     parent=PDF_STYLES["bullet"],
                     leftIndent=15 + depth * 12,
                     bulletIndent=3 + depth * 12,
@@ -1439,12 +1445,13 @@ def _front_matter_story() -> list[Flowable]:
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
     flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
-    flowables.append(Paragraph("A practical enterprise ALM reference", PDF_STYLES["front_title"]))
+    flowables.append(Paragraph("Enterprise ALM for Power Platform: Using ALM4Dataverse", PDF_STYLES["front_title"]))
     flowables.append(
         Paragraph(
             "Getting Power Platform, Dynamics 365 and Copilot apps on Dataverse through the whole lifecycle without losing your grip "
-            "on what went where. This practical reference covers environments and solutions, source control, builds, deployment "
-            "settings and identities, configuration data and assets, testing, approvals and recovery, security and operations. "
+            "on what went where. This practical, opinionated reference covers environments and solutions, source control, builds, deployment "
+            "settings and identities, configuration data and assets, testing, approvals and recovery, security and operations, plus "
+            "adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates. "
             "Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. "
             "This early public preview gives you the trade-offs, the evidence you need and how to pick tools that fit the job.",
             PDF_STYLES["lead"],
@@ -1457,28 +1464,35 @@ def _front_matter_story() -> list[Flowable]:
                 Paragraph(
                     "This book is written by the <a href=\""
                     + html.escape(NEUTRALITY_LINK, quote=True)
-                    + "\">author of ALM4Dataverse</a>, but tries to stay <b>neutral</b>. "
-                    "I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat "
-                    "ALM4Dataverse as one option among several.",
+                    + "\">author of ALM4Dataverse</a> and uses <b>ALM4Dataverse</b> as the primary enterprise implementation route. "
+                    "It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their "
+                    "native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and "
+                    "ALM4Dataverse's own responsibilities and limits are called out where they matter.",
                     PDF_STYLES["callout_body"],
                 )
             ],
             FRAME_WIDTH,
             background=YELLOW_SOFT,
             border=colors.HexColor("#cbb55a"),
-            title="Margin note · neutrality",
+            title="Perspective · using ALM4Dataverse",
             title_color=colors.HexColor("#4d421a"),
         )
     )
     flowables.append(Spacer(1, 10))
     flowables.append(
         Paragraph(
-            "Each chapter starts with the general explanation and a neutral comparison, so the techniques and trade-offs make "
-            "sense before you pick a tool. Implementation then sits under <b>Implementation by approach</b> in three tabs: "
-            "ALM4Dataverse, a custom Azure DevOps pipeline and a custom GitHub Actions workflow. Those tabs link to the shared "
-            "<b>Standard implementation setup</b> baselines and add only the notes, commands and quirks specific to the topic. "
-            "Power Platform Pipelines, manual delivery and Dataverse Git integration stay in the comparisons as context; they aren't a "
-            "fourth implementation route, and this isn't a Power Platform Pipelines manual.",
+            "Every chapter starts with the general explanation and trade-offs, then sets out <b>Implementation with "
+            "ALM4Dataverse</b> guidance linked to the shared <b>ALM4Dataverse implementation setup</b> baseline, followed by a "
+            "<b>Capability and extension comparison</b> for custom Azure DevOps pipelines and custom GitHub Actions workflows. "
+            "Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. "
+            "Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, "
+            "is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. "
+            "Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and "
+            "licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary "
+            "data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits "
+            "simple single-solution cases, not enterprise delivery. Read the "
+            "<a href=\"https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/\">comparison of approaches</a> "
+            "for the detail.",
             PDF_STYLES["body"],
         )
     )
@@ -1526,7 +1540,7 @@ def _build_pdf(
     output_dir: Path,
     out_path: Path,
     *,
-    stats_text: str = "72 chapters · 25+ diagrams",
+    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     _setup_styles()
     logo = output_dir / "assets" / "images" / "logo.png"
@@ -1674,7 +1688,7 @@ blockquote {
   text-transform: uppercase;
 }
 .admonition p:last-child, .admonition ul:last-child, .admonition ol:last-child { margin-bottom: 0; }
-.fieldbook-footnote {
+.enterprise-alm-footnote {
   margin: 1.4em 0 1.5em;
   padding: 0.6em 0.85em 0.65em;
   border: 1px dashed #b8ae93;
@@ -1684,7 +1698,7 @@ blockquote {
   font-size: 0.88em;
   line-height: 1.5;
 }
-.fieldbook-footnote__label {
+.enterprise-alm-footnote__label {
   margin: 0 0 0.35em;
   color: #5f6776;
   font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
@@ -1693,10 +1707,10 @@ blockquote {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.fieldbook-footnote p { margin: 0.45em 0; }
-.fieldbook-footnote ul, .fieldbook-footnote ol { margin: 0.4em 0 0.45em; }
-.fieldbook-footnote li { margin-bottom: 0.2em; }
-.fieldbook-footnote p:last-child, .fieldbook-footnote ul:last-child { margin-bottom: 0; }
+.enterprise-alm-footnote p { margin: 0.45em 0; }
+.enterprise-alm-footnote ul, .enterprise-alm-footnote ol { margin: 0.4em 0 0.45em; }
+.enterprise-alm-footnote li { margin-bottom: 0.2em; }
+.enterprise-alm-footnote p:last-child, .enterprise-alm-footnote ul:last-child { margin-bottom: 0; }
 table {
   border-collapse: collapse;
   width: 100%;
@@ -1750,7 +1764,7 @@ hr { border: 0; border-top: 2px solid #f0d95a; margin: 1.3em 0; }
   margin: 1em 0;
   font-weight: bold;
 }
-.frontmatter .neutrality-note {
+.frontmatter .perspective-note {
   border: 1px solid #cbb55a;
   border-left: 4px solid #c8513c;
   background: #fff9ed;
@@ -1792,19 +1806,19 @@ def _epub_frontmatter_html(chapter_count: int, stats_text: str) -> str:
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-GB" xml:lang="en-GB">
 <head>
 <title>{html.escape(BOOK_TITLE)}</title>
-<link rel="stylesheet" type="text/css" href="../styles/fieldbook.css"/>
+<link rel="stylesheet" type="text/css" href="../styles/enterprise-alm.css"/>
 </head>
 <body>
 <div class="frontmatter">
-  <p class="kicker">Power Platform Enterprise ALM Bible</p>
+  <p class="kicker">Enterprise ALM for Power Platform · Using ALM4Dataverse</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
-  <p>A practical enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle, from environments and solutions to source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security and operations. Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. This early public preview gives you the trade-offs, the evidence you need and how to pick tools that fit the job.</p>
+  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle, from environments and solutions to source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security and operations, plus adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates. Platform guides cover canvas apps, cloud flows, Copilot Studio agents, Copilot Managed Runtime and Dataverse for Teams. This early public preview gives you the trade-offs, the evidence you need and the tools that fit the job.</p>
   <div class="preview-note">Preview - We're working on it! This book is an early public preview; content, comparisons and examples are still being reviewed and may change.</div>
-  <div class="neutrality-note"><strong>Margin note · neutrality.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a>, but tries to stay <strong>neutral</strong>. I've tried to give every approach a fair hearing — where it fits, where it doesn't — and to treat ALM4Dataverse as one option among several.</div>
-  <p>Each chapter starts with the general explanation and a neutral comparison, so the techniques and trade-offs make sense before you pick a tool. Implementation then sits under <strong>Implementation by approach</strong> in three tabs: ALM4Dataverse, a custom Azure DevOps pipeline and a custom GitHub Actions workflow. Those tabs link to the shared <strong>Standard implementation setup</strong> baselines and add only the notes, commands and quirks specific to the topic. Power Platform Pipelines, manual delivery and Dataverse Git integration stay in the comparisons as context; they aren't a fourth implementation route, and this isn't a Power Platform Pipelines manual.</p>
-  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation tabs, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
-  <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/power-platform-alm</p>
+  <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
+  <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Implementation with ALM4Dataverse</strong> guidance linked to the shared <strong>ALM4Dataverse implementation setup</strong> baseline, followed by a <strong>Capability and extension comparison</strong> for custom Azure DevOps pipelines and custom GitHub Actions workflows. Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
+  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation guidance, comparison sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow the notebook style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p class="edition">Preview edition 1.0 · {BOOK_YEAR} · {chapter_count} chapters · {stats_text.split(' · ', 1)[-1] if ' · ' in stats_text else stats_text}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
 </html>
@@ -1937,7 +1951,7 @@ def _epub_chapter_xhtml(chapter: _Chapter, body_html: str) -> str:
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-GB" xml:lang="en-GB">
 <head>
 <title>{html.escape(chapter.title)}</title>
-<link rel="stylesheet" type="text/css" href="../styles/fieldbook.css"/>
+<link rel="stylesheet" type="text/css" href="../styles/enterprise-alm.css"/>
 </head>
 <body>
 {body_html}
@@ -1951,7 +1965,7 @@ def _build_epub(
     output_dir: Path,
     out_path: Path,
     *,
-    stats_text: str = "72 chapters · 25+ diagrams",
+    stats_text: str = "77 chapters · 25+ diagrams",
 ) -> None:
     from ebooklib import epub
 
@@ -1973,13 +1987,13 @@ def _build_epub(
     book.add_metadata(
         "DC",
         "description",
-        f"{BOOK_SUBTITLE}. Covers the whole lifecycle, with implementation guidance for ALM4Dataverse, "
-        "custom Azure DevOps pipelines and custom GitHub Actions workflows.",
+        f"{BOOK_TITLE}: {BOOK_SUBTITLE}. Covers the whole lifecycle, with Implementation with ALM4Dataverse guidance and "
+        "capability and extension comparisons for custom Azure DevOps pipelines and custom GitHub Actions workflows.",
     )
     book.add_metadata(
         "DC",
         "subject",
-        "Power Platform Enterprise ALM; Dynamics 365; Copilot apps; Dataverse; application lifecycle management; "
+        "Enterprise ALM for Power Platform; Using ALM4Dataverse; Dynamics 365; Copilot apps; Dataverse; application lifecycle management; "
         "ALM4Dataverse; Azure DevOps; GitHub Actions",
     )
 
@@ -1996,7 +2010,7 @@ def _build_epub(
             lang="en-GB",
             content=_epub_chapter_xhtml(ch, body_html),
         )
-        item.add_link(href="../styles/fieldbook.css", rel="stylesheet", type="text/css")
+        item.add_link(href="../styles/enterprise-alm.css", rel="stylesheet", type="text/css")
         book.add_item(item)
         chapter_items.append(item)
 
@@ -2014,8 +2028,8 @@ def _build_epub(
         book.add_item(item)
 
     css_item = epub.EpubItem(
-        uid="fieldbook-css",
-        file_name="styles/fieldbook.css",
+        uid="enterprise-alm-css",
+        file_name="styles/enterprise-alm.css",
         media_type="text/css",
         content=EPUB_CSS.encode("utf-8"),
     )
@@ -2027,7 +2041,7 @@ def _build_epub(
         lang="en-GB",
         content=_epub_frontmatter_html(len(chapters), stats_text),
     )
-    front_item.add_link(href="../styles/fieldbook.css", rel="stylesheet", type="text/css")
+    front_item.add_link(href="../styles/enterprise-alm.css", rel="stylesheet", type="text/css")
     book.add_item(front_item)
 
     book.toc = (
@@ -2041,12 +2055,12 @@ def _build_epub(
     ]
     book.add_item(epub.EpubNcx())
     nav_item = epub.EpubNav()
-    nav_item.add_link(href="styles/fieldbook.css", rel="stylesheet", type="text/css")
+    nav_item.add_link(href="styles/enterprise-alm.css", rel="stylesheet", type="text/css")
     book.add_item(nav_item)
     epub.write_epub(str(out_path), book, {})
 
 
-def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ diagrams") -> bytes:
+def _make_cover_jpeg(output_dir: Path, stats_text: str = "77 chapters · 25+ diagrams") -> bytes:
     from PIL import Image as PILImage, ImageDraw, ImageFont
 
     width, height = 1600, 2400
@@ -2116,7 +2130,7 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
     f_meta = load_font(regular_path, 30)
 
     # Top labels
-    draw.text((margin_x, 150), "POWER PLATFORM ENTERPRISE ALM BIBLE", font=f_top, fill=ink)
+    draw.text((margin_x, 150), "ENTERPRISE ALM FOR POWER PLATFORM", font=f_top, fill=ink)
     right_label = "PREVIEW EDITION 1.0  ·  2026"
     draw.text((width - 130 - text_w(right_label, f_top), 150), right_label, font=f_top, fill=muted)
     draw.line([(margin_x, 210), (width - 130, 210)], fill=ink, width=4)
@@ -2146,15 +2160,17 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
     # Main title with highlighter
     y_title = 930
     draw.rectangle((margin_x - 10, y_title + 132, margin_x + 1190, y_title + 186), fill=yellow + (235,))
-    draw.text((margin_x, y_title), "Power Platform", font=f_title, fill=ink)
-    draw.text((margin_x, y_title + 170), "Enterprise ALM Bible", font=f_title2, fill=ink)
+    draw.text((margin_x, y_title), "Enterprise ALM", font=f_title, fill=ink)
+    draw.text((margin_x, y_title + 170), "for Power Platform", font=f_title2, fill=ink)
 
     # Subtitle
-    y_sub = y_title + 390
-    draw.text((margin_x, y_sub), "Enterprise ALM for Power Platform, Dynamics 365", font=f_sub, fill=ink_soft)
-    draw.text((margin_x, y_sub + 68), "and Copilot apps built on Dataverse", font=f_sub, fill=ink_soft)
-    draw.line([(margin_x, y_sub + 160), (margin_x + 580, y_sub + 160)], fill=yellow, width=14)
-    draw.line([(margin_x, y_sub + 188), (margin_x + 300, y_sub + 188)], fill=red, width=5)
+    y_sub = y_title + 385
+    f_sub_bold = load_font(bold_path, 46)
+    draw.text((margin_x, y_sub), "Using ALM4Dataverse", font=f_sub_bold, fill=ink, stroke_width=1, stroke_fill=ink)
+    draw.text((margin_x, y_sub + 82), "A practical enterprise ALM reference for", font=f_sub, fill=ink_soft)
+    draw.text((margin_x, y_sub + 146), "Power Apps, Dynamics 365 and Copilot apps", font=f_sub, fill=ink_soft)
+    draw.line([(margin_x, y_sub + 230), (margin_x + 580, y_sub + 230)], fill=yellow, width=14)
+    draw.line([(margin_x, y_sub + 258), (margin_x + 300, y_sub + 258)], fill=red, width=5)
 
     # Footer
     draw.text((margin_x, height - 390), BOOK_AUTHOR, font=f_author, fill=ink)
@@ -2164,16 +2180,16 @@ def _make_cover_jpeg(output_dir: Path, stats_text: str = "72 chapters · 25+ dia
         font=f_meta,
         fill=muted,
     )
-    draw.text((margin_x, height - 272), "alm4dataverse.github.io/power-platform-alm", font=f_meta, fill=muted)
+    draw.text((margin_x, height - 272), "alm4dataverse.github.io/enterprise-alm-for-power-platform", font=f_meta, fill=muted)
     right_footer = stats_text
-    draw.text((width - 130 - text_w(right_footer, f_meta), height - 272), right_footer, font=f_meta, fill=muted)
+    draw.text((width - 130 - text_w(right_footer, f_meta), height - 322), right_footer, font=f_meta, fill=muted)
 
     buffer = io.BytesIO()
     img.save(buffer, format="JPEG", quality=92, optimize=True)
     return buffer.getvalue()
 
 
-def build_fieldbook_ebooks(
+def build_enterprise_alm_ebooks(
     *,
     output_dir: Path,
     nav: list[Any],
@@ -2198,7 +2214,7 @@ def build_fieldbook_ebooks(
     _build_pdf(chapters, output_dir, pdf_path, stats_text=stats_text)
     _build_epub(chapters, output_dir, epub_path, stats_text=stats_text)
     print(
-        f"Built Power Platform Enterprise ALM Bible ebooks for {version} ({ref}): "
+        f"Built Enterprise ALM for Power Platform ebooks for {version} ({ref}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
     )
     return [pdf_path, epub_path]
