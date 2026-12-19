@@ -14,9 +14,10 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
         <div class="alm-hero__eyebrow">Desktop tool for Power Platform ToolBox and XrmToolBox</div>
         <h1>ALM4Dataverse Setup and Dashboard</h1>
         <p class="alm-hero__lead">
-          Install ALM4Dataverse Setup and Dashboard in Power Platform ToolBox or XrmToolBox.
-          Run the setup wizard for a Dataverse application repository, review changes before
-          applying them, and open the project dashboard.
+          Install ALM4Dataverse Setup and Dashboard from the XrmToolBox Tool Library, or sideload
+          it in Power Platform ToolBox Desktop while the marketplace listing is waiting for
+          approval. Run the setup wizard for a Dataverse application repository, review changes
+          before applying them, and open the project dashboard.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="guide/">User guide</a>
@@ -36,7 +37,7 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
             <a href="guide/#install">
               <span class="alm-glyph alm-i-download alm-start-card__icon" aria-hidden="true"></span>
               <strong>Install the tool</strong>
-              <span>Use Power Platform ToolBox Desktop or XrmToolBox on Windows.</span>
+              <span>Use XrmToolBox on Windows, or sideload the tool in Power Platform ToolBox Desktop.</span>
             </a>
           </li>
           <li>
@@ -108,14 +109,14 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="guide/#install">
-          <span class="alm-icon-tile alm-i-monitor" aria-hidden="true"></span>
-          <strong>Use Power Platform ToolBox Desktop</strong>
-          <span>Install the tool from the ToolBox marketplace and follow the setup steps.</span>
-        </a>
-        <a class="alm-link-card" href="guide/#install">
           <span class="alm-icon-tile alm-i-window" aria-hidden="true"></span>
           <strong>Use XrmToolBox on Windows</strong>
           <span>Install ALM4Dataverse Setup and Dashboard from the XrmToolBox Tool Library.</span>
+        </a>
+        <a class="alm-link-card" href="power-platform-toolbox-sideload/">
+          <span class="alm-icon-tile alm-i-monitor" aria-hidden="true"></span>
+          <strong>Sideload in Power Platform ToolBox Desktop</strong>
+          <span>Coming soon to the marketplace; sideload it while the listing waits for approval.</span>
         </a>
         <a class="alm-link-card" href="guide/#review-changes-before-applying">
           <span class="alm-icon-tile alm-i-eye" aria-hidden="true"></span>
