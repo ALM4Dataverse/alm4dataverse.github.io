@@ -62,6 +62,13 @@ For each project:
   verification tags.
 - Links between documentation pages stay in the selected version. Source links point to
   the matching release tag.
+- When a visitor opens a floating version (`/stable/` or `/latest/`) from another site,
+  the shared theme shows a version chooser dialog once per tab session for every project
+  except the Enterprise ALM for Power Platform book, with the latest stable release
+  selected by default. It uses `document.referrer` to distinguish external entries from
+  same-site navigation; immutable `/vX.Y.Z/` pages do not prompt. Cross-origin referrer
+  policies can shorten the referrer to the source host, so the dialog cannot reliably
+  infer the source page's release tag.
 - Toolbox pages link to the version of the main project documentation that the toolbox
   targets. ALM4Dataverse ToolBox reads `pptb/setup/pinned-release.json`; PowerShell
   ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
