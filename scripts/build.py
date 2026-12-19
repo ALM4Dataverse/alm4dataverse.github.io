@@ -1306,6 +1306,9 @@ def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
     if "guide.md" in files:
         nav.append({"User guide": "guide.md"})
         used.add("guide.md")
+    if "power-platform-toolbox-sideload.md" in files:
+        nav.append({"Sideload in Power Platform ToolBox": "power-platform-toolbox-sideload.md"})
+        used.add("power-platform-toolbox-sideload.md")
     guides = group(
         "For maintainers",
         pages(
