@@ -26,6 +26,182 @@
     bindNavigationSelects('#alm-project-select, #alm-project-select-mobile');
   }
 
+  var versionPromptStorageKey = 'alm4d-version-prompt-dismissed';
+  var pinnedVersionPath = /(?:^|\/)v\d+\.\d+\.\d+(?:\.\d+)?(?:\/|$)/;
+
+  function getExternalReferrer() {
+    if (!document.referrer) {
+      return null;
+    }
+    try {
+      var referrer = new URL(document.referrer);
+      if (referrer.origin === window.location.origin) {
+        return null;
+      }
+      return referrer.protocol === 'http:' || referrer.protocol === 'https:' ? referrer : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function currentProjectId() {
+    var projectMeta = document.querySelector('meta[name="alm-project"]');
+    return projectMeta ? (projectMeta.getAttribute('content') || '') : '';
+  }
+
+  function versionPromptStorageName() {
+    return versionPromptStorageKey + ':' + currentProjectId();
+  }
+
+  function wasVersionPromptDismissed() {
+    try {
+      return window.sessionStorage.getItem(versionPromptStorageName()) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function markVersionPromptDismissed() {
+    try {
+      window.sessionStorage.setItem(versionPromptStorageName(), '1');
+    } catch (error) {
+      /* Storage can be unavailable in restricted browser contexts. */
+    }
+  }
+
+  function getVersionPromptOptions() {
+    var selects = Array.from(document.querySelectorAll('#alm-version-select, #alm-version-select-mobile'));
+    var source = selects.find(function (select) {
+      return select.options.length > 1;
+    });
+    if (!source) {
+      return null;
+    }
+    var options = Array.from(source.options)
+      .map(function (option) {
+        return { value: option.value, title: option.textContent.trim() };
+      })
+      .filter(function (option) {
+        return option.value;
+      });
+    return options.length > 1 ? { currentValue: source.value, options: options } : null;
+  }
+
+  function appendVersionPromptText(parent, tagName, className, text) {
+    var element = document.createElement(tagName);
+    element.className = className;
+    element.textContent = text;
+    parent.appendChild(element);
+    return element;
+  }
+
+  function initVersionPrompt() {
+    if (currentProjectId() === 'enterprise-alm-for-power-platform' ||
+        pinnedVersionPath.test(window.location.pathname) ||
+        wasVersionPromptDismissed()) {
+      return;
+    }
+    var referrer = getExternalReferrer();
+    var versionData = getVersionPromptOptions();
+    if (!referrer || !versionData || typeof window.HTMLDialogElement === 'undefined') {
+      return;
+    }
+
+    var dialog = document.createElement('dialog');
+    dialog.className = 'alm-version-prompt';
+    dialog.setAttribute('aria-labelledby', 'alm-version-prompt-title');
+    dialog.setAttribute('aria-describedby', 'alm-version-prompt-description');
+
+    var panel = document.createElement('div');
+    panel.className = 'alm-version-prompt__panel';
+    dialog.appendChild(panel);
+
+    var closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'alm-version-prompt__close';
+    closeButton.setAttribute('aria-label', 'Close version chooser');
+    closeButton.textContent = '\u00d7';
+    closeButton.addEventListener('click', function () {
+      dialog.close();
+    });
+    panel.appendChild(closeButton);
+
+    appendVersionPromptText(panel, 'p', 'alm-version-prompt__eyebrow', 'Documentation version');
+    var title = appendVersionPromptText(panel, 'h2', 'alm-version-prompt__title', 'Choose the version you need');
+    title.id = 'alm-version-prompt-title';
+    var description = document.createElement('p');
+    description.id = 'alm-version-prompt-description';
+    description.className = 'alm-version-prompt__description';
+    description.appendChild(document.createTextNode('You arrived from '));
+    var referrerName = document.createElement('strong');
+    referrerName.textContent = referrer.host || referrer.origin;
+    description.appendChild(referrerName);
+    description.appendChild(document.createTextNode(
+      '. Documentation changes between releases; pick the version that matches what you use. You can change this later with the Docs version selector.'
+    ));
+    panel.appendChild(description);
+
+    var optionsList = document.createElement('ul');
+    optionsList.className = 'alm-version-prompt__options';
+    var stableOption = versionData.options.find(function (option) {
+      return /(?:^|\/)stable\/?$/.test(option.value);
+    });
+    var selectedValue = stableOption ? stableOption.value : versionData.currentValue;
+    var selectedLink = null;
+    versionData.options.forEach(function (option) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      var isSelected = option.value === selectedValue;
+      var isCurrent = option.value === versionData.currentValue;
+      link.className = 'alm-version-prompt__option' + (isSelected ? ' alm-version-prompt__option--selected' : '');
+      link.href = option.value;
+      link.textContent = option.title;
+      if (isSelected) {
+        link.setAttribute('aria-current', 'true');
+        selectedLink = link;
+      }
+      link.addEventListener('click', function (event) {
+        markVersionPromptDismissed();
+        if (isCurrent) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      item.appendChild(link);
+      optionsList.appendChild(item);
+    });
+    panel.appendChild(optionsList);
+
+    var actions = document.createElement('div');
+    actions.className = 'alm-version-prompt__actions';
+    var keepButton = document.createElement('button');
+    keepButton.type = 'button';
+    keepButton.className = 'alm-version-prompt__dismiss';
+    keepButton.textContent = 'Continue with this version';
+    keepButton.addEventListener('click', function () {
+      dialog.close();
+    });
+    actions.appendChild(keepButton);
+    panel.appendChild(actions);
+
+    dialog.addEventListener('close', markVersionPromptDismissed);
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    document.body.appendChild(dialog);
+    try {
+      dialog.showModal();
+      if (selectedLink) {
+        selectedLink.focus();
+      }
+    } catch (error) {
+      dialog.remove();
+    }
+  }
+
   function getProfile(compatibility, profileId) {
     if (!compatibility || !Array.isArray(compatibility.profiles)) {
       return null;
@@ -320,6 +496,7 @@
       initProjectClass();
       initProjectSelector();
       initVersionSelector();
+      initVersionPrompt();
       initProfileSelector();
       initSearchShortcut();
       initMermaid();
@@ -328,6 +505,7 @@
     initProjectClass();
     initProjectSelector();
     initVersionSelector();
+    initVersionPrompt();
     initProfileSelector();
     initSearchShortcut();
     initMermaid();

@@ -90,6 +90,11 @@ instructions for the site live here.
   validation checks in step with renames and page removals.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
+- Floating-version entries from another origin show the shared version chooser dialog once per
+  tab session for every project except the Enterprise ALM for Power Platform book, with the
+  latest stable release selected by default; immutable release paths and same-origin
+  navigation do not. Keep referrer handling, dialog styling and documentation in sync when
+  changing entry behavior.
 - Search-engine indexing is limited to each project's current stable documentation (or `/latest/`
   until a project has a stable release). `/latest/` and older release builds must keep
   `noindex, follow`, and the assembled site must publish one root canonical `sitemap.xml`,
