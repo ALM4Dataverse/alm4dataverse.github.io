@@ -40,7 +40,7 @@ instructions for the site live here.
   EXPORT, BUILD and DEPLOY, then naming the guided-setup path, the specific options/values
   to set and `alm-config.psd1` underneath (short; enforced by the source checker),
   followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
-  (brief, provider-specific, YAML snippets where relevant, key points only where the
+  (brief, platform-specific, YAML snippets where relevant, key points only where the
   platform makes automation unrealistic), then references and related reading. There are
   no capability comparison sections; route comparison lives in the
   approach-comparison chapter's general explanation. Section landings (`foundations.md`, `delivery-pipeline.md`,
@@ -79,9 +79,11 @@ instructions for the site live here.
   turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, configuration-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
-  configuration guidance "Configuring in ALM4Dataverse" and the provider section
+  configuration guidance "Configuring in ALM4Dataverse" and the own-pipelines section
   "Implementing this in your own Azure DevOps or GitHub pipelines". Route comparison
   lives in the approach-comparison chapter; do not use tab terminology in reader-facing prose.
+  Never use the words "provider" or "caller" in guide prose: name Azure DevOps or GitHub,
+  the platform, or generated workflow and pipeline files as appropriate.
   The landing page's perspective note explains that the guide is written by the author of
   ALM4Dataverse and uses it as the primary route; do not restore a neutrality claim that
   contradicts the guide's stated perspective.

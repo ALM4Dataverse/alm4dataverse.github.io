@@ -89,7 +89,7 @@ organised into six sections: Foundations, Delivery lifecycle, Components and pla
 Adjacent technologies, Operations and security, and Reference. Every chapter has
 `## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
 documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
-for custom provider pipelines. Section landings explain each section's intent and
+for custom Azure DevOps and GitHub pipelines. Section landings explain each section's intent and
 reading order; reference pages are lookup material (consolidated anti-patterns, the tools
 catalogue and the glossary). The guide also covers Fabric and Power BI, Azure infrastructure,
 SharePoint templates and scaling across many repositories. Power Platform Pipelines and

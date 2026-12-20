@@ -90,7 +90,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div class="book-part__num">01</div>
           <div>
             <h3><a href="foundations/">Foundations</a></h3>
-            <p>Decisions to make before configuring tooling: principles and ownership, environments, solutions and branching, source control and reviews, provider choice, why ALM4Dataverse and how alternatives compare, and scaling across repositories.</p>
+            <p>Decisions to make before configuring tooling: principles and ownership, environments, solutions and branching, source control and reviews, Azure DevOps or GitHub choice, why ALM4Dataverse and how alternatives compare, and scaling across repositories.</p>
             <p class="book-part__links"><a href="principles/">Principles</a><a href="assessing-an-existing-process/">Assess your process</a><a href="environment-topology/">Environments</a><a href="solutions-and-branching/">Solutions and branching</a><a href="branching-and-promotion-models/">Branching models</a><a href="choosing-azure-devops-or-github/">Choose Azure DevOps or GitHub</a><a href="approach-comparison/">Why ALM4Dataverse</a></p>
           </div>
         </article>
