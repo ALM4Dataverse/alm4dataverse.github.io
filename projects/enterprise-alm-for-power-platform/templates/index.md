@@ -3,7 +3,7 @@ hide:
   - navigation
   - toc
   - path
-title: Enterprise ALM for Power Platform
+title: Enterprise ALM for Power Platform Guide
 description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practical enterprise application lifecycle management reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse."
 ---
 

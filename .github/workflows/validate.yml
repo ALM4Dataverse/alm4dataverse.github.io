@@ -332,7 +332,7 @@ jobs:
           guide = (site / "enterprise-alm-for-power-platform" / "latest" / "index.html").read_text(encoding="utf-8")
           assert "brand-enterprise-alm.css" in guide
           assert "social-card.png" in guide
-          assert "<title>Enterprise ALM for Power Platform - Using ALM4Dataverse</title>" in guide
+          assert "<title>Enterprise ALM for Power Platform Guide - Using ALM4Dataverse</title>" in guide
           assert "custom GitHub Actions workflow" in guide
           assert "Using ALM4Dataverse" in guide
           assert 'href="overview/"' in guide
@@ -365,19 +365,26 @@ jobs:
           namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           locations = [item.text for item in sitemap.findall("s:url/s:loc", namespace)]
           assert locations and all(location.startswith("https://alm4dataverse.github.io/") for location in locations)
-          root_redirect = (site / "index.html").read_text(encoding="utf-8")
-          assert 'class="alm-redirect"' in root_redirect
-          assert 'class="alm-redirect alm-redirect--notebook"' not in root_redirect
-          assert '<meta name="robots" content="noindex, follow">' in root_redirect
+          root_page = (site / "index.html").read_text(encoding="utf-8")
+          assert 'class="alm-root-projects"' in root_page
+          assert "Ship Dataverse software with" in root_page
+          assert "Enterprise ALM for Power Platform Guide" in root_page
+          assert "Dataverse PowerShell ToolBox" in root_page
+          assert "Fake4Dataverse" in root_page
+          assert 'class="alm-redirect' not in root_page
+          assert '<meta name="robots" content="noindex, follow">' not in root_page
+          assert "https://alm4dataverse.github.io/" in locations
           for project in projects:
-              project_root = site if project == "alm4dataverse" else site / project
+              if project == "alm4dataverse":
+                  continue  # root "/" is the organisation landing page, not a redirect
+              project_root = site / project
               project_redirect = (project_root / "index.html").read_text(encoding="utf-8")
               assert 'class="alm-redirect' in project_redirect, f"unstyled redirect in {project}"
               if project == "enterprise-alm-for-power-platform":
                   assert 'class="alm-redirect alm-redirect--notebook"' in project_redirect
               else:
                   assert 'class="alm-redirect alm-redirect--notebook"' not in project_redirect
-          assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/', root_redirect)
+          assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/">', root_page)
           alias_redirect = (site / "powershell-toolbox" / "stable" / "index.html").read_text(encoding="utf-8")
           assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/powershell-toolbox/latest/"', alias_redirect)
           legacy_root = (site / "power-platform-alm" / "index.html").read_text(encoding="utf-8")
