@@ -38,12 +38,14 @@ instructions for the site live here.
   Every chapter has `## Implementation with ALM4Dataverse` containing the
   `how-alm4dataverse-approaches-this` anchor, naming the guided-setup path, the specific
   options/values to set and `alm-config.psd1` underneath (short; enforced by the source
-  checker), followed directly by references and related reading. There are no capability
-  comparison sections; route comparison lives in the approach-comparison chapter's
-  general explanation. Section landings (`foundations.md`, `delivery-pipeline.md`,
+  checker), followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
+  (brief, provider-specific, YAML snippets where relevant, key points only where the
+  platform makes automation unrealistic), then references and related reading. There are
+  no capability comparison sections; route comparison lives in the
+  approach-comparison chapter's general explanation. Section landings (`foundations.md`, `delivery-pipeline.md`,
   `components-and-platforms.md`, `adjacent-technologies.md`, `operations.md`,
   `reference.md`) and reference pages (`anti-patterns.md`, `tools-and-building-blocks.md`,
-  `glossary.md`) are exempt from the chapter implementation-section contract and should
+  `glossary.md`) are exempt from the chapter implementation/own-pipelines contract and should
   stay focused on orientation, signposting, lookup or catalogue material. Keep the six
   sections' intents distinct: Foundations (decisions before tooling), Delivery lifecycle
   (the ALM4Dataverse pipeline stages), Components and platforms (component/platform
