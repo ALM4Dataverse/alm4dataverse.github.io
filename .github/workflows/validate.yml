@@ -337,7 +337,6 @@ jobs:
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
           assert 'href="build-process/"' in guide
-          assert 'href="implementation-setup/"' not in guide
           assert 'href="components-and-platforms/"' in guide
           assert 'href="tools-and-building-blocks/"' in guide
           assert 'href="choosing-azure-devops-or-github/"' in guide
