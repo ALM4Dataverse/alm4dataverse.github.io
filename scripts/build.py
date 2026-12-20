@@ -84,6 +84,7 @@ PROJECT_ORDER = [
     "alm4dataverse-toolbox",
     "powershell-toolbox",
     "dataverse-analyzers",
+    "fake4dataverse",
 ]
 PROJECTS: dict[str, dict[str, Any]] = {
     "alm4dataverse": {
@@ -216,6 +217,21 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "favicon_path": "logo.svg",
         "seo_title": "Dataverse.Analyzers documentation - Roslyn analyzers for Microsoft Dataverse",
         "seo_description": "Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activities and .NET applications using ServiceClient.",
+        "seo_operating_system": "Windows, Linux, macOS",
+    },
+    "fake4dataverse": {
+        "id": "fake4dataverse",
+        "site_name": "Fake4Dataverse",
+        "switcher_title": "Fake4Dataverse",
+        "prefix": "fake4dataverse",
+        "repository": "ALM4Dataverse/Fake4Dataverse",
+        "docs_path": "docs",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "logo.png",
+        "favicon_path": "logo.svg",
+        "seo_title": "Fake4Dataverse documentation - Fake IOrganizationService for Dataverse tests",
+        "seo_description": "An in-memory fake IOrganizationService for unit testing Dataverse and Dynamics 365 applications without a live connection.",
         "seo_operating_system": "Windows, Linux, macOS",
     },
 }
@@ -1431,6 +1447,49 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+def build_fake4dataverse_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    guides = group(
+        "Guides",
+        pages(
+            "guides/getting-started.md",
+            "guides/querying.md",
+            "guides/pipeline-plugin-testing.md",
+            "guides/metadata-validation.md",
+            "guides/security-access-control.md",
+            "guides/calculated-rollup-fields.md",
+            "guides/currency-exchange-rates.md",
+            "guides/binary-file-operations.md",
+            "guides/solution-aware-entities.md",
+            "guides/concurrency-transactions.md",
+            "guides/assertion-adapters.md",
+            "guides/performance-indexing.md",
+            "guides/cookbook.md",
+            "guides/migration-from-fakexrmeasy.md",
+        ),
+    )
+    if guides:
+        nav.append(guides)
+    reference = group(
+        "Reference",
+        pages(
+            "reference/configuration.md",
+            "reference/api-reference.md",
+            "reference/condition-operators.md",
+            "reference/request-handlers.md",
+            "reference/comparison.md",
+            "reference/performance.md",
+        ),
+    )
+    if reference:
+        nav.append(reference)
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
+    return nav
+
+
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1944,6 +2003,7 @@ def build_site(args: argparse.Namespace) -> None:
             "alm4dataverse-toolbox": build_alm4dataverse_toolbox_nav,
             "powershell-toolbox": build_powershell_toolbox_nav,
             "dataverse-analyzers": build_dataverse_analyzers_nav,
+            "fake4dataverse": build_fake4dataverse_nav,
         }
         nav = nav_builders[project_id](staged_docs)
         version_manifest = read_version_manifest(args.versions_file or None)
