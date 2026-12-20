@@ -36,6 +36,7 @@ LEGACY_PAGE_REDIRECTS = {
         "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
         "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
         "quick-answers": "overview",
+        "implementation-setup": "overview",
         "choose-a-route": "overview",
         "core-principles": "principles",
         "environments-and-solutions": "environment-topology",
@@ -783,6 +784,10 @@ def page_banner_html(capabilities_for_page: list[str], compatibility: dict[str, 
     highest_first = max((item.get("firstSupported") or "" for item in non_core), key=lambda value: parse_version(value))
     labels = [display_label(str(item["label"])) for item in non_core]
     first_versions = sorted({str(item.get("firstSupported")) for item in non_core if item.get("firstSupported")})
+    if not first_versions:
+        # Capabilities that only exist in a floating profile have no fixed first
+        # release to name yet; skip the banner instead of failing the build.
+        return ""
     profiles = compatibility.get("profiles", [])
     pinned = [profile for profile in profiles if not profile.get("floating")]
     if len(non_core) == 1:
@@ -1235,8 +1240,10 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
         "Foundations",
         chapter("Foundations overview", "foundations.md"),
         chapter("Principles, ownership and assessment", "principles.md"),
+        chapter("Assessing an existing process", "assessing-an-existing-process.md"),
         chapter("Environments, roles and topology", "environment-topology.md"),
         chapter("Designing solutions and branching models", "solutions-and-branching.md"),
+        chapter("Branching and promotion models", "branching-and-promotion-models.md"),
         chapter("Source control and repository structure", "repository-structure.md"),
         chapter("Branches, reviews and repository hygiene", "branches-and-reviews.md"),
         chapter("Choosing Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
@@ -1249,7 +1256,6 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery lifecycle",
         chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
-        chapter("ALM4Dataverse implementation setup", "implementation-setup.md"),
         group(
             "Build once",
             chapter("Building releases reproducibly", "build-process.md"),
@@ -1267,13 +1273,17 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
             "Data, configuration and hooks",
             chapter("Data, configuration and hooks in a release", "data-assets-hooks.md"),
             chapter("Data movement, migration and reconciliation", "data-migration-and-reconciliation.md"),
+            chapter("Migration rehearsal, cutover and reconciliation", "migration-rehearsal-and-reconciliation.md"),
             chapter("Deployment hooks and scripts", "artifacts/deployment-hooks-scripts.md"),
         ),
         group(
             "Quality, release and recovery",
             chapter("Testing and validation", "testing-validation.md"),
+            chapter("Unit testing, test doubles and static analysis", "unit-testing-and-static-analysis.md"),
+            chapter("Test data, validation environments and quality gates", "test-data-and-quality-gates.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
             chapter("Release cadence and feature flags", "release-cadence-and-feature-flags.md"),
+            chapter("Feature flags in Power Platform ALM", "feature-flags.md"),
             chapter("Recovery", "recovery.md"),
         ),
     )
@@ -1296,7 +1306,10 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
             "Apps and agents",
             chapter("Power Apps canvas apps", "power-apps-canvas.md"),
             chapter("Power Automate cloud flows", "power-automate-cloud-flows.md"),
+            chapter("Power Platform dataflows", "power-platform-dataflows.md"),
             chapter("Copilot Studio agents and harness", "copilot-studio-agents.md"),
+            chapter("Copilot Studio harnesses and model lifecycle", "copilot-studio-harnesses.md"),
+            chapter("Copilot Studio environments and source control", "copilot-studio-environments-and-source-control.md"),
             chapter("Copilot Managed Runtime apps", "copilot-managed-runtime.md"),
         ),
     )
@@ -1530,6 +1543,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "concepts/application-repository.md",
                 "concepts/glossary.md",
                 "concepts/responsibilities.md",
+                "concepts/versioning-and-pinning.md",
             ),
         ),
     )
@@ -1545,10 +1559,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/automated-setup.md",
                 "setup/console-setup.md",
                 "setup/alternative-launch-options.md",
-                "setup/launcher-integration.md",
                 "setup/apply-committed-config.md",
                 "setup/shared-repository-updates.md",
-                "setup/platform-pricing-and-limits.md",
             ),
         ),
         group(
@@ -1575,6 +1587,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/data-configuration.md",
                 "setup/d365-apps.md",
                 "setup/classic-power-pages.md",
+                "setup/cmr.md",
+                "setup/fabric.md",
                 "setup/sharepoint-pnp.md",
             ),
         ),
@@ -1584,7 +1598,10 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/assets-and-hooks.md",
                 "setup/infrastructure-modules.md",
                 "setup/dataverse-runtime-values.md",
+                "setup/environment-value-sources.md",
                 "setup/configuration-settings.md",
+                "setup/deployment-assurance.md",
+                "setup/playwright-tests.md",
                 "setup/security-assignments.md",
                 "setup/runtime-dependencies.md",
                 "setup/build-export-tuning.md",
@@ -1602,6 +1619,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/exporting-changes.md",
                 "usage/building-releases.md",
                 "usage/deploying.md",
+                "usage/environment-analysis.md",
                 "usage/importing-changes.md",
                 "usage/branching-strategies.md",
             ),
@@ -1612,9 +1630,15 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/adding-dataverse-components.md",
                 "usage/adding-azure-resources.md",
                 "usage/versioning-configuration-data.md",
+                "usage/environment-value-sources.md",
                 "usage/writing-hooks.md",
+                "usage/adding-ui-tests.md",
+                "usage/deployment-assurance.md",
                 "usage/managed-identities.md",
                 "usage/security-assignments.md",
+                "usage/copilot-managed-runtime-apps.md",
+                "usage/powerbi-fabric.md",
+                "usage/sharepoint-pnp-templates.md",
                 "setup/project-dashboard.md",
             ),
         ),
@@ -1650,14 +1674,17 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/environment.md",
                 "cli/identity.md",
                 "cli/value.md",
+                "cli/value-source.md",
                 "cli/solution.md",
                 "cli/solution-check.md",
                 "cli/d365-app.md",
                 "cli/classic-pages.md",
+                "cli/cmr.md",
                 "cli/data.md",
                 "cli/asset.md",
                 "cli/hook.md",
                 "cli/sharepoint.md",
+                "cli/fabric.md",
                 "cli/infrastructure-module.md",
                 "cli/setting.md",
                 "cli/runner.md",
@@ -1665,6 +1692,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/runtime.md",
                 "cli/deployment.md",
                 "cli/config.md",
+                "cli/assurance.md",
+                "cli/workaround.md",
             ),
         ),
         group("Lifecycle", pages("cli/change-set.md", "cli/plan.md", "cli/apply.md", "cli/result.md")),
@@ -1675,6 +1704,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/export.md",
                 "cli/build.md",
                 "cli/compare.md",
+                "cli/playwright.md",
                 "cli/deploy.md",
                 "cli/run.md",
                 "cli/approval.md",
@@ -1694,6 +1724,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             "config/azdo-environment-service-connection.md",
             "config/azdo-environment-variable-group.md",
             "config/example-hooks/data-import-export.md",
+            "config/example-hooks/deployment-smoke-test.md",
+            "setup/platform-pricing-and-limits.md",
         ),
     )
     if reference:
@@ -1710,6 +1742,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "development/powershell.md",
                 "development/setup-e2e.md",
                 "development/platform-cli-plan.md",
+                "development/powerbi-fabric-integration-plan.md",
+                "setup/launcher-integration.md",
             ),
         ),
     )
@@ -1717,6 +1751,11 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         nav.append(maintainers)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
+        print(
+            f"WARNING: {len(leftovers)} ALM4Dataverse documentation page(s) are not listed in "
+            f"navigation and will appear under 'More': {', '.join(leftovers)}",
+            file=sys.stderr,
+        )
         nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
     return nav
 
