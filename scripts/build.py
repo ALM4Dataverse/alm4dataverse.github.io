@@ -104,8 +104,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "enterprise-alm-for-power-platform": {
         "id": "enterprise-alm-for-power-platform",
-        "site_name": "Enterprise ALM for Power Platform",
-        "switcher_title": "Enterprise ALM",
+        "site_name": "Enterprise ALM for Power Platform Guide",
+        "switcher_title": "Enterprise ALM for Power Platform Guide",
         "prefix": "enterprise-alm-for-power-platform",
         "repository": "ALM4Dataverse/Enterprise-ALM-for-Power-Platform",
         "docs_path": "docs",
@@ -117,7 +117,7 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "brand_css": "assets/stylesheets/brand-enterprise-alm.css",
         "version_selector": False,
         "stable_version_limit": 1,
-        "seo_title": "Enterprise ALM for Power Platform - Using ALM4Dataverse",
+        "seo_title": "Enterprise ALM for Power Platform Guide - Using ALM4Dataverse",
         "seo_description": "Enterprise ALM for Power Platform: Using ALM4Dataverse. Principles, environments, builds, delivery, testing, recovery and ALM4Dataverse implementation guidance.",
         "seo_operating_system": "Web",
     },
@@ -157,8 +157,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "azdo-extensions": {
         "id": "azdo-extensions",
-        "site_name": "Azure DevOps Extensions",
-        "switcher_title": "Azure DevOps Extensions",
+        "site_name": "ALM4Dataverse Azure DevOps Extensions",
+        "switcher_title": "ALM4Dataverse Azure DevOps Extensions",
         "prefix": "azdo-extensions",
         "repository": "alm4dataverse/ALM4Dataverse-AzDOExtensions",
         "docs_path": "",
@@ -190,8 +190,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
     },
     "powershell-toolbox": {
         "id": "powershell-toolbox",
-        "site_name": "Dataverse PowerShell ToolBox Plugins",
-        "switcher_title": "PowerShell ToolBox",
+        "site_name": "Dataverse PowerShell ToolBox",
+        "switcher_title": "Dataverse PowerShell ToolBox",
         "prefix": "powershell-toolbox",
         "repository": "alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins",
         "docs_path": "docs",
@@ -200,7 +200,7 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "tag_pattern": r"^v\d+\.\d+\.\d+$",
         "has_compatibility": False,
         "logo_path": "pptb/powershell-workspace/public/icon/module.svg",
-        "seo_title": "Dataverse PowerShell ToolBox Plugins",
+        "seo_title": "Dataverse PowerShell ToolBox documentation - Script Dataverse in ToolBox",
         "seo_description": "Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox or XrmToolBox on Windows.",
         "seo_operating_system": "Windows",
     },
@@ -2374,9 +2374,199 @@ def not_found_html(site_url: str) -> str:
     )
 
 
+HOME_GUIDE_ID = "enterprise-alm-for-power-platform"
+HOME_PROJECT_COPY: dict[str, dict[str, str]] = {
+    "alm4dataverse": {
+        "title": "ALM4Dataverse",
+        "icon": "alm-i-branch",
+        "description": "Releases for Dataverse apps: export maker changes to Git, build one numbered package, promote it to test and production with approvals — on GitHub Actions or Azure DevOps.",
+    },
+    "powershell": {
+        "title": "Dataverse PowerShell",
+        "icon": "alm-i-terminal",
+        "description": "Connect to Dataverse from PowerShell to query and update records, manage solutions and metadata, and automate those tasks in scripts and pipelines.",
+    },
+    "migration4dataverse": {
+        "title": "Migration4Dataverse",
+        "icon": "alm-i-transfer",
+        "badge": "Early preview",
+        "description": "Move data into Dataverse from SQL, files or cloud storage, described in a readable .m4d file — repeatable, batched runs with failed-row recovery.",
+    },
+    "azdo-extensions": {
+        "title": "ALM4Dataverse Azure DevOps Extensions",
+        "icon": "alm-i-cloud",
+        "description": "Lets Azure DevOps pipelines sign in to Power Platform environments with workload identity or managed identity — and hands the connection details to later tasks. No client secrets.",
+    },
+    "alm4dataverse-toolbox": {
+        "title": "ALM4Dataverse ToolBox",
+        "icon": "alm-i-window",
+        "description": "Inside Power Platform ToolBox or XrmToolBox: run the setup wizard for an app repository — previewing every change first — then open its dashboard to approve and track deployments.",
+    },
+    "powershell-toolbox": {
+        "title": "Dataverse PowerShell ToolBox",
+        "icon": "alm-i-code",
+        "description": "Inside ToolBox: write and run Dataverse PowerShell scripts — ad-hoc queries, data fixes and automation — against the environment ToolBox is connected to, with completion and help built in.",
+    },
+    "dataverse-analyzers": {
+        "title": "ALM4Dataverse.DataverseAnalyzers",
+        "icon": "alm-i-shield-check",
+        "description": "Build-time analysis of plug-in, workflow and ServiceClient code — all-column queries, undisposed clients, hard-coded secrets and URLs — flagged in your IDE and CI before review.",
+    },
+    "fake4dataverse": {
+        "title": "Fake4Dataverse",
+        "icon": "alm-i-grid",
+        "description": "Unit-test .NET code against a fake Dataverse held in memory: plug-in pipeline steps, QueryExpression and FetchXML queries, security roles — fast, offline, no live tenant.",
+    },
+}
+
+
+def _home_project_href(output_dir: Path, prefix: str) -> str:
+    prefix_dir = output_dir / prefix if prefix else output_dir
+    base = f"./{prefix}/" if prefix else "./"
+    if (prefix_dir / "stable").exists():
+        return f"{base}stable/"
+    if (prefix_dir / "latest").exists():
+        return f"{base}latest/"
+    return base
+
+
+def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -> str:
+    canonical = site_page_url(site_url, "")
+    description = (
+        "Open-source tools for Microsoft Dataverse: source-controlled ALM, automation "
+        "and testing for Power Platform and Dynamics 365."
+    )
+    title = "ALM4Dataverse documentation"
+    items: list[str] = []
+    for project_id in PROJECT_ORDER:
+        if project_id == HOME_GUIDE_ID or project_id not in manifests:
+            continue
+        copy = HOME_PROJECT_COPY.get(project_id)
+        if not copy:
+            continue
+        prefix = str(PROJECTS[project_id]["prefix"])
+        prefix_dir = output_dir / prefix if prefix else output_dir
+        if not prefix_dir.exists():
+            continue
+        badge = (
+            f' <span class="alm-root-badge">{html.escape(copy["badge"])}</span>'
+            if copy.get("badge")
+            else ""
+        )
+        href = html.escape(_home_project_href(output_dir, prefix), quote=True)
+        items.append(
+            f'      <a class="alm-root-proj" href="{href}">\n'
+            f'        <span class="alm-icon-tile {html.escape(copy["icon"], quote=True)}" aria-hidden="true"></span>\n'
+            f'        <span class="alm-root-proj__text"><strong>{html.escape(copy["title"])}{badge}</strong>'
+            f'<small>{html.escape(copy["description"])}</small></span>\n'
+            f'        <span class="alm-root-proj__arr" aria-hidden="true">&rarr;</span>\n'
+            f"      </a>"
+        )
+    guide_cta = ""
+    if HOME_GUIDE_ID in manifests:
+        guide_prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
+        guide_dir = output_dir / guide_prefix
+        if guide_dir.exists():
+            guide_href = html.escape(_home_project_href(output_dir, guide_prefix), quote=True)
+            guide_cta = (
+                f'    <a class="alm-root-btn alm-root-btn--primary alm-root-guide-cta" href="{guide_href}">'
+                f'Enterprise ALM for Power Platform Guide <span aria-hidden="true">&rarr;</span></a>\n'
+            )
+    structured_data = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://alm4dataverse.github.io/#website",
+                    "name": "ALM4Dataverse documentation",
+                    "url": canonical,
+                    "description": description,
+                    "inLanguage": "en",
+                    "publisher": {"@id": "https://alm4dataverse.github.io/#organization"},
+                },
+                {
+                    "@type": "Organization",
+                    "@id": "https://alm4dataverse.github.io/#organization",
+                    "name": "ALM4Dataverse",
+                    "url": canonical,
+                },
+            ],
+        },
+        indent=2,
+    )
+    items_html = "\n".join(items)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description, quote=True)}">
+<link rel="canonical" href="{html.escape(canonical, quote=True)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALM4Dataverse">
+<meta property="og:title" content="{html.escape(title, quote=True)}">
+<meta property="og:description" content="{html.escape(description, quote=True)}">
+<meta property="og:url" content="{html.escape(canonical, quote=True)}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{html.escape(title, quote=True)}">
+<meta name="twitter:description" content="{html.escape(description, quote=True)}">
+<link rel="icon" href="./assets/images/alm4dataverse-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/stylesheets/brand.css">
+<script type="application/ld+json">
+{structured_data}
+</script>
+</head>
+<body class="alm-root-page">
+<header class="alm-root-header">
+  <div class="alm-root-wrap">
+    <a class="alm-root-brand" href="./"><img src="./assets/images/alm4dataverse-mark.svg" alt="" width="57" height="30">ALM4Dataverse</a>
+  </div>
+</header>
+<main class="alm-root-hero">
+  <div class="alm-root-wrap">
+    <div class="alm-root-hero-top">
+      <div class="alm-root-hero-copy">
+        <span class="alm-root-eyebrow"><span aria-hidden="true"></span>Open-source tools for Microsoft Dataverse</span>
+        <h1>Ship Dataverse software with <span class="alm-root-accent">confidence</span>.</h1>
+        <p class="alm-root-lead">Source-controlled ALM, automation and testing tools for Power Platform and Dynamics 365 — from development to production.</p>
+      </div>
+{guide_cta}    </div>
+    <section class="alm-root-projects" aria-label="Project documentation">
+      <h2>Projects</h2>
+      <p class="alm-root-projects__sub">Every section has its own documentation.</p>
+      <div class="alm-root-projgrid">
+{items_html}
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="alm-root-footer">
+  <div class="alm-root-wrap">ALM4Dataverse — open-source tools for Microsoft Dataverse.</div>
+</footer>
+</body>
+</html>
+"""
+
+
+def write_home_page(output_dir: Path, manifests: dict[str, Any], site_url: str) -> None:
+    styles_dir = output_dir / "assets" / "stylesheets"
+    images_dir = output_dir / "assets" / "images"
+    styles_dir.mkdir(parents=True, exist_ok=True)
+    images_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(SITE_ROOT / "theme" / "assets" / "stylesheets" / "brand.css", styles_dir / "brand.css")
+    mark = SITE_ROOT / "theme" / "assets" / "images" / "alm4dataverse-mark.svg"
+    if mark.exists():
+        shutil.copy2(mark, images_dir / "alm4dataverse-mark.svg")
+    (output_dir / "index.html").write_text(
+        home_page_html(output_dir, manifests, site_url), encoding="utf-8", newline="\n"
+    )
+
+
 def write_root_seo_files(output_dir: Path, manifests: dict[str, Any], site_url: str) -> int:
     base = site_url.rstrip("/") + "/"
-    urls: list[str] = []
+    urls: list[str] = [base]
     for project_id in PROJECT_ORDER:
         manifest = manifests.get(project_id)
         if not manifest:
@@ -2479,12 +2669,7 @@ def assemble_site(args: argparse.Namespace) -> None:
     write_json(output_dir / "versions.json", {"projects": project_versions})
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
-    default_version = "stable" if (output_dir / "stable").exists() else copied[0]
-    root_redirect = redirect_html(
-        f"./{default_version}/",
-        site_page_url(site_url, default_version),
-    )
-    (output_dir / "index.html").write_text(root_redirect, encoding="utf-8", newline="\n")
+    write_home_page(output_dir, manifests, site_url)
 
     unversioned = 0
     for project_id in PROJECT_ORDER:
@@ -2628,7 +2813,7 @@ def assemble_site(args: argparse.Namespace) -> None:
     sitemap_urls = write_root_seo_files(output_dir, manifests, site_url)
     print(
         f"Assembled {len(copied)} documentation versions into {output_dir} "
-        f"(default redirect: {default_version}, {unversioned} unversioned fallback pages, "
+        f"(root landing page, {unversioned} unversioned fallback pages, "
         f"{stable_aliases} stable fallback aliases, {sitemap_urls} canonical sitemap URLs)."
     )
 

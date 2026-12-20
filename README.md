@@ -9,12 +9,12 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | Project | Source repository | Published path |
 | --- | --- | --- |
 | ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
-| Enterprise ALM for Power Platform | [ALM4Dataverse/Enterprise-ALM-for-Power-Platform](https://github.com/ALM4Dataverse/Enterprise-ALM-for-Power-Platform) | `/enterprise-alm-for-power-platform/` |
+| Enterprise ALM for Power Platform Guide | [ALM4Dataverse/Enterprise-ALM-for-Power-Platform](https://github.com/ALM4Dataverse/Enterprise-ALM-for-Power-Platform) | `/enterprise-alm-for-power-platform/` |
 | Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
 | Migration4Dataverse | [alm4dataverse/Migration4Dataverse](https://github.com/alm4dataverse/Migration4Dataverse) | `/migration4dataverse/` |
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
 | ALM4Dataverse ToolBox plugins | [alm4dataverse/ALM4Dataverse-ToolboxPlugins](https://github.com/alm4dataverse/ALM4Dataverse-ToolboxPlugins) | `/alm4dataverse-toolbox/` |
-| PowerShell ToolBox plugins | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins) | `/powershell-toolbox/` |
+| Dataverse PowerShell ToolBox | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins) | `/powershell-toolbox/` |
 | ALM4Dataverse.DataverseAnalyzers | [ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers](https://github.com/ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers) | `/dataverse-analyzers/` |
 | Fake4Dataverse | [ALM4Dataverse/Fake4Dataverse](https://github.com/ALM4Dataverse/Fake4Dataverse) | `/fake4dataverse/` |
 
@@ -43,8 +43,10 @@ For each project:
   `/stable/` to `/latest/`.
 - `/latest/` is the `main` documentation preview.
 - `/vX.Y.Z/` is an immutable release path for recent tags.
-- `/` for ALM4Dataverse (and `/powershell/` for the module) redirects to that project's
-  `/stable/` path.
+- `/` is the organisation landing page generated during assembly: a short title, a
+  call to action for the Enterprise ALM for Power Platform Guide, and links to every
+  project section. ALM4Dataverse documentation itself starts at `/stable/`; each
+  project root such as `/powershell/` redirects to that project's `/stable/` path.
 - Unversioned documentation URLs redirect to the matching `/stable/` page. Retired project
   prefixes (`/power-platform-alm/`) redirect to the equivalent
   `/enterprise-alm-for-power-platform/` stable, latest or unversioned page, including old

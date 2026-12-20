@@ -76,6 +76,11 @@ instructions for the site live here.
 
 ## Publishing and versioning
 
+- `/` is the organisation landing page generated during assembly (`home_page_html` in
+  `scripts/build.py`) from `PROJECT_ORDER`/`HOME_PROJECT_COPY`, using the generic mark in
+  `theme/assets/images/alm4dataverse-mark.svg`. Keep its project titles in step with the
+  `PROJECTS` table (for example **Dataverse PowerShell ToolBox** and **Enterprise ALM for
+  Power Platform Guide** in the switcher, cards and page titles).
 - `/stable/` is the latest stable release; `/latest/` is the `main` preview; `/vX.Y.Z/` is an
   immutable release path. Projects without a stable release redirect `/stable/` to `/latest/`.
   Enterprise ALM for Power Platform publishes only the latest stable tag and `main`, hides
