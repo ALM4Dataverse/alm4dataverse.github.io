@@ -18,7 +18,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
         <h1><span>Enterprise ALM</span><span>for Power Platform</span></h1>
         <p class="book-subtitle">Using ALM4Dataverse</p>
         <p class="book-lead">
-          This book is about getting Power Platform applications into production safely
+          This guide is about getting Power Platform applications into production safely
           and keeping them there. It covers the choices and controls that matter for
           Power Apps, Dynamics 365 and Copilot apps on Dataverse: where code lives, how
           releases are built and tested, how environments and data are handled, and how
@@ -27,7 +27,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           shows how custom Azure DevOps pipelines and GitHub Actions workflows compare.
         </p>
         <div class="book-actions">
-          <a class="book-btn book-btn--primary" href="overview/">Read the book <span aria-hidden="true">→</span></a>
+          <a class="book-btn book-btn--primary" href="overview/">Read the guide <span aria-hidden="true">→</span></a>
           <a class="book-btn book-btn--quiet" href="approach-comparison/">Why ALM4Dataverse</a>
         </div>
       </div>
@@ -86,7 +86,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
 
     <section class="book-section">
       <div class="book-section__head">
-        <span class="book-eyebrow">The book</span>
+        <span class="book-eyebrow">The guide</span>
         <h2>Six sections, one lifecycle</h2>
       </div>
       <div class="book-parts">
@@ -103,7 +103,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
             <p>The ALM4Dataverse path from implementation setup through reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
-            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
+            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
           </div>
         </article>
         <article class="book-part">
@@ -145,7 +145,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       <div>
         <span class="book-eyebrow">Download</span>
         <h2>Read offline</h2>
-        <p>The PDF keeps the typeset book layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter implementation guidance, capability and extension comparisons, diagrams and references.</p>
+        <p>The PDF keeps the typeset guide layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter implementation guidance, capability and extension comparisons, diagrams and references.</p>
       </div>
       <div class="book-actions">
         <a class="book-btn book-btn--primary" href="ebook/enterprise-alm-for-power-platform.pdf">Download PDF</a>
@@ -156,7 +156,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
     <section class="book-notes">
       <div>
         <span class="book-eyebrow">Perspective</span>
-        <p>This book is written by the <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a> and uses ALM4Dataverse as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</p>
+        <p>This guide is written by the <a href="https://alm4dataverse.github.io/">author of ALM4Dataverse</a> and uses ALM4Dataverse as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</p>
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>

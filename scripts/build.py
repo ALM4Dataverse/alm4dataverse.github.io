@@ -1271,6 +1271,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
         group(
             "Quality, release and recovery",
             chapter("Testing and validation", "testing-validation.md"),
+            chapter("Unit testing, test doubles and static analysis", "unit-testing-and-static-analysis.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
             chapter("Release cadence and feature flags", "release-cadence-and-feature-flags.md"),
             chapter("Recovery", "recovery.md"),
