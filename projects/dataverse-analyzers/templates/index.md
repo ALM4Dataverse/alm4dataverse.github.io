@@ -14,10 +14,11 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
         <div class="alm-hero__eyebrow">Roslyn and ESLint analyzers for Microsoft Dataverse</div>
         <h1>ALM4Dataverse.DataverseAnalyzers</h1>
         <p class="alm-hero__lead">
-          Catch performance, reliability, security and maintainability problems in Dataverse
-          code while you type or build. The Roslyn analyzers cover plug-in, workflow and .NET
-          client code, and the matching ESLint preset covers JavaScript, TypeScript and React
-          projects. Neither package injects configuration into your repository.
+          Two focused packages, one Dataverse quality baseline. Use the Roslyn analyzers during
+          C# compilation for plug-ins, workflow activities and .NET integrations, or apply the
+          ESLint flat config to JavaScript, TypeScript, React and Power Apps code for client-side
+          checks and safe FetchXML or OData query construction. Both packages are opt-in and
+          leave repository files untouched.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/">C# and .NET analyzers</a>
