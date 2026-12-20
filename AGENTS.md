@@ -32,9 +32,9 @@ instructions for the site live here.
   behavior described vaguely.
 - For Enterprise ALM for Power Platform changes, follow the source repository's `AGENTS.md` for
   the author's British English voice, implementation-section format, page-size limits, glossary,
-  anti-patterns, diagram rules and section landings. The book is titled
+  anti-patterns, diagram rules and section landings. The guide is titled
   **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
-  ALM4Dataverse as the primary enterprise implementation route this book uses and recommends.
+  ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
   Every chapter has `## Implementation with ALM4Dataverse` containing the
   `how-alm4dataverse-approaches-this` anchor, followed by `## Capability and extension comparison`
   with `### Custom Azure DevOps pipeline` and `### Custom GitHub Actions workflow` covering
@@ -65,14 +65,20 @@ instructions for the site live here.
   base comparison. Dataverse Git integration is comparison and context only where relevant.
   Repeated ALM4Dataverse setup belongs in the shared `implementation-setup.md` chapter, linked
   from each chapter's Implementation with ALM4Dataverse section; those sections add only
-  topic-specific notes and quirks. Keep the Enterprise ALM for Power Platform landing page,
+  topic-specific notes and quirks. The split of labour is strict: the guide teaches concepts,
+  best practices and why (technology-independent first) plus a short ALM4Dataverse approach
+  per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
+  the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
+  Implementation sections are short approach notes (aim 100-200 words, hard limit 250 words
+  enforced by the source checker's word count, no code blocks or config catalogues); never
+  turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, implementation-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
   implementation guidance "Implementation with ALM4Dataverse" and the comparison
   "Capability and extension comparison"; do not use tab terminology in reader-facing prose.
-  The landing page's perspective note explains that the book is written by the author of
+  The landing page's perspective note explains that the guide is written by the author of
   ALM4Dataverse and uses it as the primary route; do not restore a neutrality claim that
-  contradicts the book's stated perspective.
+  contradicts the guide's stated perspective.
 
 ## Publishing and versioning
 
@@ -96,7 +102,7 @@ instructions for the site live here.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
 - Floating-version entries from another origin show the shared version chooser dialog once per
-  tab session for every project except the Enterprise ALM for Power Platform book, with the
+  tab session for every project except the Enterprise ALM for Power Platform guide, with the
   latest stable release selected by default; immutable release paths and same-origin
   navigation do not. Keep referrer handling, dialog styling and documentation in sync when
   changing entry behavior.
