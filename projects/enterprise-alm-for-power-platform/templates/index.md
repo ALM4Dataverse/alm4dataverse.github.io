@@ -95,7 +95,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="foundations/">Foundations</a></h3>
             <p>Decisions to make before configuring tooling: principles and ownership, environments, solutions and branching, source control and reviews, provider choice, why ALM4Dataverse and how alternatives compare, and scaling across repositories.</p>
-            <p class="book-part__links"><a href="principles/">Principles</a><a href="environment-topology/">Environments</a><a href="solutions-and-branching/">Solutions and branching</a><a href="choosing-azure-devops-or-github/">Choose Azure DevOps or GitHub</a><a href="approach-comparison/">Why ALM4Dataverse</a></p>
+            <p class="book-part__links"><a href="principles/">Principles</a><a href="assessing-an-existing-process/">Assess your process</a><a href="environment-topology/">Environments</a><a href="solutions-and-branching/">Solutions and branching</a><a href="branching-and-promotion-models/">Branching models</a><a href="choosing-azure-devops-or-github/">Choose Azure DevOps or GitHub</a><a href="approach-comparison/">Why ALM4Dataverse</a></p>
           </div>
         </article>
         <article class="book-part">
@@ -103,7 +103,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
             <p>The ALM4Dataverse path from implementation setup through reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
-            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
+            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="test-data-and-quality-gates/">Test data and gates</a><a href="migration-rehearsal-and-reconciliation/">Migration rehearsal</a><a href="feature-flags/">Feature flags</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
           </div>
         </article>
         <article class="book-part">
@@ -111,7 +111,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="components-and-platforms/">Components and platforms</a></h3>
             <p>Playbooks for how each component or platform surface changes the release contract: solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
-            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="copilot-studio-agents/">Copilot Studio</a></p>
+            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="copilot-studio-agents/">Copilot Studio</a><a href="copilot-studio-harnesses/">Harnesses</a><a href="copilot-studio-environments-and-source-control/">Environments and source</a></p>
           </div>
         </article>
         <article class="book-part">
