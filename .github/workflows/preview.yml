@@ -329,7 +329,7 @@ jobs:
           retention-days: 7
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Remove earlier Pages artifact from this run
         env:
