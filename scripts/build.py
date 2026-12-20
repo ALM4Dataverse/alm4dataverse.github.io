@@ -1364,6 +1364,9 @@ def build_azdo_extensions_nav(staged_docs: Path) -> list[Any]:
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
+    if "setup-walkthrough.md" in files:
+        nav.append({"Setup walkthrough": "setup-walkthrough.md"})
+        used.add("setup-walkthrough.md")
     getting_started = group(
         "Getting started",
         pages("getting-started/quickstart-github.md", "getting-started/quickstart-azdo.md"),
@@ -1789,6 +1792,12 @@ def build_site(args: argparse.Namespace) -> None:
                 if placeholder.exists():
                     placeholder.unlink()
                 generate_cmdlet_index(cmdlet_dir)
+
+        walkthrough_template = project_dir / "templates/setup-walkthrough.md"
+        if project_id == "alm4dataverse" and walkthrough_template.is_file():
+            walkthrough_page = staged_docs / "setup-walkthrough.md"
+            if not walkthrough_page.exists():
+                shutil.copy2(walkthrough_template, walkthrough_page)
 
         assets_dir = staged_docs / "assets"
         shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
