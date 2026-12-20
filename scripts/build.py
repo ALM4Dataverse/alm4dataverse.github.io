@@ -32,6 +32,9 @@ LEGACY_PROJECT_PREFIXES = {
 }
 # Pages moved within a project keep their old unversioned, stable and latest URLs working.
 LEGACY_PAGE_REDIRECTS = {
+    "alm4dataverse": {
+        "setup/provider-limitations": "setup/platform-limitations",
+    },
     "enterprise-alm-for-power-platform": {
         "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
         "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
@@ -1592,8 +1595,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             ),
         ),
         group(
-            "Authentication and providers",
-            pages("setup/authentication-options.md", "setup/provider-limitations.md"),
+            "Authentication and platforms",
+            pages("setup/authentication-options.md", "setup/platform-limitations.md"),
         ),
         group(
             "Solutions and data",

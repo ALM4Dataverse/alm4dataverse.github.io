@@ -3,8 +3,8 @@
 
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
-book: reading order comes from the MkDocs navigation, code blocks, tables,
-callouts, implementation sections, comparison sections, links and SVG diagrams are preserved, and both editions carry the
+guide: reading order comes from the MkDocs navigation, code blocks, tables,
+callouts, configuration sections, own-pipelines sections, links and SVG diagrams are preserved, and both editions carry the
 modern technical styling. The PDF is a fixed-layout A4 book built with ReportLab; the
 EPUB 3 edition uses reflowable CSS and a generated JPEG cover for e-readers.
 """
@@ -1433,7 +1433,7 @@ def _front_matter_story() -> list[Flowable]:
     _setup_styles()
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
-    flowables.append(Paragraph("ABOUT THIS BOOK", PDF_STYLES["front_kicker"]))
+    flowables.append(Paragraph("ABOUT THIS GUIDE", PDF_STYLES["front_kicker"]))
     flowables.append(
         Paragraph(
             "Enterprise ALM for Power Platform: Using ALM4Dataverse",
@@ -1457,11 +1457,11 @@ def _front_matter_story() -> list[Flowable]:
         CalloutBox(
             [
                 Paragraph(
-                    "This book is written by the <a href=\""
+                    "This guide is written by the <a href=\""
                     + html.escape(NEUTRALITY_LINK, quote=True)
                     + "\">author of ALM4Dataverse</a> and uses <b>ALM4Dataverse</b> as the primary enterprise implementation route. "
-                    "It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their "
-                    "native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and "
+                    "It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an "
+                    "alternative, with the work needed to own that route, and "
                     "ALM4Dataverse's own responsibilities and limits are called out where they matter.",
                     PDF_STYLES["callout_body"],
                 )
@@ -1476,10 +1476,11 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(Spacer(1, 10))
     flowables.append(
         Paragraph(
-            "Chapters start with the general explanation and trade-offs, then set out <b>Implementation with "
-            "ALM4Dataverse</b> guidance linked to the shared <b>ALM4Dataverse implementation setup</b> baseline, followed by a "
-            "<b>Capability and extension comparison</b> for custom Azure DevOps pipelines and custom GitHub Actions workflows. "
-            "Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. "
+            "Chapters start with the general explanation and trade-offs, then set out <b>Configuring in "
+            "ALM4Dataverse</b>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup "
+            "paths and configuration underneath and links to ALM4Dataverse documentation, followed by "
+            "<b>Implementing this in your own Azure DevOps or GitHub pipelines</b> for custom Azure DevOps and GitHub pipelines. "
+            "The approach comparison covers where each route fits. "
             "Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, "
             "is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. "
             "Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and "
@@ -1493,8 +1494,8 @@ def _front_matter_story() -> list[Flowable]:
     )
     flowables.append(
         Paragraph(
-            "This edition is generated directly from the same source as the online book, so chapters, diagrams, "
-            "tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
+            "This edition is generated directly from the same source as the online guide, so chapters, diagrams, "
+            "configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
             "the contents page lists every chapter. The PDF keeps a clean technical layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
             PDF_STYLES["body"],
@@ -1647,9 +1648,9 @@ def _epub_frontmatter_html() -> str:
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
   <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle across six sections: Foundations, Delivery lifecycle, Components and platforms, Adjacent technologies, Operations and security, and Reference. It covers environments and solutions, source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security, operations, and adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates.</p>
-  <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This book is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are compared on their native capabilities and on what you would have to build and maintain to match ALM4Dataverse, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
-  <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Implementation with ALM4Dataverse</strong> guidance linked to the shared <strong>ALM4Dataverse implementation setup</strong> baseline, followed by a <strong>Capability and extension comparison</strong> for custom Azure DevOps pipelines and custom GitHub Actions workflows. Those alternatives are covered for capability and extension effort, not as parallel implementation manuals. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
-  <p>This edition is generated directly from the same source as the online book, so chapters, diagrams, implementation guidance, comparison sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This guide is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an alternative, with the work needed to own that route, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
+  <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Configuring in ALM4Dataverse</strong>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup paths and configuration underneath and links to ALM4Dataverse documentation, followed by <strong>Implementing this in your own Azure DevOps or GitHub pipelines</strong> for custom Azure DevOps and GitHub pipelines. The approach comparison covers where each route fits. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
+  <p>This edition is generated directly from the same source as the online guide, so chapters, diagrams, configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Edition 1.0 · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
@@ -1816,8 +1817,8 @@ def _build_epub(
     book.add_metadata(
         "DC",
         "description",
-        f"{BOOK_TITLE}: {BOOK_SUBTITLE}. Covers the whole lifecycle, with Implementation with ALM4Dataverse guidance and "
-        "capability and extension comparisons for custom Azure DevOps pipelines and custom GitHub Actions workflows.",
+        f"{BOOK_TITLE}: {BOOK_SUBTITLE}. Covers the whole lifecycle, with Configuring in ALM4Dataverse notes and "
+        "own-pipeline guidance for custom Azure DevOps pipelines and GitHub Actions workflows.",
     )
     book.add_metadata(
         "DC",

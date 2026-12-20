@@ -68,7 +68,7 @@ For each project:
   the matching release tag.
 - When a visitor opens a floating version (`/stable/` or `/latest/`) from another site,
   the shared theme shows a version chooser dialog once per tab session for every project
-  except the Enterprise ALM for Power Platform book, with the latest stable release
+  except the Enterprise ALM for Power Platform guide, with the latest stable release
   selected by default. It uses `document.referrer` to distinguish external entries from
   same-site navigation; immutable `/vX.Y.Z/` pages do not prompt. Cross-origin referrer
   policies can shorten the referrer to the source host, so the dialog cannot reliably
@@ -84,15 +84,14 @@ publishes only the latest stable tag and `main`: `/stable/` is the default entry
 `/latest/` is reachable by URL, older tags are not built, and the docs version selector is
 hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
 and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
-primary enterprise implementation route the book uses and recommends. The book is
+primary enterprise implementation route the guide uses and recommends. The guide is
 organised into six sections: Foundations, Delivery lifecycle, Components and platforms,
 Adjacent technologies, Operations and security, and Reference. Every chapter has
-`## Implementation with ALM4Dataverse` guidance linked to the shared
-`implementation-setup.md` baseline, followed by a `## Capability and extension comparison`
-covering custom Azure DevOps pipelines and custom GitHub Actions workflows on native
-capability and extension effort only. Section landings explain each section's intent and
+`## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
+documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
+for custom Azure DevOps and GitHub pipelines. Section landings explain each section's intent and
 reading order; reference pages are lookup material (consolidated anti-patterns, the tools
-catalogue and the glossary). The book also covers Fabric and Power BI, Azure infrastructure,
+catalogue and the glossary). The guide also covers Fabric and Power BI, Azure infrastructure,
 SharePoint templates and scaling across many repositories. Power Platform Pipelines and
 manual export/import are comparison context only and don't fit enterprise ALM. See the
 [comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
@@ -104,7 +103,7 @@ card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source rep
 `projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the six
 section landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
 `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
-must stay in step with the site's palette, implementation guidance and content structure.
+must stay in step with the site's palette, configuration guidance and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

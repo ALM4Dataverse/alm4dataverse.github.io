@@ -200,7 +200,6 @@ jobs:
           test -f build/enterprise-alm-for-power-platform/latest/choosing-an-approach/index.html
           test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
           test -f build/enterprise-alm-for-power-platform/latest/delivery-pipeline/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/implementation-setup/index.html
           test -f build/enterprise-alm-for-power-platform/latest/build-process/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifact-management/index.html
           test -f build/enterprise-alm-for-power-platform/latest/dependencies-and-pinning/index.html
@@ -296,9 +295,6 @@ jobs:
               page_text = built_page.read_text(encoding="utf-8")
               assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
           book_sample = (site / "enterprise-alm-for-power-platform" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
-          assert "Implementation with ALM4Dataverse" in book_sample
-          assert "Capability and extension comparison" in book_sample
-          assert "Custom Azure DevOps pipeline" in book_sample and "Custom GitHub Actions workflow" in book_sample
           assert "tabbed-set" not in book_sample
           assert 'id="alm-version-select"' not in book_sample
           assert 'id="alm-version-select-mobile"' not in book_sample
@@ -340,7 +336,7 @@ jobs:
           assert 'href="overview/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
-          assert 'href="implementation-setup/"' in guide
+          assert 'href="build-process/"' in guide
           assert 'href="components-and-platforms/"' in guide
           assert 'href="tools-and-building-blocks/"' in guide
           assert 'href="choosing-azure-devops-or-github/"' in guide
