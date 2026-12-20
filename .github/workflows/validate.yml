@@ -80,7 +80,7 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout Dataverse.Analyzers documentation source
+      - name: Checkout ALM4Dataverse.DataverseAnalyzers documentation source
         uses: actions/checkout@v4
         with:
           repository: ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers
