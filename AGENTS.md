@@ -117,6 +117,13 @@ instructions for the site live here.
 - Package metadata and generated release-note links in source repositories must point at the
   matching versioned docs path, not a floating URL. Update the build/theme/template/workflow code,
   README and tests together when changing publishing behavior.
+- Roslyn analyzer diagnostic help links are the deliberate exception: they target the project's
+  latest stable docs path (`/stable/...`) so diagnostics from any package version open the current
+  explanation instead of a frozen snapshot. Rule documentation must therefore record per-version
+  behavior differences in the rule page itself (a `## Version notes` section in the source docs),
+  and the source repository's maintainer notes must require that every analyzer behavior change
+  updates the stable rule page and its version notes. Do not remove older version details when the
+  stable page moves ahead.
 - Before merging a landing, template, theme or build-script change, run the local site build or
   validation workflow, check generated links/anchors and confirm no horizontal overflow or broken
   mobile navigation. Report validation and any known limitations in the PR.

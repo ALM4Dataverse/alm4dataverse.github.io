@@ -1433,6 +1433,14 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
         "rules/dv0005.md",
         "rules/dv0006.md",
         "rules/dv0007.md",
+        "rules/dv0008.md",
+        "rules/dv0009.md",
+        "rules/dv0010.md",
+        "rules/dv0011.md",
+        "rules/dv0012.md",
+        "rules/dv0013.md",
+        "rules/dv0014.md",
+        "rules/dv0015.md",
         "rules/dv0101.md",
         "rules/dv0102.md",
         "rules/dv0103.md",
@@ -1445,6 +1453,14 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
         "rules/dv0110.md",
         "rules/dv0111.md",
         "rules/dv0112.md",
+        "rules/dv0113.md",
+        "rules/dv0114.md",
+        "rules/dv0115.md",
+        "rules/dv0116.md",
+        "rules/dv0117.md",
+        "rules/dv0118.md",
+        "rules/dv0119.md",
+        "rules/dv0120.md",
     )
 
     rule_sections: list[Any] = []
@@ -1452,8 +1468,8 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
     if rule_index:
         rule_sections.append(rule_index)
     for label, rel_paths in (
-        ("Client and query rules", rule_files[:7]),
-        ("Plug-in and workflow rules", rule_files[7:]),
+        ("Client and query rules", rule_files[:15]),
+        ("Plug-in and workflow rules", rule_files[15:]),
     ):
         entries = [
             link(first_heading(staged_docs / rel_path), rel_path)
