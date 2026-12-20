@@ -12,7 +12,16 @@
     "setup/runtime-dependencies.md": ["runtime-dependencies"],
     "setup/sharepoint-pnp.md": ["sharepoint-pnp"],
     "setup/solutions-and-solution-checker.md": ["solutions", "solution-check"],
+    "setup/deployment-assurance.md": ["deployment-assurance"],
+    "setup/environment-value-sources.md": ["environment-value-sources"],
+    "setup/fabric.md": ["fabric"],
+    "setup/playwright-tests.md": ["playwright"],
     "usage/adding-azure-resources.md": ["infrastructure-modules"],
+    "usage/adding-ui-tests.md": ["playwright"],
+    "usage/deployment-assurance.md": ["deployment-assurance"],
+    "usage/environment-value-sources.md": ["environment-value-sources"],
+    "usage/powerbi-fabric.md": ["fabric"],
+    "usage/sharepoint-pnp-templates.md": ["sharepoint-pnp"],
     "usage/adding-dataverse-components.md": ["solutions", "solution-mappings"],
     "usage/branching-strategies.md": ["environments-identities", "deployment"],
     "usage/managed-identities.md": ["managed-identities"],
@@ -31,6 +40,11 @@
     "cli/runtime.md": ["runtime-dependencies"],
     "cli/sharepoint.md": ["sharepoint-pnp"],
     "cli/solution-check.md": ["solution-check"],
-    "cli/tuning.md": ["build-tuning"]
+    "cli/tuning.md": ["build-tuning"],
+    "cli/assurance.md": ["deployment-assurance"],
+    "cli/fabric.md": ["fabric"],
+    "cli/playwright.md": ["playwright"],
+    "cli/value-source.md": ["environment-value-sources"],
+    "cli/workaround.md": ["workarounds"]
   }
 }
