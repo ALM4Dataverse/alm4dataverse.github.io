@@ -152,6 +152,7 @@ jobs:
             --ref main \
             --site-url https://alm4dataverse.github.io/powershell-toolbox/latest/
           test -f build/alm4dataverse/latest/index.html
+          test -f build/alm4dataverse/latest/setup-walkthrough/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/enterprise-alm-for-power-platform/latest/index.html
           test -f build/enterprise-alm-for-power-platform/latest/foundations/index.html

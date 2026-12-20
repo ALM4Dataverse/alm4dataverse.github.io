@@ -2323,3 +2323,81 @@ table.alm-range-table {
     white-space: normal;
   }
 }
+
+/* Setup walkthrough page */
+.alm-walkthrough-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin: 1rem 0 1.5rem;
+}
+
+.alm-walkthrough-card {
+  background: var(--alm-card);
+  border: 1px solid var(--alm-border);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.alm-walkthrough-card h3 {
+  margin: 0 0 0.65rem;
+  color: var(--alm-ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.alm-walkthrough-card p {
+  margin: 0.65rem 0 0;
+  color: var(--alm-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.alm-video-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0b1220;
+  border: 1px solid var(--alm-border);
+}
+
+.alm-video-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.alm-video-frame--landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.alm-video-frame--portrait {
+  aspect-ratio: 9 / 16;
+  max-width: 270px;
+  margin: 0 auto;
+}
+
+.alm-video-frame--wide {
+  max-width: 880px;
+  margin: 1rem 0 0;
+}
+
+.alm-walkthrough-caption {
+  margin-top: 0.75rem;
+  color: var(--alm-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.alm-walkthrough-link {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 59.984375em) {
+  .alm-walkthrough-cards {
+    grid-template-columns: 1fr;
+  }
+}
