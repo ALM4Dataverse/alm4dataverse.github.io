@@ -1576,7 +1576,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             ),
         ),
         group(
-            "Authentication and providers",
+            "Authentication and platforms",
             pages("setup/authentication-options.md", "setup/provider-limitations.md"),
         ),
         group(
