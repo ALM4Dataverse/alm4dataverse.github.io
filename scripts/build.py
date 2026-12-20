@@ -2858,16 +2858,6 @@ def assemble_site(args: argparse.Namespace) -> None:
                 write_legacy_page_redirect(legacy_dir / version / relative.parent, target_dir, title, variant)
                 if version == "stable":
                     write_legacy_page_redirect(legacy_dir / relative.parent, target_dir, title, variant)
-        for old_path, new_path in LEGACY_PAGE_REDIRECTS.get(project_id, {}).items():
-            for version in ("stable", "latest"):
-                target_dir = prefix_dir / version / new_path
-                if target_dir.exists():
-                    write_legacy_page_redirect(prefix_dir / version / old_path, target_dir, title, variant)
-                    write_legacy_page_redirect(legacy_dir / version / old_path, target_dir, title, variant)
-            stable_target = prefix_dir / "stable" / new_path
-            if stable_target.exists():
-                write_legacy_page_redirect(prefix_dir / old_path, stable_target, title, variant)
-                write_legacy_page_redirect(legacy_dir / old_path, stable_target, title, variant)
         for old_name, new_name in LEGACY_EBOOK_FILENAMES.get(project_id, {}).items():
             for version in ("stable", "latest"):
                 target_file = prefix_dir / version / "ebook" / new_name
@@ -2891,6 +2881,33 @@ def assemble_site(args: argparse.Namespace) -> None:
                         newline="\n",
                     )
                     legacy_redirects += 1
+    for project_id, page_redirects in LEGACY_PAGE_REDIRECTS.items():
+        if project_id not in manifests:
+            continue
+        project = PROJECTS[project_id]
+        prefix = str(project["prefix"])
+        prefix_dir = output_dir / prefix
+        title = str(project["site_name"]) + " documentation"
+        variant = "notebook" if project_id == "enterprise-alm-for-power-platform" else "utility"
+        legacy_prefixes = [
+            legacy_prefix
+            for legacy_prefix, legacy_project_id in LEGACY_PROJECT_PREFIXES.items()
+            if legacy_project_id == project_id
+        ]
+        for old_path, new_path in page_redirects.items():
+            for version in ("stable", "latest"):
+                target_dir = prefix_dir / version / new_path
+                if target_dir.exists():
+                    write_legacy_page_redirect(prefix_dir / version / old_path, target_dir, title, variant)
+                    for legacy_prefix in legacy_prefixes:
+                        write_legacy_page_redirect(
+                            output_dir / legacy_prefix / version / old_path, target_dir, title, variant
+                        )
+            stable_target = prefix_dir / "stable" / new_path
+            if stable_target.exists():
+                write_legacy_page_redirect(prefix_dir / old_path, stable_target, title, variant)
+                for legacy_prefix in legacy_prefixes:
+                    write_legacy_page_redirect(output_dir / legacy_prefix / old_path, stable_target, title, variant)
     if legacy_redirects:
         print(f"Generated {legacy_redirects} legacy project redirects.")
     sitemap_urls = write_root_seo_files(output_dir, manifests, site_url)
