@@ -60,7 +60,7 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
             <a href="javascript-rules/">
               <span class="alm-glyph alm-i-list-check alm-start-card__icon" aria-hidden="true"></span>
               <strong>Review JavaScript rules</strong>
-              <span>Check FetchXML and OData escaping rules and sanitizer options.</span>
+              <span>Check query safety, N+1 loops, column selection, form null guards and hard-coded GUIDs.</span>
             </a>
           </li>
           <li>
@@ -95,17 +95,17 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
         <a class="alm-link-card" href="rules/#client-and-query-rules">
           <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
           <strong>Queries and .NET clients</strong>
-          <span>Spot all-column queries, legacy <code>CrmServiceClient</code>, hard-coded secrets and URLs, undisposed <code>ServiceClient</code> instances and hard-coded column names.</span>
+          <span>Spot all-column queries, loop N+1 calls, leading wildcards, dynamic query strings, hard-coded GUIDs, legacy clients and paging mistakes.</span>
         </a>
         <a class="alm-link-card" href="rules/#plug-in-and-workflow-rules">
           <span class="alm-icon-tile alm-i-plug" aria-hidden="true"></span>
           <strong>Plug-ins and workflows</strong>
-          <span>Catch stateful plug-in classes, unsupported parallel or batch work, file I/O, console output, unsafe exceptions and registration problems.</span>
+          <span>Catch stateful classes, unsupported parallel or batch work, registration and image problems, swallowed exceptions, missing tracing, self-updates and SYSTEM context.</span>
         </a>
         <a class="alm-link-card" href="javascript-rules/">
           <span class="alm-icon-tile alm-i-list-check" aria-hidden="true"></span>
-          <strong>FetchXML and OData rules</strong>
-          <span>Flag unescaped dynamic values in client-side FetchXML and OData queries, with configurable helper names.</span>
+          <strong>Dataverse client rules</strong>
+          <span>Flag FetchXML/OData injection, query loops, missing <code>$select</code>, leading wildcards, unguarded form context access and hard-coded GUIDs.</span>
         </a>
         <a class="alm-link-card" href="configuration/">
           <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
@@ -155,6 +155,11 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
         <p>High-impact rules that commonly catch defects in Dataverse code.</p>
       </div>
       <div class="alm-link-grid">
+        <a class="alm-link-card" href="rules/dv0008/">
+          <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
+          <strong>DV0008: Avoid Dataverse queries inside loops</strong>
+          <span>Replace N+1 round trips with one query and in-memory lookups.</span>
+        </a>
         <a class="alm-link-card" href="rules/dv0001/">
           <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
           <strong>DV0001: Avoid retrieving all columns</strong>
@@ -180,10 +185,15 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
           <strong>no-unsafe-fetchxml</strong>
           <span>Escape dynamic values interpolated into FetchXML strings.</span>
         </a>
-        <a class="alm-link-card" href="javascript-rules/#no-unsafe-odata-query">
+        <a class="alm-link-card" href="javascript-rules/#require-query-select">
           <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
-          <strong>no-unsafe-odata-query</strong>
-          <span>Escape dynamic values in OData queries and Dataverse Web API URLs.</span>
+          <strong>require-query-select</strong>
+          <span>Require <code>$select</code> or explicit FetchXML attributes in retrieve calls.</span>
+        </a>
+        <a class="alm-link-card" href="javascript-rules/#require-form-context-guard">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
+          <strong>require-form-context-guard</strong>
+          <span>Guard nullable <code>getAttribute</code> and <code>getControl</code> results.</span>
         </a>
       </div>
       <p class="alm-help-line">

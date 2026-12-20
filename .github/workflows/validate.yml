@@ -248,7 +248,9 @@ jobs:
           test -f build/dataverse-analyzers/latest/index.html
           test -f build/dataverse-analyzers/latest/rules/index.html
           test -f build/dataverse-analyzers/latest/rules/dv0001/index.html
+          test -f build/dataverse-analyzers/latest/rules/dv0015/index.html
           test -f build/dataverse-analyzers/latest/rules/dv0112/index.html
+          test -f build/dataverse-analyzers/latest/rules/dv0120/index.html
           test -f build/fake4dataverse/latest/index.html
           test -f build/fake4dataverse/latest/guides/getting-started/index.html
           test -f build/fake4dataverse/latest/guides/solution-aware-entities/index.html
