@@ -71,13 +71,8 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <strong>Guide overview</strong>
           <span>Purpose, reading paths and the complete map of every page.</span>
         </a>
-        <a class="book-start__item" href="implementation-setup/">
-          <span class="book-num">02</span>
-          <strong>Implementation setup</strong>
-          <span>The shared ALM4Dataverse baseline used by every delivery chapter.</span>
-        </a>
         <a class="book-start__item" href="approach-comparison/">
-          <span class="book-num">03</span>
+          <span class="book-num">02</span>
           <strong>Why ALM4Dataverse</strong>
           <span>How custom Azure DevOps and GitHub Actions compare on capability and extension effort.</span>
         </a>
@@ -103,7 +98,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
             <p>The ALM4Dataverse path from implementation setup through reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
-            <p class="book-part__links"><a href="implementation-setup/">Setup baseline</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="test-data-and-quality-gates/">Test data and gates</a><a href="migration-rehearsal-and-reconciliation/">Migration rehearsal</a><a href="feature-flags/">Feature flags</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
+            <p class="book-part__links"><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="test-data-and-quality-gates/">Test data and gates</a><a href="migration-rehearsal-and-reconciliation/">Migration rehearsal</a><a href="feature-flags/">Feature flags</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
           </div>
         </article>
         <article class="book-part">
@@ -160,7 +155,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>
-        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Implementation with ALM4Dataverse</strong> guidance linked to the shared setup baseline, followed by a <strong>Capability and extension comparison</strong>. Reference pages are lookup material.</p>
+        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Implementation with ALM4Dataverse</strong> approach notes linked to ALM4Dataverse documentation, followed by a <strong>Capability and extension comparison</strong>. Reference pages are lookup material.</p>
       </div>
       <div>
         <span class="book-eyebrow">Scope boundary</span>

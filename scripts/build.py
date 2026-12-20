@@ -36,6 +36,7 @@ LEGACY_PAGE_REDIRECTS = {
         "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
         "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
         "quick-answers": "overview",
+        "implementation-setup": "overview",
         "choose-a-route": "overview",
         "core-principles": "principles",
         "environments-and-solutions": "environment-topology",
@@ -1254,7 +1255,6 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery lifecycle",
         chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
-        chapter("ALM4Dataverse implementation setup", "implementation-setup.md"),
         group(
             "Build once",
             chapter("Building releases reproducibly", "build-process.md"),
