@@ -83,6 +83,7 @@ PROJECT_ORDER = [
     "azdo-extensions",
     "alm4dataverse-toolbox",
     "powershell-toolbox",
+    "dataverse-analyzers",
 ]
 PROJECTS: dict[str, dict[str, Any]] = {
     "alm4dataverse": {
@@ -201,6 +202,21 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "seo_title": "Dataverse PowerShell ToolBox Plugins",
         "seo_description": "Write and run PowerShell scripts against Dataverse inside Power Platform ToolBox or XrmToolBox on Windows.",
         "seo_operating_system": "Windows",
+    },
+    "dataverse-analyzers": {
+        "id": "dataverse-analyzers",
+        "site_name": "Dataverse.Analyzers",
+        "switcher_title": "Dataverse.Analyzers",
+        "prefix": "dataverse-analyzers",
+        "repository": "ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers",
+        "docs_path": "docs",
+        "tag_pattern": r"^v\d+\.\d+\.\d+$",
+        "has_compatibility": False,
+        "logo_path": "logo.svg",
+        "favicon_path": "logo.svg",
+        "seo_title": "Dataverse.Analyzers documentation - Roslyn analyzers for Microsoft Dataverse",
+        "seo_description": "Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activities and .NET applications using ServiceClient.",
+        "seo_operating_system": "Windows, Linux, macOS",
     },
 }
 ALERT_TYPES = {
@@ -1361,6 +1377,60 @@ def build_azdo_extensions_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+    nav: list[Any] = [{"Home": "index.md"}]
+    getting_started = group(
+        "Getting started",
+        pages(
+            "getting-started.md",
+            "configuration.md",
+        ),
+    )
+    if getting_started:
+        nav.append(getting_started)
+
+    rule_files = (
+        "rules/dv0001.md",
+        "rules/dv0002.md",
+        "rules/dv0003.md",
+        "rules/dv0004.md",
+        "rules/dv0005.md",
+        "rules/dv0006.md",
+        "rules/dv0007.md",
+        "rules/dv0101.md",
+        "rules/dv0102.md",
+        "rules/dv0103.md",
+        "rules/dv0104.md",
+        "rules/dv0105.md",
+        "rules/dv0106.md",
+        "rules/dv0107.md",
+        "rules/dv0108.md",
+        "rules/dv0109.md",
+        "rules/dv0110.md",
+        "rules/dv0111.md",
+        "rules/dv0112.md",
+    )
+    rule_index = page_link("rules/index.md")
+    rule_sections: list[Any] = []
+    if rule_index:
+        rule_sections.append(rule_index)
+    for label, rel_paths in (
+        ("Client and query rules", rule_files[:7]),
+        ("Plug-in and workflow rules", rule_files[7:]),
+    ):
+        entries = [entry for entry in (page_link(rel_path) for rel_path in rel_paths) if entry]
+        if entries:
+            rule_sections.append({label: entries})
+    if rule_sections:
+        nav.append({"Rules": rule_sections})
+
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+    return nav
+
+
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1873,6 +1943,7 @@ def build_site(args: argparse.Namespace) -> None:
             "azdo-extensions": build_azdo_extensions_nav,
             "alm4dataverse-toolbox": build_alm4dataverse_toolbox_nav,
             "powershell-toolbox": build_powershell_toolbox_nav,
+            "dataverse-analyzers": build_dataverse_analyzers_nav,
         }
         nav = nav_builders[project_id](staged_docs)
         version_manifest = read_version_manifest(args.versions_file or None)
