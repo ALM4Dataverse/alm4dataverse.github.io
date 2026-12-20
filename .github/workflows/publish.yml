@@ -26,6 +26,7 @@ env:
   ALM4DATAVERSE_TOOLBOX_REPOSITORY: alm4dataverse/ALM4Dataverse-ToolboxPlugins
   POWERSHELL_TOOLBOX_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins
   DATAVERSE_ANALYZERS_REPOSITORY: ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers
+  FAKE4DATAVERSE_REPOSITORY: ALM4Dataverse/Fake4Dataverse
   GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
   BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
 
@@ -87,6 +88,11 @@ jobs:
             --source-repo "https://github.com/${DATAVERSE_ANALYZERS_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/dataverse-analyzers.json
+          python3 scripts/build.py versions \
+            --project fake4dataverse \
+            --source-repo "https://github.com/${FAKE4DATAVERSE_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/fake4dataverse.json
           python3 - <<'PY' > builds.json
           import json
           builds = []
@@ -99,6 +105,7 @@ jobs:
               "alm4dataverse-toolbox",
               "powershell-toolbox",
               "dataverse-analyzers",
+              "fake4dataverse",
           ):
               with open(f"manifests/{project}.json", encoding="utf-8") as handle:
                   builds.extend(json.load(handle)["builds"])
@@ -193,6 +200,7 @@ jobs:
             alm4dataverse-toolbox) project_base="${pages_base}alm4dataverse-toolbox/" ;;
             powershell-toolbox) project_base="${pages_base}powershell-toolbox/" ;;
             dataverse-analyzers) project_base="${pages_base}dataverse-analyzers/" ;;
+            fake4dataverse) project_base="${pages_base}fake4dataverse/" ;;
             *) echo "Unknown documentation project: ${DOCS_PROJECT}" >&2; exit 1 ;;
           esac
           args=(
