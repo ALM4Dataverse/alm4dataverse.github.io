@@ -70,8 +70,9 @@ instructions for the site live here.
   best practices and why (technology-independent first) plus a short ALM4Dataverse approach
   per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
   the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
-  Implementation sections are short approach notes (aim 100-200 words, hard limit 250 words
-  enforced by the source checker's word count, no code blocks or config catalogues); never
+  Implementation sections are short approach notes (aim 60-120 words, hard limit 150 words
+  enforced by the source checker's word count, no code blocks, config keys, commands or
+  version numbers); never
   turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, implementation-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
