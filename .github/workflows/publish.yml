@@ -118,7 +118,7 @@ jobs:
           PY
 
       - name: Upload version manifests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docs-manifests
           path: manifests/
@@ -221,7 +221,7 @@ jobs:
           python scripts/build.py "${args[@]}"
 
       - name: Upload built version
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docs-version-${{ matrix.project }}-${{ matrix.version }}
           path: site/
