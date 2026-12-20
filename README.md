@@ -15,7 +15,7 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
 | ALM4Dataverse ToolBox plugins | [alm4dataverse/ALM4Dataverse-ToolboxPlugins](https://github.com/alm4dataverse/ALM4Dataverse-ToolboxPlugins) | `/alm4dataverse-toolbox/` |
 | PowerShell ToolBox plugins | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins) | `/powershell-toolbox/` |
-| Dataverse.Analyzers | [ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers](https://github.com/ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers) | `/dataverse-analyzers/` |
+| ALM4Dataverse.DataverseAnalyzers | [ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers](https://github.com/ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers) | `/dataverse-analyzers/` |
 | Fake4Dataverse | [ALM4Dataverse/Fake4Dataverse](https://github.com/ALM4Dataverse/Fake4Dataverse) | `/fake4dataverse/` |
 
 ## Shared site theme

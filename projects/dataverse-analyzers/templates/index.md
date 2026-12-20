@@ -3,7 +3,7 @@ hide:
   - navigation
   - toc
   - path
-title: Dataverse.Analyzers
+title: ALM4Dataverse.DataverseAnalyzers
 description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activities and .NET applications using ServiceClient.
 ---
 
@@ -12,7 +12,7 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
         <div class="alm-hero__eyebrow">Roslyn analyzers for Microsoft Dataverse</div>
-        <h1>Dataverse.Analyzers</h1>
+        <h1>ALM4Dataverse.DataverseAnalyzers</h1>
         <p class="alm-hero__lead">
           Catch performance, reliability, security and maintainability problems in Dataverse
           plug-in, workflow and .NET client code while you type or build. The analyzer package
@@ -107,7 +107,7 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
       <div class="alm-steps">
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>INSTALL</span>
-          <p>Reference the <code>Dataverse.Analyzers</code> NuGet package in your plug-in, workflow or client project.</p>
+          <p>Reference the <code>ALM4Dataverse.DataverseAnalyzers</code> NuGet package in your plug-in, workflow or client project.</p>
           <a href="getting-started/">Install and verify &rarr;</a>
         </article>
         <article class="alm-step">
