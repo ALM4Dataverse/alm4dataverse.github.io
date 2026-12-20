@@ -140,7 +140,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       <div>
         <span class="book-eyebrow">Download</span>
         <h2>Read offline</h2>
-        <p>The PDF keeps the typeset guide layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter implementation guidance, capability and extension comparisons, diagrams and references.</p>
+        <p>The PDF keeps the typeset guide layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter implementation guidance, diagrams and references.</p>
       </div>
       <div class="book-actions">
         <a class="book-btn book-btn--primary" href="ebook/enterprise-alm-for-power-platform.pdf">Download PDF</a>
@@ -155,7 +155,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>
-        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Implementation with ALM4Dataverse</strong> approach notes linked to ALM4Dataverse documentation, followed by a <strong>Capability and extension comparison</strong>. Reference pages are lookup material.</p>
+        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Implementation with ALM4Dataverse</strong> approach notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
       </div>
       <div>
         <span class="book-eyebrow">Scope boundary</span>

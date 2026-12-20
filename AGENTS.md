@@ -36,14 +36,14 @@ instructions for the site live here.
   **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
   ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
   Every chapter has `## Implementation with ALM4Dataverse` containing the
-  `how-alm4dataverse-approaches-this` anchor, followed by `## Capability and extension comparison`
-  with `### Custom Azure DevOps pipeline` and `### Custom GitHub Actions workflow` covering
-  native provider capability only and what a team would have to build or extend to match
-  ALM4Dataverse. Do not turn those two subsections into implementation tutorials or YAML/task
-  recipes. Section landings (`foundations.md`, `delivery-pipeline.md`,
+  `how-alm4dataverse-approaches-this` anchor, naming the guided-setup path, the specific
+  options/values to set and `alm-config.psd1` underneath (short; enforced by the source
+  checker), followed directly by references and related reading. There are no capability
+  comparison sections; route comparison lives in the approach-comparison chapter's
+  general explanation. Section landings (`foundations.md`, `delivery-pipeline.md`,
   `components-and-platforms.md`, `adjacent-technologies.md`, `operations.md`,
   `reference.md`) and reference pages (`anti-patterns.md`, `tools-and-building-blocks.md`,
-  `glossary.md`) are exempt from the chapter implementation/comparison contract and should
+  `glossary.md`) are exempt from the chapter implementation-section contract and should
   stay focused on orientation, signposting, lookup or catalogue material. Keep the six
   sections' intents distinct: Foundations (decisions before tooling), Delivery lifecycle
   (the ALM4Dataverse pipeline stages), Components and platforms (component/platform
