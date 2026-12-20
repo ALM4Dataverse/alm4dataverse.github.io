@@ -31,14 +31,15 @@ instructions for the site live here.
   commands, current headings/anchors, no contradictory or stale instructions, and no implemented
   behavior described vaguely.
 - For Enterprise ALM for Power Platform changes, follow the source repository's `AGENTS.md` for
-  the author's British English voice, implementation-section format, page-size limits, glossary,
+  the author's British English voice, configuration-section format, page-size limits, glossary,
   anti-patterns, diagram rules and section landings. The guide is titled
   **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
   ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
-  Every chapter has `## Implementation with ALM4Dataverse` containing the
-  `how-alm4dataverse-approaches-this` anchor, naming the guided-setup path, the specific
-  options/values to set and `alm-config.psd1` underneath (short; enforced by the source
-  checker), followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
+  Every chapter has `## Configuring in ALM4Dataverse` containing the
+  `how-alm4dataverse-approaches-this` anchor, describing what ALM4Dataverse does during
+  EXPORT, BUILD and DEPLOY, then naming the guided-setup path, the specific options/values
+  to set and `alm-config.psd1` underneath (short; enforced by the source checker),
+  followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
   (brief, provider-specific, YAML snippets where relevant, key points only where the
   platform makes automation unrealistic), then references and related reading. There are
   no capability comparison sections; route comparison lives in the
@@ -62,23 +63,23 @@ instructions for the site live here.
   constraints, one development environment per solution, no multi-solution dependency builds,
   no arbitrary data, assets or hooks, no custom build logic, limited repository review and no
   cross-tenant delivery, so it suits simple single-solution cases rather than enterprise
-  delivery. Keep them comparison and context only, never implementation sections or an
+  delivery. Keep them comparison and context only, never configuration sections or an
   implementation route, and link the source repository's `approach-comparison.md` page as the
   base comparison. Dataverse Git integration is comparison and context only where relevant.
   Setup belongs in ALM4Dataverse documentation, not in the guide: the former shared
   `implementation-setup` chapter is removed (its URL redirects to the overview), and
-  implementation sections add only short topic-specific approach notes, quirks and
+  configuration sections add only short topic-specific notes, quirks and
   limits linked to ALM4Dataverse detail pages — never a shared baseline link. The split of labour is strict: the guide teaches concepts,
   best practices and why (technology-independent first) plus a short ALM4Dataverse approach
   per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
   the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
-  Implementation sections are short approach notes (aim 60-120 words, hard limit 150 words
-  enforced by the source checker's word count, no code blocks, config keys, commands or
+  Configuration sections are short notes (aim 60-120 words, hard limit 150 words
+  enforced by the source checker's word count, no code blocks, config catalogues, commands or
   version numbers); never
   turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
-  navigation labels, implementation-section description and styling, and PDF/EPUB ebook output
+  navigation labels, configuration-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
-  implementation guidance "Implementation with ALM4Dataverse" and the provider section
+  configuration guidance "Configuring in ALM4Dataverse" and the provider section
   "Implementing this in your own Azure DevOps or GitHub pipelines". Route comparison
   lives in the approach-comparison chapter; do not use tab terminology in reader-facing prose.
   The landing page's perspective note explains that the guide is written by the author of

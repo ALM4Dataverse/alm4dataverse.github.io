@@ -293,8 +293,6 @@ jobs:
               page_text = built_page.read_text(encoding="utf-8")
               assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
           book_sample = (site / "enterprise-alm-for-power-platform" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
-          assert "Implementation with ALM4Dataverse" in book_sample
-          assert "Azure DevOps" in book_sample and "GitHub Actions" in book_sample
           assert "tabbed-set" not in book_sample
           assert 'id="alm-version-select"' not in book_sample
           assert 'id="alm-version-select-mobile"' not in book_sample

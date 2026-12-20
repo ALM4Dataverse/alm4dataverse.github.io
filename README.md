@@ -87,7 +87,7 @@ and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse 
 primary enterprise implementation route the guide uses and recommends. The guide is
 organised into six sections: Foundations, Delivery lifecycle, Components and platforms,
 Adjacent technologies, Operations and security, and Reference. Every chapter has
-`## Implementation with ALM4Dataverse` approach notes linked to ALM4Dataverse product
+`## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
 documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
 for custom provider pipelines. Section landings explain each section's intent and
 reading order; reference pages are lookup material (consolidated anti-patterns, the tools
@@ -103,7 +103,7 @@ card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source rep
 `projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the six
 section landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
 `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
-must stay in step with the site's palette, implementation guidance and content structure.
+must stay in step with the site's palette, configuration guidance and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a
