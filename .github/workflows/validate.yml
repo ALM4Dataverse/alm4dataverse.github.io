@@ -200,7 +200,6 @@ jobs:
           test -f build/enterprise-alm-for-power-platform/latest/choosing-an-approach/index.html
           test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
           test -f build/enterprise-alm-for-power-platform/latest/delivery-pipeline/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/implementation-setup/index.html
           test -f build/enterprise-alm-for-power-platform/latest/build-process/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifact-management/index.html
           test -f build/enterprise-alm-for-power-platform/latest/dependencies-and-pinning/index.html
@@ -226,7 +225,12 @@ jobs:
           test -f build/enterprise-alm-for-power-platform/latest/power-apps-canvas/index.html
           test -f build/enterprise-alm-for-power-platform/latest/power-automate-cloud-flows/index.html
           test -f build/enterprise-alm-for-power-platform/latest/copilot-studio-agents/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/copilot-studio-harnesses/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/copilot-studio-environments-and-source-control/index.html
           test -f build/enterprise-alm-for-power-platform/latest/copilot-managed-runtime/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/unit-testing-and-static-analysis/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/test-data-and-quality-gates/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/power-platform-dataflows/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent-technologies/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent/fabric-and-power-bi/index.html
           test -f build/enterprise-alm-for-power-platform/latest/adjacent/azure-infrastructure/index.html
@@ -295,8 +299,9 @@ jobs:
               assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
           book_sample = (site / "enterprise-alm-for-power-platform" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
           assert "Implementation with ALM4Dataverse" in book_sample
-          assert "Capability and extension comparison" in book_sample
-          assert "Custom Azure DevOps pipeline" in book_sample and "Custom GitHub Actions workflow" in book_sample
+          assert "Implementing this in your own Azure DevOps or GitHub pipelines" in book_sample
+          assert "Capability and extension comparison" not in book_sample
+          assert "Azure DevOps" in book_sample and "GitHub Actions" in book_sample
           assert "tabbed-set" not in book_sample
           assert 'id="alm-version-select"' not in book_sample
           assert 'id="alm-version-select-mobile"' not in book_sample
@@ -338,7 +343,8 @@ jobs:
           assert 'href="overview/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
-          assert 'href="implementation-setup/"' in guide
+          assert 'href="build-process/"' in guide
+          assert 'href="implementation-setup/"' not in guide
           assert 'href="components-and-platforms/"' in guide
           assert 'href="tools-and-building-blocks/"' in guide
           assert 'href="choosing-azure-devops-or-github/"' in guide
@@ -408,6 +414,8 @@ jobs:
               assert f"enterprise-alm-for-power-platform/stable/{new_page}/" in redirect, old_page
           new_prefix_redirect = (site / "enterprise-alm-for-power-platform" / "quick-answers" / "index.html").read_text(encoding="utf-8")
           assert "stable/overview/" in new_prefix_redirect
+          removed_setup_redirect = (site / "enterprise-alm-for-power-platform" / "implementation-setup" / "index.html").read_text(encoding="utf-8")
+          assert "stable/overview/" in removed_setup_redirect
           legacy_ebook = (site / "power-platform-alm" / "latest" / "ebook" / "power-platform-enterprise-alm-bible.pdf").read_text(encoding="utf-8")
           assert "enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.pdf" in legacy_ebook
           moved_page = (site / "enterprise-alm-for-power-platform" / "artifacts" / "azure-infrastructure" / "index.html").read_text(encoding="utf-8")

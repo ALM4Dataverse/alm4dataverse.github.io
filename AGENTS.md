@@ -78,8 +78,9 @@ instructions for the site live here.
   turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, implementation-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
-  implementation guidance "Implementation with ALM4Dataverse" and the comparison
-  "Capability and extension comparison"; do not use tab terminology in reader-facing prose.
+  implementation guidance "Implementation with ALM4Dataverse" and the provider section
+  "Implementing this in your own Azure DevOps or GitHub pipelines". Route comparison
+  lives in the approach-comparison chapter; do not use tab terminology in reader-facing prose.
   The landing page's perspective note explains that the guide is written by the author of
   ALM4Dataverse and uses it as the primary route; do not restore a neutrality claim that
   contradicts the guide's stated perspective.
