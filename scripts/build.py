@@ -1395,18 +1395,22 @@ def build_azdo_extensions_nav(staged_docs: Path) -> list[Any]:
 
 
 def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
-    files, used, page_link, pages, group = nav_builder(staged_docs)
+    files = {
+        path.relative_to(staged_docs).as_posix()
+        for path in staged_docs.rglob("*.md")
+        if path.name != "AGENTS.md"
+    }
+    used: set[str] = set()
     nav: list[Any] = [{"Home": "index.md"}]
-    getting_started = group(
-        "Getting started",
-        pages(
-            "getting-started.md",
-            "javascript.md",
-            "configuration.md",
-        ),
-    )
-    if getting_started:
-        nav.append(getting_started)
+
+    def link(label: str, rel_path: str) -> dict[str, str] | None:
+        if rel_path not in files:
+            return None
+        used.add(rel_path)
+        return {label: rel_path}
+
+    def section(label: str, entries: list[Any]) -> list[Any]:
+        return {label: [entry for entry in entries if entry]}
 
     rule_files = (
         "rules/dv0001.md",
@@ -1429,23 +1433,42 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
         "rules/dv0111.md",
         "rules/dv0112.md",
     )
-    rule_index = page_link("rules/index.md")
+
     rule_sections: list[Any] = []
+    rule_index = link("All Roslyn rules", "rules/index.md")
     if rule_index:
         rule_sections.append(rule_index)
     for label, rel_paths in (
         ("Client and query rules", rule_files[:7]),
         ("Plug-in and workflow rules", rule_files[7:]),
     ):
-        entries = [entry for entry in (page_link(rel_path) for rel_path in rel_paths) if entry]
-        if entries:
-            rule_sections.append({label: entries})
-    if rule_sections:
-        nav.append({"Rules": rule_sections})
+        entries = [
+            link(first_heading(staged_docs / rel_path), rel_path)
+            for rel_path in rel_paths
+            if rel_path in files
+        ]
+        if any(entries):
+            rule_sections.append(section(label, entries))
 
-    leftovers = sorted(rel for rel in files if rel not in used)
+    dotnet_entries = [
+        link("Getting started", "getting-started.md"),
+        link("Configuration", "configuration.md"),
+    ]
+    if rule_sections:
+        dotnet_entries.append({"Rules": rule_sections})
+    if any(dotnet_entries):
+        nav.append(section(".NET analyzers (Roslyn)", dotnet_entries))
+
+    javascript_entries = [
+        link("Getting started", "javascript.md"),
+        link("Rules and options", "javascript-rules.md"),
+    ]
+    if any(javascript_entries):
+        nav.append(section("JavaScript and TypeScript (ESLint)", javascript_entries))
+
+    leftovers = sorted(rel for rel in files if rel not in used and rel != "index.md")
     if leftovers:
-        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
+        nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
     return nav
 
 

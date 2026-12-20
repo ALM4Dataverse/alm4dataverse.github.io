@@ -15,19 +15,19 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
         <h1>ALM4Dataverse.DataverseAnalyzers</h1>
         <p class="alm-hero__lead">
           Catch performance, reliability, security and maintainability problems in Dataverse
-          code while you type or build. Roslyn analyzers cover plug-in, workflow and .NET client
-          code, and the matching ESLint preset covers JavaScript, TypeScript and React projects.
-          Neither package injects configuration into your repository.
+          code while you type or build. The Roslyn analyzers cover plug-in, workflow and .NET
+          client code, and the matching ESLint preset covers JavaScript, TypeScript and React
+          projects. Neither package injects configuration into your repository.
         </p>
         <div class="alm-hero__actions">
-          <a class="alm-btn alm-btn--primary" href="getting-started/">Get started</a>
-          <a class="alm-btn alm-btn--ghost" href="rules/">Rule reference</a>
+          <a class="alm-btn alm-btn--primary" href="getting-started/">C# and .NET analyzers</a>
+          <a class="alm-btn alm-btn--ghost" href="javascript/">JavaScript and TypeScript</a>
         </div>
         <div class="alm-hero__meta">
+          <span>Roslyn rules</span>
+          <span>ESLint preset</span>
           <span>Plug-ins and workflows</span>
-          <span>.NET clients</span>
-          <span>JavaScript and TypeScript</span>
-          <span>SDK-style and legacy projects</span>
+          <span>Web resources and Power Apps</span>
           <span>No injected configuration</span>
         </div>
       </div>
@@ -44,28 +44,28 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
           <li>
             <a href="javascript/">
               <span class="alm-glyph alm-i-terminal alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Lint JavaScript and TypeScript</strong>
-              <span>Add the ESLint preset for Dataverse web resources and Power Apps code.</span>
+              <strong>Install the ESLint preset</strong>
+              <span>Add the npm package to Dataverse JavaScript, TypeScript or React projects.</span>
             </a>
           </li>
           <li>
             <a href="rules/">
               <span class="alm-glyph alm-i-book alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Browse every rule</strong>
-              <span>See what each rule detects, why it matters and how to fix it.</span>
+              <strong>Browse Roslyn rules</strong>
+              <span>See what each C# diagnostic detects, why it matters and how to fix it.</span>
             </a>
           </li>
           <li>
-            <a href="rules/#plug-in-and-workflow-rules">
-              <span class="alm-glyph alm-i-plug alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Review plug-in rules</strong>
-              <span>Find unsafe design, sandbox violations and registration problems.</span>
+            <a href="javascript-rules/">
+              <span class="alm-glyph alm-i-list-check alm-start-card__icon" aria-hidden="true"></span>
+              <strong>Review JavaScript rules</strong>
+              <span>Check FetchXML and OData escaping rules and sanitizer options.</span>
             </a>
           </li>
           <li>
             <a href="configuration/">
               <span class="alm-glyph alm-i-shield-check alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Configure severities</strong>
+              <strong>Configure Roslyn rules</strong>
               <span>Use <code>.editorconfig</code>, categories and justified suppressions.</span>
             </a>
           </li>
@@ -77,33 +77,38 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>What the analyzers check</h2>
-        <p>Roslyn rules for Dataverse server-side extensions and .NET clients, plus an ESLint preset for JavaScript and TypeScript.</p>
+        <h2>A package for each Dataverse codebase</h2>
+        <p>Roslyn analyzers for C# and .NET, plus an ESLint preset for JavaScript, TypeScript and React.</p>
       </div>
       <div class="alm-link-grid">
+        <a class="alm-link-card" href="getting-started/">
+          <span class="alm-icon-tile alm-i-download" aria-hidden="true"></span>
+          <strong>.NET analyzers</strong>
+          <span>Install <code>ALM4Dataverse.DataverseAnalyzers</code> for plug-ins, workflows and .NET client applications.</span>
+        </a>
+        <a class="alm-link-card" href="javascript/">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
+          <strong>ESLint preset</strong>
+          <span>Install <code>@alm4dataverse/dataverse-analyzers</code> to compose ESLint, TypeScript, React Hooks and Power Apps checker rules.</span>
+        </a>
         <a class="alm-link-card" href="rules/#client-and-query-rules">
           <span class="alm-icon-tile alm-i-search" aria-hidden="true"></span>
           <strong>Queries and .NET clients</strong>
-          <span>Spot all-column queries, legacy <code>CrmServiceClient</code>, hard-coded secrets and URLs, undisposed <code>ServiceClient</code> instances, unpublished metadata requests and hard-coded column names.</span>
+          <span>Spot all-column queries, legacy <code>CrmServiceClient</code>, hard-coded secrets and URLs, undisposed <code>ServiceClient</code> instances and hard-coded column names.</span>
         </a>
         <a class="alm-link-card" href="rules/#plug-in-and-workflow-rules">
           <span class="alm-icon-tile alm-i-plug" aria-hidden="true"></span>
           <strong>Plug-ins and workflows</strong>
-          <span>Catch stateful plug-in classes, unsupported parallel or batch work, file I/O, console output, unsafe exceptions, recursive execution, external HTTP settings and registration problems.</span>
+          <span>Catch stateful plug-in classes, unsupported parallel or batch work, file I/O, console output, unsafe exceptions and registration problems.</span>
         </a>
-        <a class="alm-link-card" href="rules/">
-          <span class="alm-icon-tile alm-i-book" aria-hidden="true"></span>
-          <strong>Sources for every rule</strong>
-          <span>Each rule page explains the problem, shows examples, describes fixes and links to Microsoft documentation and community blogs and videos.</span>
-        </a>
-        <a class="alm-link-card" href="javascript/">
-          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
-          <strong>JavaScript and TypeScript</strong>
-          <span>Compose ESLint, typescript-eslint, React Hooks, Power Apps checker rules and FetchXML/OData query construction rules in one preset.</span>
+        <a class="alm-link-card" href="javascript-rules/">
+          <span class="alm-icon-tile alm-i-list-check" aria-hidden="true"></span>
+          <strong>FetchXML and OData rules</strong>
+          <span>Flag unescaped dynamic values in client-side FetchXML and OData queries, with configurable helper names.</span>
         </a>
         <a class="alm-link-card" href="configuration/">
           <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
-          <strong>Configurable per project</strong>
+          <strong>Configuration</strong>
           <span>Set Roslyn severities in <code>.editorconfig</code>, configure ESLint overrides and justify reviewed exceptions.</span>
         </a>
       </div>
@@ -114,23 +119,23 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>How it fits your build</h2>
-        <p>Install once, keep the diagnostics visible in your IDE and CI, and configure only the rules your project needs.</p>
+        <p>Install the package for your codebase, review findings in the editor and CI, and configure only the rules your project needs.</p>
       </div>
       <div class="alm-steps">
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>INSTALL</span>
-          <p>Reference the <code>ALM4Dataverse.DataverseAnalyzers</code> NuGet package or the <code>@alm4dataverse/dataverse-analyzers</code> ESLint preset.</p>
-          <a href="getting-started/">Install and verify &rarr;</a>
+          <p>Reference the <code>ALM4Dataverse.DataverseAnalyzers</code> NuGet package or the <code>@alm4dataverse/dataverse-analyzers</code> npm preset.</p>
+          <a href="getting-started/">Install .NET analyzers &rarr;</a>
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-eye" aria-hidden="true"></span>REVIEW</span>
-          <p>See diagnostics in the editor and build output, with help links that open the explanation for each rule.</p>
-          <a href="rules/">Open the rule reference &rarr;</a>
+          <p>See Roslyn diagnostics in the build and IDE, and ESLint findings from <code>npm run lint</code> or your editor.</p>
+          <a href="rules/">Open the Roslyn rules &rarr;</a>
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-check-square" aria-hidden="true"></span>CONFIGURE</span>
-          <p>Choose severities per rule or category and document any justified suppressions in source.</p>
-          <a href="configuration/">Configure rules &rarr;</a>
+          <p>Choose rule severities, set ESLint overrides and document any justified suppressions in source.</p>
+          <a href="configuration/">Configure Roslyn rules &rarr;</a>
         </article>
       </div>
     </div>
@@ -139,7 +144,7 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>Start with these rules</h2>
+        <h2>Start with these checks</h2>
         <p>High-impact rules that commonly catch defects in Dataverse code.</p>
       </div>
       <div class="alm-link-grid">
@@ -153,29 +158,29 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
           <strong>DV0003: Avoid secrets in connection strings</strong>
           <span>Keep client secrets, passwords and tokens out of source.</span>
         </a>
-        <a class="alm-link-card" href="rules/dv0005/">
-          <span class="alm-icon-tile alm-i-check-square" aria-hidden="true"></span>
-          <strong>DV0005: Dispose ServiceClient instances</strong>
-          <span>Manage <code>ServiceClient</code> lifetime with <code>using</code> or a factory.</span>
-        </a>
         <a class="alm-link-card" href="rules/dv0101/">
           <span class="alm-icon-tile alm-i-plug" aria-hidden="true"></span>
           <strong>DV0101: IPlugin implementations must be stateless</strong>
           <span>Keep request state local to each plugin execution.</span>
-        </a>
-        <a class="alm-link-card" href="rules/dv0110/">
-          <span class="alm-icon-tile alm-i-list-check" aria-hidden="true"></span>
-          <strong>DV0110: Update plugin registrations need filtering attributes</strong>
-          <span>Stop update steps from running on every column change.</span>
         </a>
         <a class="alm-link-card" href="rules/dv0112/">
           <span class="alm-icon-tile alm-i-alert" aria-hidden="true"></span>
           <strong>DV0112: Avoid blocking async calls in plugins and workflows</strong>
           <span>Understand the synchronous pipeline and safe external-call pattern.</span>
         </a>
+        <a class="alm-link-card" href="javascript-rules/#no-unsafe-fetchxml">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
+          <strong>no-unsafe-fetchxml</strong>
+          <span>Escape dynamic values interpolated into FetchXML strings.</span>
+        </a>
+        <a class="alm-link-card" href="javascript-rules/#no-unsafe-odata-query">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
+          <strong>no-unsafe-odata-query</strong>
+          <span>Escape dynamic values in OData queries and Dataverse Web API URLs.</span>
+        </a>
       </div>
       <p class="alm-help-line">
-        Read the <a href="rules/">full rule reference</a> for every diagnostic and its sources.
+        Read the <a href="rules/">full Roslyn rule reference</a> or the <a href="javascript-rules/">JavaScript rule reference</a>.
       </p>
     </div>
   </section>
