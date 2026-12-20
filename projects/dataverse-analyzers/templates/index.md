@@ -113,6 +113,12 @@ description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-
           <span>Set Roslyn severities in <code>.editorconfig</code>, configure ESLint overrides and justify reviewed exceptions.</span>
         </a>
       </div>
+      <p class="alm-help-line">
+        <strong>Side note:</strong> Both packages are standalone and work without ALM4Dataverse.
+        When <code>staticAnalysis.enforce = $true</code> is enabled, ALM4Dataverse automatically
+        enforces that these analyzers are used by detected projects in an ALM4Dataverse-managed
+        repository. <a href="https://alm4dataverse.github.io/stable/setup/static-analysis/">Read about static analysis in ALM4Dataverse</a>.
+      </p>
     </div>
   </section>
 
