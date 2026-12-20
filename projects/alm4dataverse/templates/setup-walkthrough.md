@@ -13,28 +13,28 @@ workflows or pipelines in XrmToolBox, for **Azure DevOps** or **GitHub Actions**
   <article class="alm-walkthrough-card">
     <h3>Desktop · 16:9</h3>
     <div class="alm-video-frame alm-video-frame--landscape">
-      <iframe src="https://www.youtube-nocookie.com/embed/2imlh0t2YkI?rel=0" title="ALM4Dataverse setup walkthrough - short 16:9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/H9ZIdWoJZZ4?rel=0" title="ALM4Dataverse setup walkthrough - short 16:9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p>The one-minute tour: title, prerequisites, guided setup in XrmToolBox, preview and confirm, the power slide, and the project dashboard in action.</p>
-    <p><a class="alm-walkthrough-link" href="https://youtu.be/2imlh0t2YkI">Watch the short 16:9 walkthrough on YouTube</a></p>
+    <p><a class="alm-walkthrough-link" href="https://youtu.be/H9ZIdWoJZZ4">Watch the short 16:9 walkthrough on YouTube</a></p>
   </article>
   <article class="alm-walkthrough-card">
     <h3>Mobile · 9:16</h3>
     <div class="alm-video-frame alm-video-frame--portrait">
-      <iframe src="https://www.youtube-nocookie.com/embed/86zKO_K0o84?rel=0" title="ALM4Dataverse setup walkthrough - short 9:16" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/GdJ1R_N9XmE?rel=0" title="ALM4Dataverse setup walkthrough - short 9:16" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <p>The same one-minute walkthrough reflowed for mobile and YouTube Shorts.</p>
-    <p><a class="alm-walkthrough-link" href="https://youtube.com/shorts/86zKO_K0o84">Watch the mobile short on YouTube</a></p>
+    <p><a class="alm-walkthrough-link" href="https://youtube.com/shorts/GdJ1R_N9XmE">Watch the mobile short on YouTube</a></p>
   </article>
 </div>
 
 ## Detailed walkthrough (3:30)
 
 <div class="alm-video-frame alm-video-frame--landscape alm-video-frame--wide">
-  <iframe src="https://www.youtube-nocookie.com/embed/PF1CcPCspes?rel=0" title="ALM4Dataverse setup walkthrough - detailed 16:9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <iframe src="https://www.youtube-nocookie.com/embed/fZJXKnKAPrk?rel=0" title="ALM4Dataverse setup walkthrough - detailed 16:9" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
-<p class="alm-walkthrough-caption">Take the longer tour of guided setup, including every setup step, the project dashboard, and the closing checklist. <a class="alm-walkthrough-link" href="https://youtu.be/PF1CcPCspes">Watch the detailed walkthrough on YouTube</a></p>
+<p class="alm-walkthrough-caption">Take the longer tour of guided setup, including every setup step, the project dashboard, and the closing checklist. <a class="alm-walkthrough-link" href="https://youtu.be/fZJXKnKAPrk">Watch the detailed walkthrough on YouTube</a></p>
 
 ## What the walkthrough covers
 
