@@ -80,6 +80,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      - name: Checkout Dataverse.Analyzers documentation source
+        uses: actions/checkout@v4
+        with:
+          repository: ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers
+          ref: main
+          path: source-dataverse-analyzers
+          fetch-depth: 1
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -151,6 +160,14 @@ jobs:
             --selector-version latest \
             --ref main \
             --site-url https://alm4dataverse.github.io/powershell-toolbox/latest/
+          python scripts/build.py build \
+            --project dataverse-analyzers \
+            --source-root source-dataverse-analyzers \
+            --output-dir build/dataverse-analyzers/latest \
+            --version latest \
+            --selector-version latest \
+            --ref main \
+            --site-url https://alm4dataverse.github.io/dataverse-analyzers/latest/
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/setup-walkthrough/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
@@ -211,10 +228,14 @@ jobs:
           test -f build/azdo-extensions/latest/index.html
           test -f build/alm4dataverse-toolbox/latest/index.html
           test -f build/powershell-toolbox/latest/index.html
+          test -f build/dataverse-analyzers/latest/index.html
+          test -f build/dataverse-analyzers/latest/rules/index.html
+          test -f build/dataverse-analyzers/latest/rules/dv0001/index.html
+          test -f build/dataverse-analyzers/latest/rules/dv0112/index.html
           test ! -e build/alm4dataverse/latest/sitemap.xml
           test ! -e build/alm4dataverse/latest/sitemap.xml.gz
           mkdir -p validate-versions validate-manifests
-          for project in alm4dataverse enterprise-alm-for-power-platform powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox; do
+          for project in alm4dataverse enterprise-alm-for-power-platform powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox dataverse-analyzers; do
             mkdir -p "validate-versions/${project}"
             cp -R "build/${project}/latest" "validate-versions/${project}/latest"
             printf '{"project":"%s","stable":null,"builds":[{"version":"latest"}],"selector":[{"version":"latest"}]}\n' "${project}" > "validate-manifests/${project}.json"
@@ -243,6 +264,7 @@ jobs:
               "azdo-extensions",
               "alm4dataverse-toolbox",
               "powershell-toolbox",
+              "dataverse-analyzers",
           )
           pages = list((site / "enterprise-alm-for-power-platform" / "latest").rglob("index.html"))
           assert pages, "missing built book pages"

@@ -25,6 +25,7 @@ env:
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
   ALM4DATAVERSE_TOOLBOX_REPOSITORY: alm4dataverse/ALM4Dataverse-ToolboxPlugins
   POWERSHELL_TOOLBOX_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell-ToolboxPlugins
+  DATAVERSE_ANALYZERS_REPOSITORY: ALM4Dataverse/ALM4Dataverse.DataverseAnalyzers
   GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
   BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
 
@@ -81,6 +82,11 @@ jobs:
             --source-repo "https://github.com/${POWERSHELL_TOOLBOX_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/powershell-toolbox.json
+          python3 scripts/build.py versions \
+            --project dataverse-analyzers \
+            --source-repo "https://github.com/${DATAVERSE_ANALYZERS_REPOSITORY}.git" \
+            --limit 10 \
+            --output manifests/dataverse-analyzers.json
           python3 - <<'PY' > builds.json
           import json
           builds = []
@@ -92,6 +98,7 @@ jobs:
               "azdo-extensions",
               "alm4dataverse-toolbox",
               "powershell-toolbox",
+              "dataverse-analyzers",
           ):
               with open(f"manifests/{project}.json", encoding="utf-8") as handle:
                   builds.extend(json.load(handle)["builds"])
@@ -185,6 +192,7 @@ jobs:
             azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;
             alm4dataverse-toolbox) project_base="${pages_base}alm4dataverse-toolbox/" ;;
             powershell-toolbox) project_base="${pages_base}powershell-toolbox/" ;;
+            dataverse-analyzers) project_base="${pages_base}dataverse-analyzers/" ;;
             *) echo "Unknown documentation project: ${DOCS_PROJECT}" >&2; exit 1 ;;
           esac
           args=(
