@@ -4,21 +4,20 @@ hide:
   - toc
   - path
 title: ALM4Dataverse.DataverseAnalyzers
-description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activities and .NET applications using ServiceClient.
+description: Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-ins, workflows, JavaScript, TypeScript, React and .NET client applications.
 ---
 
 <div class="alm-home">
   <section class="alm-hero">
     <div class="alm-hero__inner">
       <div class="alm-hero__copy">
-        <div class="alm-hero__eyebrow">Roslyn analyzers for Microsoft Dataverse</div>
+        <div class="alm-hero__eyebrow">Roslyn and ESLint analyzers for Microsoft Dataverse</div>
         <h1>ALM4Dataverse.DataverseAnalyzers</h1>
         <p class="alm-hero__lead">
           Catch performance, reliability, security and maintainability problems in Dataverse
-          plug-in, workflow and .NET client code while you type or build. The analyzer package
-          covers query columns, <code>ServiceClient</code> use and lifetime, plug-in sandbox
-          rules and registration attributes, and it does not inject configuration into your
-          repository.
+          code while you type or build. Roslyn analyzers cover plug-in, workflow and .NET client
+          code, and the matching ESLint preset covers JavaScript, TypeScript and React projects.
+          Neither package injects configuration into your repository.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/">Get started</a>
@@ -26,7 +25,8 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
         </div>
         <div class="alm-hero__meta">
           <span>Plug-ins and workflows</span>
-          <span>ServiceClient and .NET clients</span>
+          <span>.NET clients</span>
+          <span>JavaScript and TypeScript</span>
           <span>SDK-style and legacy projects</span>
           <span>No injected configuration</span>
         </div>
@@ -37,8 +37,15 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
           <li>
             <a href="getting-started/">
               <span class="alm-glyph alm-i-download alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Install the analyzer</strong>
+              <strong>Install the .NET analyzer</strong>
               <span>Add the NuGet package to SDK-style or legacy .NET Framework projects.</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript/">
+              <span class="alm-glyph alm-i-terminal alm-start-card__icon" aria-hidden="true"></span>
+              <strong>Lint JavaScript and TypeScript</strong>
+              <span>Add the ESLint preset for Dataverse web resources and Power Apps code.</span>
             </a>
           </li>
           <li>
@@ -70,8 +77,8 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>What the analyzer checks</h2>
-        <p>Focused rules for Dataverse server-side extensions and modern .NET clients.</p>
+        <h2>What the analyzers check</h2>
+        <p>Roslyn rules for Dataverse server-side extensions and .NET clients, plus an ESLint preset for JavaScript and TypeScript.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="rules/#client-and-query-rules">
@@ -89,10 +96,15 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
           <strong>Sources for every rule</strong>
           <span>Each rule page explains the problem, shows examples, describes fixes and links to Microsoft documentation and community blogs and videos.</span>
         </a>
+        <a class="alm-link-card" href="javascript/">
+          <span class="alm-icon-tile alm-i-terminal" aria-hidden="true"></span>
+          <strong>JavaScript and TypeScript</strong>
+          <span>Compose ESLint, typescript-eslint, React Hooks, Power Apps checker rules and FetchXML/OData query construction rules in one preset.</span>
+        </a>
         <a class="alm-link-card" href="configuration/">
           <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
           <strong>Configurable per project</strong>
-          <span>Set rule or category severity in <code>.editorconfig</code>, promote security findings to errors and suppress reviewed exceptions with a justification.</span>
+          <span>Set Roslyn severities in <code>.editorconfig</code>, configure ESLint overrides and justify reviewed exceptions.</span>
         </a>
       </div>
     </div>
@@ -107,7 +119,7 @@ description: Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activit
       <div class="alm-steps">
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>INSTALL</span>
-          <p>Reference the <code>ALM4Dataverse.DataverseAnalyzers</code> NuGet package in your plug-in, workflow or client project.</p>
+          <p>Reference the <code>ALM4Dataverse.DataverseAnalyzers</code> NuGet package or the <code>@alm4dataverse/dataverse-analyzers</code> ESLint preset.</p>
           <a href="getting-started/">Install and verify &rarr;</a>
         </article>
         <article class="alm-step">

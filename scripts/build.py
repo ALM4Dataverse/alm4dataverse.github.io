@@ -216,8 +216,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "logo_path": "logo.svg",
         "logo_wordmark": True,
         "favicon_path": "icon.svg",
-        "seo_title": "ALM4Dataverse.DataverseAnalyzers documentation - Roslyn analyzers for Microsoft Dataverse",
-        "seo_description": "Roslyn analyzers for Microsoft Dataverse plug-ins, workflow activities and .NET applications using ServiceClient.",
+        "seo_title": "ALM4Dataverse.DataverseAnalyzers documentation - Roslyn and ESLint analyzers for Microsoft Dataverse",
+        "seo_description": "Roslyn analyzers and an ESLint preset for Microsoft Dataverse plug-ins, workflows and JavaScript, TypeScript, React or .NET client applications.",
         "seo_operating_system": "Windows, Linux, macOS",
     },
     "fake4dataverse": {
@@ -1401,6 +1401,7 @@ def build_dataverse_analyzers_nav(staged_docs: Path) -> list[Any]:
         "Getting started",
         pages(
             "getting-started.md",
+            "javascript.md",
             "configuration.md",
         ),
     )
