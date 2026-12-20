@@ -63,9 +63,10 @@ instructions for the site live here.
   delivery. Keep them comparison and context only, never implementation sections or an
   implementation route, and link the source repository's `approach-comparison.md` page as the
   base comparison. Dataverse Git integration is comparison and context only where relevant.
-  Repeated ALM4Dataverse setup belongs in the shared `implementation-setup.md` chapter, linked
-  from each chapter's Implementation with ALM4Dataverse section; those sections add only
-  topic-specific notes and quirks. The split of labour is strict: the guide teaches concepts,
+  Setup belongs in ALM4Dataverse documentation, not in the guide: the former shared
+  `implementation-setup` chapter is removed (its URL redirects to the overview), and
+  implementation sections add only short topic-specific approach notes, quirks and
+  limits linked to ALM4Dataverse detail pages — never a shared baseline link. The split of labour is strict: the guide teaches concepts,
   best practices and why (technology-independent first) plus a short ALM4Dataverse approach
   per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
   the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
