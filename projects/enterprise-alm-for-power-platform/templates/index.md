@@ -106,7 +106,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div>
             <h3><a href="components-and-platforms/">Components and platforms</a></h3>
             <p>Playbooks for how each component or platform surface changes the release contract: solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
-            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="copilot-studio-agents/">Copilot Studio</a><a href="copilot-studio-harnesses/">Harnesses</a><a href="copilot-studio-environments-and-source-control/">Environments and source</a></p>
+            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="power-platform-dataflows/">Dataflows</a><a href="copilot-studio-agents/">Copilot Studio</a><a href="copilot-studio-harnesses/">Harnesses</a><a href="copilot-studio-environments-and-source-control/">Environments and source</a></p>
           </div>
         </article>
         <article class="book-part">

@@ -1305,6 +1305,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
             "Apps and agents",
             chapter("Power Apps canvas apps", "power-apps-canvas.md"),
             chapter("Power Automate cloud flows", "power-automate-cloud-flows.md"),
+            chapter("Power Platform dataflows", "power-platform-dataflows.md"),
             chapter("Copilot Studio agents and harness", "copilot-studio-agents.md"),
             chapter("Copilot Studio harnesses and model lifecycle", "copilot-studio-harnesses.md"),
             chapter("Copilot Studio environments and source control", "copilot-studio-environments-and-source-control.md"),
