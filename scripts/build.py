@@ -782,6 +782,10 @@ def page_banner_html(capabilities_for_page: list[str], compatibility: dict[str, 
     highest_first = max((item.get("firstSupported") or "" for item in non_core), key=lambda value: parse_version(value))
     labels = [display_label(str(item["label"])) for item in non_core]
     first_versions = sorted({str(item.get("firstSupported")) for item in non_core if item.get("firstSupported")})
+    if not first_versions:
+        # Capabilities that only exist in a floating profile have no fixed first
+        # release to name yet; skip the banner instead of failing the build.
+        return ""
     profiles = compatibility.get("profiles", [])
     pinned = [profile for profile in profiles if not profile.get("floating")]
     if len(non_core) == 1:
@@ -1513,6 +1517,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "concepts/application-repository.md",
                 "concepts/glossary.md",
                 "concepts/responsibilities.md",
+                "concepts/versioning-and-pinning.md",
             ),
         ),
     )
@@ -1528,10 +1533,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/automated-setup.md",
                 "setup/console-setup.md",
                 "setup/alternative-launch-options.md",
-                "setup/launcher-integration.md",
                 "setup/apply-committed-config.md",
                 "setup/shared-repository-updates.md",
-                "setup/platform-pricing-and-limits.md",
             ),
         ),
         group(
@@ -1558,6 +1561,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/data-configuration.md",
                 "setup/d365-apps.md",
                 "setup/classic-power-pages.md",
+                "setup/cmr.md",
+                "setup/fabric.md",
                 "setup/sharepoint-pnp.md",
             ),
         ),
@@ -1567,7 +1572,10 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/assets-and-hooks.md",
                 "setup/infrastructure-modules.md",
                 "setup/dataverse-runtime-values.md",
+                "setup/environment-value-sources.md",
                 "setup/configuration-settings.md",
+                "setup/deployment-assurance.md",
+                "setup/playwright-tests.md",
                 "setup/security-assignments.md",
                 "setup/runtime-dependencies.md",
                 "setup/build-export-tuning.md",
@@ -1585,6 +1593,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/exporting-changes.md",
                 "usage/building-releases.md",
                 "usage/deploying.md",
+                "usage/environment-analysis.md",
                 "usage/importing-changes.md",
                 "usage/branching-strategies.md",
             ),
@@ -1595,9 +1604,15 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/adding-dataverse-components.md",
                 "usage/adding-azure-resources.md",
                 "usage/versioning-configuration-data.md",
+                "usage/environment-value-sources.md",
                 "usage/writing-hooks.md",
+                "usage/adding-ui-tests.md",
+                "usage/deployment-assurance.md",
                 "usage/managed-identities.md",
                 "usage/security-assignments.md",
+                "usage/copilot-managed-runtime-apps.md",
+                "usage/powerbi-fabric.md",
+                "usage/sharepoint-pnp-templates.md",
                 "setup/project-dashboard.md",
             ),
         ),
@@ -1633,14 +1648,17 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/environment.md",
                 "cli/identity.md",
                 "cli/value.md",
+                "cli/value-source.md",
                 "cli/solution.md",
                 "cli/solution-check.md",
                 "cli/d365-app.md",
                 "cli/classic-pages.md",
+                "cli/cmr.md",
                 "cli/data.md",
                 "cli/asset.md",
                 "cli/hook.md",
                 "cli/sharepoint.md",
+                "cli/fabric.md",
                 "cli/infrastructure-module.md",
                 "cli/setting.md",
                 "cli/runner.md",
@@ -1648,6 +1666,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/runtime.md",
                 "cli/deployment.md",
                 "cli/config.md",
+                "cli/assurance.md",
+                "cli/workaround.md",
             ),
         ),
         group("Lifecycle", pages("cli/change-set.md", "cli/plan.md", "cli/apply.md", "cli/result.md")),
@@ -1658,6 +1678,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/export.md",
                 "cli/build.md",
                 "cli/compare.md",
+                "cli/playwright.md",
                 "cli/deploy.md",
                 "cli/run.md",
                 "cli/approval.md",
@@ -1677,6 +1698,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             "config/azdo-environment-service-connection.md",
             "config/azdo-environment-variable-group.md",
             "config/example-hooks/data-import-export.md",
+            "config/example-hooks/deployment-smoke-test.md",
+            "setup/platform-pricing-and-limits.md",
         ),
     )
     if reference:
@@ -1693,6 +1716,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "development/powershell.md",
                 "development/setup-e2e.md",
                 "development/platform-cli-plan.md",
+                "development/powerbi-fabric-integration-plan.md",
+                "setup/launcher-integration.md",
             ),
         ),
     )
@@ -1700,6 +1725,11 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         nav.append(maintainers)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
+        print(
+            f"WARNING: {len(leftovers)} ALM4Dataverse documentation page(s) are not listed in "
+            f"navigation and will appear under 'More': {', '.join(leftovers)}",
+            file=sys.stderr,
+        )
         nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
     return nav
 
