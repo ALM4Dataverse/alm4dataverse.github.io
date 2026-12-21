@@ -90,9 +90,17 @@ BOOK_TITLE = "Enterprise ALM for Power Platform"
 BOOK_SUBTITLE = "Using ALM4Dataverse"
 BOOK_AUTHOR = "Rob Wood"
 BOOK_YEAR = "2026"
-BOOK_EDITION = "Edition 1.0"
+DEFAULT_GUIDE_VERSION = "2.2.0"
 BOOK_URL = "https://alm4dataverse.github.io/enterprise-alm-for-power-platform/"
 NEUTRALITY_LINK = "https://alm4dataverse.github.io/"
+APPROACH_COMPARISON_LINK = "https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/"
+
+
+def _pdf_link(href: str, inner: str) -> str:
+    return (
+        f'<a href="{html.escape(href, quote=True)}">'
+        f'<font color="{RED_DEEP_HEX}"><u>{inner}</u></font></a>'
+    )
 
 PDF_STYLES: dict[str, ParagraphStyle] = {}
 FONT_BODY = "Helvetica"
@@ -548,7 +556,7 @@ def _inline_markup(
     if name == "a":
         href = _resolve_link(str(node.get("href", "")), chapter)
         if href and link_all:
-            return f'<a href="{html.escape(href, quote=True)}">{inner}</a>'
+            return _pdf_link(href, inner)
         return inner
     if name in {"span", "small", "abbr", "cite", "q", "s", "del", "ins", "label"}:
         return inner
@@ -721,9 +729,10 @@ class CalloutBox(Flowable):
 class FrontMatterFlowable(Flowable):
     """Paints the cover on page one."""
 
-    def __init__(self, logo_path: Path | None) -> None:
+    def __init__(self, logo_path: Path | None, guide_version: str = DEFAULT_GUIDE_VERSION) -> None:
         super().__init__()
         self.logo_path = logo_path
+        self.guide_version = guide_version
         self.width = A4_WIDTH
         self.height = A4_HEIGHT
 
@@ -732,7 +741,7 @@ class FrontMatterFlowable(Flowable):
 
     def draw(self) -> None:
         c = self.canv
-        _draw_cover(c, self.logo_path, A4_WIDTH, A4_HEIGHT)
+        _draw_cover(c, self.logo_path, A4_WIDTH, A4_HEIGHT, self.guide_version)
 
 
 def _draw_cover(
@@ -740,6 +749,7 @@ def _draw_cover(
     logo_path: Path | None,
     width: float,
     height: float,
+    guide_version: str = DEFAULT_GUIDE_VERSION,
 ) -> None:
     c.saveState()
     # Deep navy cover with a subtle vertical tonal gradient.
@@ -843,7 +853,7 @@ def _draw_cover(
     c.drawString(margin_x, 75, BOOK_AUTHOR)
     c.setFillColor(label_col)
     c.setFont(FONT_MONO, 6.8)
-    c.drawRightString(right, 75, f"EDITION 1.0  ·  {BOOK_YEAR}")
+    c.drawRightString(right, 75, f"VERSION {guide_version}  ·  {BOOK_YEAR}")
     c.setFillColor(teal_light)
     c.setFont(FONT_MONO_BOLD, 6.8)
     c.drawString(margin_x, 54, "ALM4DATAVERSE")
@@ -856,6 +866,7 @@ class _EbookBuilder(BaseDocTemplate):
         filename: str,
         *,
         logo_path: Path | None,
+        guide_version: str = DEFAULT_GUIDE_VERSION,
     ) -> None:
         super().__init__(
             filename,
@@ -870,6 +881,7 @@ class _EbookBuilder(BaseDocTemplate):
             creator="ALM4Dataverse Enterprise ALM for Power Platform documentation build",
         )
         self.logo_path = logo_path
+        self.guide_version = guide_version
         self._chapter_title = ""
         cover_frame = Frame(0, 0, A4_WIDTH, A4_HEIGHT, id="cover", showBoundary=0)
         front_frame = Frame(
@@ -899,7 +911,7 @@ class _EbookBuilder(BaseDocTemplate):
     def _on_page(self, canv: pdfcanvas.Canvas, doc: BaseDocTemplate) -> None:
         template = doc.pageTemplate.id
         if template == "cover":
-            _draw_cover(canv, self.logo_path, A4_WIDTH, A4_HEIGHT)
+            _draw_cover(canv, self.logo_path, A4_WIDTH, A4_HEIGHT, self.guide_version)
             return
         canv.saveState()
         canv.setFillColor(PAPER)
@@ -910,7 +922,7 @@ class _EbookBuilder(BaseDocTemplate):
         canv.drawString(MARGIN_LEFT, top_y, "ENTERPRISE ALM FOR POWER PLATFORM")
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.8)
-        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, "EDITION 1.0")
+        canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, top_y, f"VERSION {self.guide_version}")
         canv.setStrokeColor(BORDER)
         canv.setLineWidth(0.65)
         canv.line(MARGIN_LEFT, top_y - 5, A4_WIDTH - MARGIN_RIGHT, top_y - 5)
@@ -923,7 +935,7 @@ class _EbookBuilder(BaseDocTemplate):
         canv.line(MARGIN_LEFT, foot_y + 9, A4_WIDTH - MARGIN_RIGHT, foot_y + 9)
         canv.setFillColor(MUTED)
         canv.setFont(FONT_MONO, 6.7)
-        canv.drawString(MARGIN_LEFT, foot_y, "Edition 1.0")
+        canv.drawString(MARGIN_LEFT, foot_y, f"Version {self.guide_version}")
         canv.setFillColor(INK)
         canv.setFont(FONT_MONO_BOLD, 7.2)
         canv.drawRightString(A4_WIDTH - MARGIN_RIGHT, foot_y, f"Page {doc.page}")
@@ -1429,7 +1441,7 @@ def _make_image_flowable(
 # ---------------------------------------------------------------------------
 
 
-def _front_matter_story() -> list[Flowable]:
+def _front_matter_story(guide_version: str = DEFAULT_GUIDE_VERSION) -> list[Flowable]:
     _setup_styles()
     flowables: list[Flowable] = []
     flowables.append(Spacer(1, 8))
@@ -1460,9 +1472,9 @@ def _front_matter_story() -> list[Flowable]:
         CalloutBox(
             [
                 Paragraph(
-                    "This guide is written by the <a href=\""
-                    + html.escape(NEUTRALITY_LINK, quote=True)
-                    + "\">author of ALM4Dataverse</a> and uses <b>ALM4Dataverse</b> as the primary enterprise implementation route. "
+                    "This guide is written by the "
+                    + _pdf_link(NEUTRALITY_LINK, "author of ALM4Dataverse")
+                    + " and uses <b>ALM4Dataverse</b> as the primary enterprise implementation route. "
                     "It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an "
                     "alternative, with the work needed to own that route, and "
                     "ALM4Dataverse's own responsibilities and limits are called out where they matter.",
@@ -1491,8 +1503,8 @@ def _front_matter_story() -> list[Flowable]:
             "licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary "
             "data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits "
             "simple single-solution cases, not enterprise delivery. Read the "
-            "<a href=\"https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/\">comparison of approaches</a> "
-            "for the detail.",
+            + _pdf_link(APPROACH_COMPARISON_LINK, "comparison of approaches")
+            + " for the detail.",
             PDF_STYLES["body"],
         )
     )
@@ -1521,16 +1533,17 @@ def _build_pdf(
     chapters: list[_Chapter],
     output_dir: Path,
     out_path: Path,
+    guide_version: str = DEFAULT_GUIDE_VERSION,
 ) -> None:
     _setup_styles()
     logo = output_dir / "assets" / "images" / "logo.png"
-    doc = _EbookBuilder(str(out_path), logo_path=logo)
+    doc = _EbookBuilder(str(out_path), logo_path=logo, guide_version=guide_version)
     story: list[Flowable] = [
         Spacer(1, 0.1),
         NextPageTemplate("front"),
         PageBreak(),
     ]
-    story.extend(_front_matter_story())
+    story.extend(_front_matter_story(guide_version))
     story.append(PageBreak())
     story.append(Paragraph("Contents", PDF_STYLES["contents_title"]))
     toc = TableOfContents()
@@ -1639,7 +1652,7 @@ hr { border: 0; border-top: 1px solid #d7e0e3; margin: 1.3em 0; }
 """.strip()
 
 
-def _epub_frontmatter_html() -> str:
+def _epub_frontmatter_html(guide_version: str = DEFAULT_GUIDE_VERSION) -> str:
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en-GB" xml:lang="en-GB">
 <head>
@@ -1655,7 +1668,7 @@ def _epub_frontmatter_html() -> str:
   <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This guide is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an alternative, with the work needed to own that route, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
   <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Configuring in ALM4Dataverse</strong>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup paths and configuration underneath and links to ALM4Dataverse documentation, followed by <strong>Implementing this in your own Azure DevOps or GitHub pipelines</strong> for custom Azure DevOps and GitHub pipelines. The pro-code shift pages explain team challenges in plain language and link to the technical chapters. The approach comparison covers where each route fits. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
   <p>This edition is generated directly from the same source as the online guide, so briefing pages, chapters, diagrams, configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
-  <p class="edition">Edition 1.0 · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
+  <p class="edition">Version {html.escape(guide_version)} · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
 </html>
@@ -1800,6 +1813,7 @@ def _build_epub(
     chapters: list[_Chapter],
     output_dir: Path,
     out_path: Path,
+    guide_version: str = DEFAULT_GUIDE_VERSION,
 ) -> None:
     from ebooklib import epub
 
@@ -1831,7 +1845,7 @@ def _build_epub(
         "ALM4Dataverse; Azure DevOps; GitHub Actions",
     )
 
-    cover_bytes = _make_cover_jpeg(output_dir)
+    cover_bytes = _make_cover_jpeg(output_dir, guide_version)
     book.set_cover("cover.jpg", cover_bytes)
 
     image_assets: dict[Path, str] = {}
@@ -1873,7 +1887,7 @@ def _build_epub(
         title="About this book",
         file_name="text/about.xhtml",
         lang="en-GB",
-        content=_epub_frontmatter_html(),
+        content=_epub_frontmatter_html(guide_version),
     )
     front_item.add_link(href="../styles/enterprise-alm.css", rel="stylesheet", type="text/css")
     book.add_item(front_item)
@@ -1894,7 +1908,7 @@ def _build_epub(
     epub.write_epub(str(out_path), book, {})
 
 
-def _make_cover_jpeg(output_dir: Path) -> bytes:
+def _make_cover_jpeg(output_dir: Path, guide_version: str = DEFAULT_GUIDE_VERSION) -> bytes:
     from PIL import Image as PILImage, ImageDraw, ImageFont
 
     width, height = 1600, 2400
@@ -1976,7 +1990,7 @@ def _make_cover_jpeg(output_dir: Path) -> bytes:
     draw.line([(margin_x, 2240), (right, 2240)], fill=line_col, width=3)
     draw.text((margin_x, 2270), BOOK_AUTHOR, font=load_font(sans_bold, 48), fill=white)
     f_meta = load_font(sans, 27)
-    right_label = f"EDITION 1.0  ·  {BOOK_YEAR}"
+    right_label = f"VERSION {guide_version}  ·  {BOOK_YEAR}"
     draw.text((right - text_w(right_label, f_meta), 2278), right_label, font=f_meta, fill=label_col)
     draw.text((margin_x, 2330), "ALM4DATAVERSE", font=load_font(sans_bold, 25), fill=teal_light)
     buffer = io.BytesIO()
@@ -1990,6 +2004,7 @@ def build_enterprise_alm_ebooks(
     site_url: str,
     version: str = "latest",
     ref: str = "main",
+    guide_version: str = DEFAULT_GUIDE_VERSION,
 ) -> list[Path]:
     """Generate PDF and EPUB editions into ``output_dir/ebook``."""
     _setup_styles()
@@ -1998,10 +2013,10 @@ def build_enterprise_alm_ebooks(
     ebook_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = ebook_dir / PDF_FILENAME
     epub_path = ebook_dir / EPUB_FILENAME
-    _build_pdf(chapters, output_dir, pdf_path)
-    _build_epub(chapters, output_dir, epub_path)
+    _build_pdf(chapters, output_dir, pdf_path, guide_version)
+    _build_epub(chapters, output_dir, epub_path, guide_version)
     print(
-        f"Built Enterprise ALM for Power Platform ebooks for {version} ({ref}): "
+        f"Built Enterprise ALM for Power Platform ebooks for {version} ({ref}, version {guide_version}): "
         f"{pdf_path.stat().st_size // 1024} KiB PDF, {epub_path.stat().st_size // 1024} KiB EPUB."
     )
     return [pdf_path, epub_path]

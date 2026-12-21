@@ -13,7 +13,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       <div class="book-hero__copy">
         <div class="book-kicker">
           <span>Enterprise ALM for Power Platform</span>
-          <span>Edition 1.0 · 2026</span>
+          <span>Version {{GUIDE_VERSION}} · 2026</span>
         </div>
         <h1><span>Enterprise ALM</span><span>for Power Platform</span></h1>
         <p class="book-subtitle">Using ALM4Dataverse</p>
@@ -179,7 +179,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
 
     <div class="book-foot">
       <span>Enterprise ALM for Power Platform</span>
-      <span>Using ALM4Dataverse · Edition 1.0</span>
+      <span>Using ALM4Dataverse · Version {{GUIDE_VERSION}}</span>
     </div>
   </div>
 </div>

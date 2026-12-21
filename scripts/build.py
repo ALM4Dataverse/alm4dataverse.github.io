@@ -290,6 +290,31 @@ def parse_version(value: str) -> tuple[int, ...]:
     return tuple(numbers)
 
 
+def resolve_guide_version(version: str, source_root: Path, version_manifest: dict[str, Any]) -> str:
+    """Return the concrete guide release version for landing and ebook labels."""
+    def tidy(value: object) -> str:
+        match = re.fullmatch(r"v?(\d+\.\d+(?:\.\d+)?)", str(value or "").strip())
+        return match.group(1) if match else ""
+
+    resolved = tidy(version)
+    if resolved:
+        return resolved
+    version_file = source_root / "VERSION"
+    if version_file.is_file():
+        resolved = tidy(version_file.read_text(encoding="utf-8").strip())
+        if resolved:
+            return resolved
+    result = run(["git", "-C", str(source_root), "describe", "--tags", "--abbrev=0"], check=False)
+    if result.returncode == 0:
+        resolved = tidy(result.stdout)
+        if resolved:
+            return resolved
+    resolved = tidy(version_manifest.get("stable"))
+    if resolved:
+        return resolved
+    return version
+
+
 def normalize_version_slug(project_id: str, tag: str) -> str:
     if project_id == "powershell":
         return "v" + tag.lstrip("v")
@@ -1962,6 +1987,12 @@ def build_site(args: argparse.Namespace) -> None:
             compatibility = read_json(compatibility_output)
             compatibility_map = read_json(project_dir / "compatibility-map.json").get("pages", {})
 
+        version_manifest = read_version_manifest(args.versions_file or None)
+        guide_version = (
+            resolve_guide_version(version, source_root, version_manifest)
+            if project_id == "enterprise-alm-for-power-platform"
+            else ""
+        )
         main_docs_base = main_project_docs_base(project_id, source_root)
         main_docs_version = main_docs_base.rsplit("/", 1)[-1] if main_docs_base else ""
         template_index = (
@@ -1969,6 +2000,7 @@ def build_site(args: argparse.Namespace) -> None:
             .read_text(encoding="utf-8")
             .replace("{{MAIN_DOCS_BASE}}", main_docs_base)
             .replace("{{MAIN_DOCS_VERSION}}", main_docs_version)
+            .replace("{{GUIDE_VERSION}}", guide_version)
         )
         template_compatibility = (
             (project_dir / "templates/compatibility.md").read_text(encoding="utf-8")
@@ -2105,7 +2137,6 @@ def build_site(args: argparse.Namespace) -> None:
             "fake4dataverse": build_fake4dataverse_nav,
         }
         nav = nav_builders[project_id](staged_docs)
-        version_manifest = read_version_manifest(args.versions_file or None)
         versions = prepare_versions(args.versions_file or None, version)
         public_versions = [{"version": item["version"], "title": item["title"]} for item in versions]
         selector_version = args.selector_version or version
@@ -2235,6 +2266,7 @@ def build_site(args: argparse.Namespace) -> None:
                 site_url=site_url,
                 version=version,
                 ref=ref,
+                guide_version=guide_version,
             )
         print(
             f"Built {project_id} documentation '{version}' into {output_dir} "

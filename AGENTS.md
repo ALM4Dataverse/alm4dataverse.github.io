@@ -90,6 +90,12 @@ instructions for the site live here.
 
 ## Publishing and versioning
 
+- The Enterprise ALM for Power Platform guide's landing page and PDF/EPUB labels show the
+  concrete release version from `resolve_guide_version` (`VERSION` in the guide source,
+  release manifest stable tag, build tag or nearest git tag), never a hard-coded edition.
+  Keep the template `{{GUIDE_VERSION}}` placeholder and `build_enterprise_alm_ebooks(...,
+  guide_version=...)` wiring in step. PDF links use the deep teal underlined link style so
+  they stand out from body text; keep EPUB links underlined too.
 - `/` is the organisation landing page generated during assembly (`home_page_html` in
   `scripts/build.py`) from `PROJECT_ORDER`/`HOME_PROJECT_COPY`, using the generic mark in
   `theme/assets/images/alm4dataverse-mark.svg`. Keep its project titles in step with the
