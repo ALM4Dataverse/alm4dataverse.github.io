@@ -1445,7 +1445,9 @@ def _front_matter_story() -> list[Flowable]:
             "Getting Power Platform, Dynamics 365 and Copilot apps on Dataverse through the whole lifecycle without losing your grip "
             "on what went where. This practical, opinionated reference covers the decisions to make before tooling, then the "
             "ALM4Dataverse delivery lifecycle: environments and solutions, source control, builds, deployment settings and "
-            "identities, configuration data and assets, testing, approvals, recovery, security and operations. Component and "
+            "identities, configuration data and assets, testing, approvals, recovery, security and operations. The pro-code shift "
+            "pages give teams and their leads a plain-language view of low-code to pro-code work with AI agents, source of truth, "
+            "skills, review, identity, security and the team operating model, linking to technical chapters for detail. Component and "
             "platform guides cover solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas "
             "apps, cloud flows, Copilot Studio agents and Copilot Managed Runtime; adjacent technology guides cover Microsoft "
             "Fabric and Power BI, Azure infrastructure and SharePoint templates.",
@@ -1480,6 +1482,7 @@ def _front_matter_story() -> list[Flowable]:
             "ALM4Dataverse</b>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup "
             "paths and configuration underneath and links to ALM4Dataverse documentation, followed by "
             "<b>Implementing this in your own Azure DevOps or GitHub pipelines</b> for custom Azure DevOps and GitHub pipelines. "
+            "The pro-code shift pages explain team challenges in plain language and link to those technical chapters. "
             "The approach comparison covers where each route fits. "
             "Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, "
             "is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. "
@@ -1494,7 +1497,7 @@ def _front_matter_story() -> list[Flowable]:
     )
     flowables.append(
         Paragraph(
-            "This edition is generated directly from the same source as the online guide, so chapters, diagrams, "
+            "This edition is generated directly from the same source as the online guide, so briefing pages, chapters, diagrams, "
             "configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
             "the contents page lists every chapter. The PDF keeps a clean technical layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
@@ -1505,7 +1508,7 @@ def _front_matter_story() -> list[Flowable]:
     flowables.append(HRFlowable(width="100%", thickness=1.0, color=BORDER, spaceBefore=2, spaceAfter=8))
     flowables.append(
         Paragraph(
-            "Every chapter ends with official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
+            "Every page ends with official Microsoft Learn, Azure DevOps, GitHub, Entra, PAC CLI and Power Platform "
             "references, plus a related-reading list. Check licensing, product preview status and platform limits against current "
             "official documentation before making a design decision.",
             PDF_STYLES["body"],
@@ -1647,10 +1650,10 @@ def _epub_frontmatter_html() -> str:
   <p class="kicker">Enterprise ALM for Power Platform · Using ALM4Dataverse</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
-  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle across six sections: Foundations, Delivery lifecycle, Components and platforms, Adjacent technologies, Operations and security, and Reference. It covers environments and solutions, source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security, operations, and adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates.</p>
+  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle across seven sections: The pro-code shift, Foundations, Delivery lifecycle, Components and platforms, Adjacent technologies, Operations and security, and Reference. The pro-code shift section explains the move from low-code to pro-code with AI agents in plain language for teams and their leads. It covers environments and solutions, source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security, operations, and adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates.</p>
   <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This guide is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an alternative, with the work needed to own that route, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
-  <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Configuring in ALM4Dataverse</strong>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup paths and configuration underneath and links to ALM4Dataverse documentation, followed by <strong>Implementing this in your own Azure DevOps or GitHub pipelines</strong> for custom Azure DevOps and GitHub pipelines. The approach comparison covers where each route fits. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
-  <p>This edition is generated directly from the same source as the online guide, so chapters, diagrams, configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p>Every chapter starts with the general explanation and trade-offs, then sets out <strong>Configuring in ALM4Dataverse</strong>: what ALM4Dataverse does during EXPORT, BUILD and DEPLOY, with the guided-setup paths and configuration underneath and links to ALM4Dataverse documentation, followed by <strong>Implementing this in your own Azure DevOps or GitHub pipelines</strong> for custom Azure DevOps and GitHub pipelines. The pro-code shift pages explain team challenges in plain language and link to the technical chapters. The approach comparison covers where each route fits. Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable, gives weak review, audit and evidence and cannot enforce build identity, settings or approvals. Power Platform Pipelines is an in-product, maker-led, single-solution deployment tool with managed-target and licensing constraints, one development environment per solution, no multi-solution dependency builds, no arbitrary data, assets or hooks, no custom build logic, limited repository review and no cross-tenant delivery. It suits simple single-solution cases, not enterprise delivery. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
+  <p>This edition is generated directly from the same source as the online guide, so briefing pages, chapters, diagrams, configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Edition 1.0 · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
