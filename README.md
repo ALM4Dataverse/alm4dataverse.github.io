@@ -88,7 +88,8 @@ primary enterprise implementation route the guide uses and recommends. The guide
 organised into seven sections: The pro-code shift, Foundations, Delivery lifecycle,
 Components and platforms, Adjacent technologies, Operations and security, and Reference.
 The pro-code shift section contains plain-language briefing pages for teams moving from
-low-code to pro-code with AI agents. Every chapter has
+low-code to pro-code with AI agents. Its non-landing pages conclude with the same short
+ALM4Dataverse configuration and custom-pipeline sections as chapters. Every chapter has
 `## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
 documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
 for custom Azure DevOps and GitHub pipelines. Section landings explain each section's intent and

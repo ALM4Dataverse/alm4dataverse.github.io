@@ -169,7 +169,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>
-        <p>Section landings explain each part's intent and reading order. The pro-code shift pages explain team challenges in plain language and link to the technical chapters. Chapters give the general techniques and trade-offs, then <strong>Configuring in ALM4Dataverse</strong> notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
+        <p>Section landings explain each part's intent and reading order. The pro-code shift pages explain team challenges in plain language, link to the technical chapters and end with short ALM4Dataverse and custom-pipeline guidance. Chapters give the general techniques and trade-offs, then <strong>Configuring in ALM4Dataverse</strong> notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
       </div>
       <div>
         <span class="book-eyebrow">Scope boundary</span>
