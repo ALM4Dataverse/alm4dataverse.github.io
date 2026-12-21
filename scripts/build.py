@@ -1272,6 +1272,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery lifecycle",
         chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
+        chapter("Composing delivery actions: YAML, PAC CLI and PowerShell", "composing-delivery-actions.md"),
         group(
             "Build once",
             chapter("Building releases reproducibly", "build-process.md"),
@@ -1311,6 +1312,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
         group(
             "Solution and code components",
             chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
+            chapter("Solution layers, publishers and component inclusion", "artifacts/solution-layers-and-component-inclusion.md"),
             chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
             chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
             chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
