@@ -111,16 +111,16 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <div class="book-part__num">03</div>
           <div>
             <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
-            <p>The ALM4Dataverse path from reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
-            <p class="book-part__links"><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="test-data-and-quality-gates/">Test data and gates</a><a href="migration-rehearsal-and-reconciliation/">Migration rehearsal</a><a href="feature-flags/">Feature flags</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
+            <p>The ALM4Dataverse path from composing delivery actions and reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
+            <p class="book-part__links"><a href="composing-delivery-actions/">Composing actions</a><a href="build-process/">Build process</a><a href="settings-and-secrets/">Settings and secrets</a><a href="testing-validation/">Testing</a><a href="unit-testing-and-static-analysis/">Code-level tests</a><a href="test-data-and-quality-gates/">Test data and gates</a><a href="migration-rehearsal-and-reconciliation/">Migration rehearsal</a><a href="feature-flags/">Feature flags</a><a href="approvals-and-promotion/">Approvals</a><a href="recovery/">Recovery</a></p>
           </div>
         </article>
         <article class="book-part">
           <div class="book-part__num">04</div>
           <div>
             <h3><a href="components-and-platforms/">Components and platforms</a></h3>
-            <p>Playbooks for how each component or platform surface changes the release contract: solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
-            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="power-platform-dataflows/">Dataflows</a><a href="copilot-studio-agents/">Copilot Studio</a><a href="copilot-studio-harnesses/">Harnesses</a><a href="copilot-studio-environments-and-source-control/">Environments and source</a></p>
+            <p>Playbooks for how each component or platform surface changes the release contract: solutions, solution layers, publishers and component inclusion modes, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
+            <p class="book-part__links"><a href="artifacts/solutions-and-packages/">Solutions</a><a href="artifacts/solution-layers-and-component-inclusion/">Solution layers</a><a href="artifacts/custom-connectors/">Connectors</a><a href="artifacts/code-apps/">Code Apps</a><a href="power-apps-canvas/">Canvas apps</a><a href="power-platform-dataflows/">Dataflows</a><a href="copilot-studio-agents/">Copilot Studio</a><a href="copilot-studio-harnesses/">Harnesses</a><a href="copilot-studio-environments-and-source-control/">Environments and source</a></p>
           </div>
         </article>
         <article class="book-part">

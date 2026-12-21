@@ -209,6 +209,7 @@ jobs:
           test -f build/enterprise-alm-for-power-platform/latest/choosing-an-approach/index.html
           test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
           test -f build/enterprise-alm-for-power-platform/latest/delivery-pipeline/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/composing-delivery-actions/index.html
           test -f build/enterprise-alm-for-power-platform/latest/build-process/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifact-management/index.html
           test -f build/enterprise-alm-for-power-platform/latest/dependencies-and-pinning/index.html
@@ -225,6 +226,7 @@ jobs:
           test -f build/enterprise-alm-for-power-platform/latest/recovery/index.html
           test -f build/enterprise-alm-for-power-platform/latest/components-and-platforms/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/solutions-and-packages/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/artifacts/solution-layers-and-component-inclusion/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/custom-connectors/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/plugins-controls-identities/index.html
           test -f build/enterprise-alm-for-power-platform/latest/artifacts/web-resources-frontend/index.html
