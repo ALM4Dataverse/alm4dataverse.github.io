@@ -72,8 +72,13 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           <strong>Guide overview</strong>
           <span>Purpose, reading paths and the complete map of every page.</span>
         </a>
-        <a class="book-start__item" href="approach-comparison/">
+        <a class="book-start__item" href="pro-code-shift/">
           <span class="book-num">02</span>
+          <strong>The pro-code shift</strong>
+          <span>Plain-language pages for teams moving from low-code to pro-code with AI agents.</span>
+        </a>
+        <a class="book-start__item" href="approach-comparison/">
+          <span class="book-num">03</span>
           <strong>Why ALM4Dataverse</strong>
           <span>Where ALM4Dataverse fits and what a custom Azure DevOps or GitHub Actions route costs to own.</span>
         </a>
@@ -83,11 +88,19 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
     <section class="book-section">
       <div class="book-section__head">
         <span class="book-eyebrow">The guide</span>
-        <h2>Six sections, one lifecycle</h2>
+        <h2>Seven sections, one lifecycle</h2>
       </div>
       <div class="book-parts">
         <article class="book-part">
           <div class="book-part__num">01</div>
+          <div>
+            <h3><a href="pro-code-shift/">The pro-code shift</a></h3>
+            <p>Plain-language briefing pages for teams and their leads moving from low-code to pro-code with AI agents: why the shift is different, source of truth, skills and support, review and quality, identity and trust, security when confirmations are unreliable, and release discipline and the team operating model.</p>
+            <p class="book-part__links"><a href="pro-code/why-pro-code-with-ai-agents/">Why it is different</a><a href="pro-code/skills-and-support/">Skills and support</a><a href="pro-code/security-with-ai-agents/">Security with AI agents</a><a href="pro-code/release-and-team-model/">Team operating model</a></p>
+          </div>
+        </article>
+        <article class="book-part">
+          <div class="book-part__num">02</div>
           <div>
             <h3><a href="foundations/">Foundations</a></h3>
             <p>Decisions to make before configuring tooling: principles and ownership, environments, solutions and branching, source control and reviews, Azure DevOps or GitHub choice, why ALM4Dataverse and how alternatives compare, and scaling across repositories.</p>
@@ -95,7 +108,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           </div>
         </article>
         <article class="book-part">
-          <div class="book-part__num">02</div>
+          <div class="book-part__num">03</div>
           <div>
             <h3><a href="delivery-pipeline/">Delivery lifecycle</a></h3>
             <p>The ALM4Dataverse path from reproducible builds, release artefacts and evidence, target settings and identities, data and hooks, testing, approvals and recovery.</p>
@@ -103,7 +116,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           </div>
         </article>
         <article class="book-part">
-          <div class="book-part__num">03</div>
+          <div class="book-part__num">04</div>
           <div>
             <h3><a href="components-and-platforms/">Components and platforms</a></h3>
             <p>Playbooks for how each component or platform surface changes the release contract: solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas apps, cloud flows, Copilot Studio and Copilot Managed Runtime.</p>
@@ -111,7 +124,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           </div>
         </article>
         <article class="book-part">
-          <div class="book-part__num">04</div>
+          <div class="book-part__num">05</div>
           <div>
             <h3><a href="adjacent-technologies/">Adjacent technologies</a></h3>
             <p>Technologies outside the Dataverse solution model that real Power Platform systems depend on, managed through the same release path and controls as solutions.</p>
@@ -119,15 +132,15 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
           </div>
         </article>
         <article class="book-part">
-          <div class="book-part__num">05</div>
+          <div class="book-part__num">06</div>
           <div>
             <h3><a href="operations/">Operations and security</a></h3>
-            <p>Securing and governing the release path after go-live: trust boundaries, supply-chain security, identity and environment governance, monitoring and operational improvement.</p>
-            <p class="book-part__links"><a href="release-supply-chain/">Release supply chain</a><a href="governance-and-operations/">Governance and operations</a></p>
+            <p>Securing, governing and operating the release path after go-live: AI-assisted delivery and agent trust boundaries, supply-chain security, identity and environment governance, monitoring and operational improvement.</p>
+            <p class="book-part__links"><a href="ai-agents-in-delivery/">AI-assisted delivery</a><a href="release-supply-chain/">Release supply chain</a><a href="governance-and-operations/">Governance and operations</a></p>
           </div>
         </article>
         <article class="book-part">
-          <div class="book-part__num">06</div>
+          <div class="book-part__num">07</div>
           <div>
             <h3><a href="reference/">Reference</a></h3>
             <p>Lookup material for diagnosis and tooling: the consolidated anti-patterns guide, the Microsoft and community tools catalogue, and the glossary.</p>
@@ -141,7 +154,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       <div>
         <span class="book-eyebrow">Download</span>
         <h2>Read offline</h2>
-        <p>The PDF keeps the typeset guide layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the chapter configuration guidance, diagrams and references.</p>
+        <p>The PDF keeps the typeset guide layout for desktop reading or printing; the EPUB reflows for e-readers, phones and tablets. Both include the plain-language pro-code briefing pages, chapter configuration guidance, diagrams and references.</p>
       </div>
       <div class="book-actions">
         <a class="book-btn book-btn--primary" href="ebook/enterprise-alm-for-power-platform.pdf">Download PDF</a>
@@ -156,7 +169,7 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>
-        <p>Section landings explain each part's intent and reading order. Chapters give the general techniques and trade-offs, then <strong>Configuring in ALM4Dataverse</strong> notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
+        <p>Section landings explain each part's intent and reading order. The pro-code shift pages explain team challenges in plain language and link to the technical chapters. Chapters give the general techniques and trade-offs, then <strong>Configuring in ALM4Dataverse</strong> notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
       </div>
       <div>
         <span class="book-eyebrow">Scope boundary</span>

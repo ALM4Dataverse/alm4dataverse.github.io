@@ -189,6 +189,15 @@ jobs:
           test -f build/alm4dataverse/latest/setup-walkthrough/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
           test -f build/enterprise-alm-for-power-platform/latest/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code-shift/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/why-pro-code-with-ai-agents/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/source-of-truth/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/skills-and-support/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/review-and-quality/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/identity-and-trust/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/security-with-ai-agents/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/pro-code/release-and-team-model/index.html
+          test -f build/enterprise-alm-for-power-platform/latest/ai-agents-in-delivery/index.html
           test -f build/enterprise-alm-for-power-platform/latest/foundations/index.html
           test -f build/enterprise-alm-for-power-platform/latest/principles/index.html
           test -f build/enterprise-alm-for-power-platform/latest/environment-topology/index.html
@@ -333,14 +342,19 @@ jobs:
           assert "<title>Enterprise ALM for Power Platform Guide - Using ALM4Dataverse</title>" in guide
           assert "custom GitHub Actions workflow" in guide
           assert "Using ALM4Dataverse" in guide
+          assert "Seven sections, one lifecycle" in guide
+          assert "The pro-code shift" in guide
           assert 'href="overview/"' in guide
+          assert 'href="pro-code-shift/"' in guide
+          assert 'href="pro-code/security-with-ai-agents/"' in guide
+          assert 'href="ai-agents-in-delivery/"' in guide
           assert 'href="glossary/"' in guide
           assert 'href="anti-patterns/"' in guide
           assert 'href="build-process/"' in guide
           assert 'href="components-and-platforms/"' in guide
           assert 'href="tools-and-building-blocks/"' in guide
           assert 'href="choosing-azure-devops-or-github/"' in guide
-          for section in ("foundations", "delivery-pipeline", "components-and-platforms", "adjacent-technologies", "operations", "reference"):
+          for section in ("pro-code-shift", "foundations", "delivery-pipeline", "components-and-platforms", "adjacent-technologies", "operations", "reference"):
               assert f'href="{section}/"' in guide
           assert 'href="ebook/enterprise-alm-for-power-platform.pdf"' in guide
           assert 'href="ebook/enterprise-alm-for-power-platform.epub"' in guide

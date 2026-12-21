@@ -85,8 +85,10 @@ publishes only the latest stable tag and `main`: `/stable/` is the default entry
 hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
 and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
 primary enterprise implementation route the guide uses and recommends. The guide is
-organised into six sections: Foundations, Delivery lifecycle, Components and platforms,
-Adjacent technologies, Operations and security, and Reference. Every chapter has
+organised into seven sections: The pro-code shift, Foundations, Delivery lifecycle,
+Components and platforms, Adjacent technologies, Operations and security, and Reference.
+The pro-code shift section contains plain-language briefing pages for teams moving from
+low-code to pro-code with AI agents. Every chapter has
 `## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
 documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
 for custom Azure DevOps and GitHub pipelines. Section landings explain each section's intent and
@@ -100,7 +102,7 @@ British English voice, page structure, section intent, glossary, anti-patterns a
 illustration rules. The docs-site build loads its project-specific stylesheet and social
 card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source repository's
 `brand/` directory. The Enterprise ALM for Power Platform landing page is customised in
-`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the six
+`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the seven
 section landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
 `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
 must stay in step with the site's palette, configuration guidance and content structure.

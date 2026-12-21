@@ -1239,6 +1239,19 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     overview = chapter("Guide overview", "overview.md")
     if overview:
         nav.append(overview)
+    pro_code_shift = group(
+        "The pro-code shift",
+        chapter("The pro-code shift overview", "pro-code-shift.md"),
+        chapter("Why pro-code with AI agents is different", "pro-code/why-pro-code-with-ai-agents.md"),
+        chapter("Who is the source of truth?", "pro-code/source-of-truth.md"),
+        chapter("Teams without a pro-code background", "pro-code/skills-and-support.md"),
+        chapter("Review and quality at agent speed", "pro-code/review-and-quality.md"),
+        chapter("Identity, access and trust boundaries", "pro-code/identity-and-trust.md"),
+        chapter("Security when AI agents and new contributors join", "pro-code/security-with-ai-agents.md"),
+        chapter("Release discipline and the team operating model", "pro-code/release-and-team-model.md"),
+    )
+    if pro_code_shift:
+        nav.append(pro_code_shift)
     foundations = group(
         "Foundations",
         chapter("Foundations overview", "foundations.md"),
@@ -1330,6 +1343,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     operations = group(
         "Operations and security",
         chapter("Operations and security overview", "operations.md"),
+        chapter("AI-assisted delivery: agents, tools and trust boundaries", "ai-agents-in-delivery.md"),
         chapter("Securing the release supply chain", "release-supply-chain.md"),
         chapter("Governance and operations", "governance-and-operations.md"),
     )
