@@ -43,12 +43,13 @@ instructions for the site live here.
   (brief, platform-specific, YAML snippets where relevant, key points only where the
   platform makes automation unrealistic), then references and related reading. There are
   no capability comparison sections; route comparison lives in the
-  approach-comparison chapter's general explanation. Section landings (`foundations.md`, `delivery-pipeline.md`,
+  approach-comparison chapter's general explanation. Section landings (`pro-code-shift.md`, `foundations.md`, `delivery-pipeline.md`,
   `components-and-platforms.md`, `adjacent-technologies.md`, `operations.md`,
   `reference.md`) and reference pages (`anti-patterns.md`, `tools-and-building-blocks.md`,
   `glossary.md`) are exempt from the chapter implementation/own-pipelines contract and should
-  stay focused on orientation, signposting, lookup or catalogue material. Keep the six
-  sections' intents distinct: Foundations (decisions before tooling), Delivery lifecycle
+  stay focused on orientation, signposting, lookup or catalogue material. Keep the seven
+  sections' intents distinct: The pro-code shift (team decisions and external coding agents),
+  Foundations (decisions before tooling), Delivery lifecycle
   (the ALM4Dataverse pipeline stages), Components and platforms (component/platform
   playbooks), Adjacent technologies (non-solution technologies), Operations and security
   (supply chain, governance and operations) and Reference (anti-patterns, tools, glossary).
@@ -89,6 +90,16 @@ instructions for the site live here.
   contradicts the guide's stated perspective.
 
 ## Publishing and versioning
+
+- When the product task map changes, place each page in `build_alm4dataverse_nav` and
+  review `projects/alm4dataverse/compatibility-map.json` against the product version
+  profiles. Check a current and an older source tree: no current feature should be
+  stranded under More, and older builds must not link to missing pages. Keep the
+  warning index and diagnostic pages together. The product homepage should link
+  directly to the stable enterprise guide as well as the two quickstarts.
+- Check that the guide overview map, navigation and ebook order agree. Preserve
+  stable links in both directions and verify their meaning against the product tag,
+  especially defaults, permission boundaries, preview status and recovery.
 
 - The Enterprise ALM for Power Platform guide's landing page and PDF/EPUB labels show the
   concrete release version from `resolve_guide_version` (`VERSION` in the guide source,

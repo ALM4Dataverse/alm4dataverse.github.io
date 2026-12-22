@@ -1280,7 +1280,7 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     foundations = group(
         "Foundations",
         chapter("Foundations overview", "foundations.md"),
-        chapter("Principles, ownership and assessment", "principles.md"),
+        chapter("Principles and ownership", "principles.md"),
         chapter("Assessing an existing process", "assessing-an-existing-process.md"),
         chapter("Environments, roles and topology", "environment-topology.md"),
         chapter("Designing solutions and branching models", "solutions-and-branching.md"),
@@ -1297,7 +1297,6 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
     delivery = group(
         "Delivery lifecycle",
         chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
-        chapter("Composing delivery actions: YAML, PAC CLI and PowerShell", "composing-delivery-actions.md"),
         group(
             "Build once",
             chapter("Building releases reproducibly", "build-process.md"),
@@ -1324,10 +1323,11 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Unit testing, test doubles and static analysis", "unit-testing-and-static-analysis.md"),
             chapter("Test data, validation environments and quality gates", "test-data-and-quality-gates.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
-            chapter("Release cadence and feature flags", "release-cadence-and-feature-flags.md"),
+            chapter("Release cadence, trains and hotfixes", "release-cadence-and-feature-flags.md"),
             chapter("Feature flags in Power Platform ALM", "feature-flags.md"),
             chapter("Recovery", "recovery.md"),
         ),
+        chapter("Composing delivery actions: YAML, PAC CLI and PowerShell", "composing-delivery-actions.md"),
     )
     if delivery:
         nav.append(delivery)
@@ -1350,9 +1350,9 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
             chapter("Power Apps canvas apps", "power-apps-canvas.md"),
             chapter("Power Automate cloud flows", "power-automate-cloud-flows.md"),
             chapter("Power Platform dataflows", "power-platform-dataflows.md"),
-            chapter("Copilot Studio agents and harness", "copilot-studio-agents.md"),
-            chapter("Copilot Studio harnesses and model lifecycle", "copilot-studio-harnesses.md"),
             chapter("Copilot Studio environments and source control", "copilot-studio-environments-and-source-control.md"),
+            chapter("Copilot Studio agents", "copilot-studio-agents.md"),
+            chapter("Copilot Studio harnesses and model lifecycle", "copilot-studio-harnesses.md"),
             chapter("Copilot Managed Runtime apps", "copilot-managed-runtime.md"),
         ),
     )
@@ -1591,6 +1591,7 @@ def build_fake4dataverse_nav(staged_docs: Path) -> list[Any]:
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
+    nav.extend(pages("start-here.md"))
     if "setup-walkthrough.md" in files:
         nav.append({"Setup walkthrough": "setup-walkthrough.md"})
         used.add("setup-walkthrough.md")
@@ -1604,6 +1605,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "concepts/glossary.md",
                 "concepts/responsibilities.md",
                 "concepts/versioning-and-pinning.md",
+                "concepts/static-analysis.md",
+                "usage/preview-features.md",
             ),
         ),
     )
@@ -1637,7 +1640,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         ),
         group(
             "Authentication and platforms",
-            pages("setup/authentication-options.md", "setup/platform-limitations.md"),
+            pages("setup/authentication-options.md", "setup/platform-limitations.md", "setup/provider-limitations.md"),
         ),
         group(
             "Solutions and data",
@@ -1656,6 +1659,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             "Delivery and runtime",
             pages(
                 "setup/assets-and-hooks.md",
+                "setup/deployment-ordering.md",
+                "setup/static-analysis.md",
                 "setup/infrastructure-modules.md",
                 "setup/dataverse-runtime-values.md",
                 "setup/environment-value-sources.md",
@@ -1678,6 +1683,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             pages(
                 "usage/exporting-changes.md",
                 "usage/building-releases.md",
+                "usage/quality-and-validation.md",
                 "usage/deploying.md",
                 "usage/environment-analysis.md",
                 "usage/importing-changes.md",
@@ -1737,6 +1743,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/value-source.md",
                 "cli/solution.md",
                 "cli/solution-check.md",
+                "cli/static-analysis.md",
+                "cli/warning.md",
                 "cli/d365-app.md",
                 "cli/classic-pages.md",
                 "cli/cmr.md",
@@ -1776,6 +1784,11 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         nav.append(cli)
     reference = group(
         "Reference",
+        group(
+            "Configuration warnings",
+            pages("config/configuration-warnings.md"),
+            pages(*sorted(path for path in files if path.startswith("config/warnings/"))),
+        ),
         pages(
             "config/alm-config.md",
             "config/pipelines.md",

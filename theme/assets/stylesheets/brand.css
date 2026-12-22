@@ -803,6 +803,12 @@
   border-radius: 6px;
 }
 
+/* Keep the source readable on narrow screens while the diagram module loads
+   or when an offline reader cannot fetch it. */
+.md-typeset pre:not(:has(> code)) {
+  overflow-x: auto;
+}
+
 .md-typeset pre > code {
   border: 1px solid var(--alm-border);
   border-radius: 6px;

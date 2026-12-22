@@ -118,6 +118,13 @@ parameters and examples.
 
 ## Local preview
 
+For a product documentation change, check the task navigation against the source
+repository's Start Here page. `build_alm4dataverse_nav` omits missing optional pages
+for older releases and groups individual warning pages under Configuration warnings.
+Add new destinations to their task group and map version-gated features in
+`projects/alm4dataverse/compatibility-map.json`. Validate the product entry point,
+guide link and mobile menu on the current release and a previous tag.
+
 From PowerShell 7.2 or newer (or a shell with Python 3 and Git):
 
 ```powershell

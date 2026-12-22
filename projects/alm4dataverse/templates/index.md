@@ -22,8 +22,9 @@ description: Source-controlled application lifecycle management for Microsoft Da
           <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/"><span class="alm-glyph alm-i-azdo" aria-hidden="true"></span>Azure DevOps quickstart</a>
         </div>
         <p class="alm-hero__faq">
-          Not sure which platform?
-          <a href="faqs/#should-i-use-azure-devops-or-github">Read the GitHub or Azure DevOps FAQ</a>
+          <a href="faqs/#should-i-use-azure-devops-or-github">Compare GitHub and Azure DevOps</a>
+          or plan your release with
+          <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/">Enterprise ALM for Power Platform</a>.
         </p>
         <div class="alm-hero__meta">
           <span>Guided setup</span>
@@ -36,10 +37,10 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <h2>Start here</h2>
         <ul>
           <li>
-            <a href="getting-started/quickstart-github/">
+            <a href="usage/troubleshooting/">
               <span class="alm-glyph alm-i-play alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Set up your first application</strong>
-              <span>Follow a quickstart from an empty folder to a first test deployment.</span>
+              <strong>Investigate a failed run</strong>
+              <span>Check what changed before you retry an import or deployment.</span>
             </a>
           </li>
           <li>
@@ -72,7 +73,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>How ALM4Dataverse works</h2>
-        <p>Guided setup prepares the workflows or pipelines that export, build and deploy your Dataverse application. It asks for the choices it needs and previews the changes before you apply them.</p>
+        <p>Guided setup generates your workflows or pipelines. Use an integration branch for maker exports if changes need review before they reach the release branch.</p>
       </div>
       <div class="alm-steps">
         <article class="alm-step">
@@ -92,7 +93,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>IMPORT</span>
-          <p>Deploy a development build back to your development environment.</p>
+          <p>Synchronise development from source with unmanaged solutions. Save outstanding maker changes first.</p>
           <a href="usage/importing-changes/">Importing changes &rarr;</a>
         </article>
       </div>
@@ -119,7 +120,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <a class="alm-link-card" href="usage/adding-azure-resources/">
           <span class="alm-icon-tile alm-i-cloud" aria-hidden="true"></span>
           <strong>Azure resources</strong>
-          <span>Package and deploy Bicep or Terraform modules and SharePoint PnP templates with your application.</span>
+          <span>Validate Bicep or Terraform modules and check what happens if a later step fails.</span>
         </a>
         <a class="alm-link-card" href="usage/writing-hooks/">
           <span class="alm-icon-tile alm-i-zap" aria-hidden="true"></span>
@@ -134,7 +135,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <a class="alm-link-card" href="usage/building-releases/">
           <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
           <strong>Release checks</strong>
-          <span>Pinned dependencies, dependency locks, Solution Checker and deployment validation.</span>
+          <span>Check the package and rehearse an upgrade in a validation environment.</span>
         </a>
       </div>
     </div>
@@ -149,7 +150,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
       <div class="alm-platform-grid">
         <article class="alm-platform">
           <h3><span class="alm-glyph alm-i-branch" aria-hidden="true"></span>GitHub Actions</h3>
-          <p>Guided setup creates GitHub Actions workflows with environments, approvals and OIDC federation.</p>
+          <p>Use environment reviewers where your plan supports them. Manual promotion records stage order, not independent approval.</p>
           <div class="alm-platform__links">
             <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-github/">GitHub Actions quickstart</a>
             <a class="alm-link-arrow" href="setup/github-manual-setup/">Manual setup</a>
@@ -173,7 +174,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <h2>Set up your workflows or pipelines automatically</h2>
         <p>Guided setup walks through the choices for GitHub Actions or Azure DevOps, previews the files it will create or update, and generates the workflows or pipelines your application needs. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code> to use the terminal menu instead.</p>
         <ul class="alm-checklist">
-          <li>Preview changes before applying them</li>
+          <li>Some creation prompts take effect immediately. Check what has already been applied before you cancel.</li>
           <li>Works with new and existing repositories</li>
           <li>Re-run setup when your application or release process changes</li>
         </ul>
@@ -189,10 +190,10 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner alm-showcase">
       <div class="alm-showcase__copy">
         <h2>Project dashboard</h2>
-        <p><strong>Preview.</strong> Open the dashboard from guided setup or run <code>.\setup-github.ps1 -Dashboard</code> or <code>.\setup-azdo.ps1 -Dashboard</code>. See each configured branch as an operations lane with recent commits, ordered environments, running jobs, deployment state and pending approvals. Switch to the release coverage view to compare builds across deployment environments.</p>
+        <p><strong>PREVIEW.</strong> Check the underlying runs: results may be incomplete or incorrect. Running <code>.\setup-github.ps1 -Dashboard</code> or <code>.\setup-azdo.ps1 -Dashboard</code> directly gives a read-only view. Open the dashboard from guided setup to take action.</p>
         <ul class="alm-checklist">
-          <li>Approve pending deployments and start read-only COMPARE runs</li>
-          <li>Deploy a build for promotion or rollback</li>
+          <li>Review pending approvals and start read-only COMPARE runs (PREVIEW)</li>
+          <li>Promote a selected build. Redeploying an older build does not undo data changes.</li>
           <li>Open branch and environment editors directly from the dashboard</li>
         </ul>
         <a class="alm-link-arrow" href="setup/automated-setup/#project-dashboard-preview">Read about the project dashboard &rarr;</a>
