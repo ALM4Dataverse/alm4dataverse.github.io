@@ -334,7 +334,12 @@ jobs:
           landing = (site / "latest" / "index.html").read_text(encoding="utf-8")
           assert 'class="alm-header-brand"' in landing
           assert "Build once. Promote with" in landing
-          assert "Guided setup prepares the workflows or pipelines" in landing
+          assert 'href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/"' in landing
+          assert 'href="usage/troubleshooting/"' in landing
+          for destination in ("start-here", "usage/quality-and-validation", "setup/deployment-ordering",
+                              "config/configuration-warnings", "cli/static-analysis", "cli/warning"):
+              assert f'href="{destination}/"' in landing, f"missing navigation link to {destination}"
+          assert not re.search(r'>\s*More\s*<', landing), "place new product pages in the task navigation"
           assert "Set up your workflows or pipelines automatically" in landing
           assert "caller" not in landing.lower()
           assert "Check which versions support a feature" not in landing
