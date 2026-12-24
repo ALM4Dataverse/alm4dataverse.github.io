@@ -2541,13 +2541,9 @@ def not_found_html(site_url: str) -> str:
     )
 
 
+HOME_MAIN_ID = "alm4dataverse"
 HOME_GUIDE_ID = "enterprise-alm-for-power-platform"
 HOME_PROJECT_COPY: dict[str, dict[str, str]] = {
-    "alm4dataverse": {
-        "title": "ALM4Dataverse",
-        "icon": "alm-i-branch",
-        "description": "Releases for Dataverse apps: export maker changes to Git, build one numbered package, promote it to test and production with approvals — on GitHub Actions or Azure DevOps.",
-    },
     "powershell": {
         "title": "Dataverse PowerShell",
         "icon": "alm-i-terminal",
@@ -2597,6 +2593,55 @@ def _home_project_href(output_dir: Path, prefix: str) -> str:
     return base
 
 
+def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
+    """Feature cards for the main project and the guide, shown above the other tools."""
+    cards: list[str] = []
+    if HOME_MAIN_ID in manifests:
+        base = _home_project_href(output_dir, str(PROJECTS[HOME_MAIN_ID]["prefix"]))
+        starts = "".join(
+            f'          <a class="alm-root-btn alm-root-btn--{style}" href="{html.escape(base + page, quote=True)}">{label}</a>\n'
+            for style, page, label in (
+                ("light", "getting-started/quickstart-github/", "Start with GitHub Actions"),
+                ("light", "getting-started/quickstart-azdo/", "Start with Azure DevOps"),
+            )
+            if (output_dir / base / page).exists()
+        )
+        cards.append(
+            f"""      <article class="alm-root-feature alm-root-feature--main">
+        <span class="alm-root-feature__label">The main project</span>
+        <h2><a href="{html.escape(base, quote=True)}">ALM4Dataverse</a></h2>
+        <p>Release Dataverse apps from Git. Makers keep working in their development environment, and ALM4Dataverse takes each change through to production.</p>
+        <ol class="alm-root-steps">
+          <li><strong>Export</strong> maker changes to Git for review</li>
+          <li><strong>Build</strong> one numbered package</li>
+          <li><strong>Deploy</strong> that same package to test, then production</li>
+        </ol>
+        <div class="alm-root-feature__actions">
+{starts}          <a class="alm-root-textlink" href="{html.escape(base, quote=True)}">Read the docs <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+"""
+        )
+    if HOME_GUIDE_ID in manifests:
+        prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
+        if (output_dir / prefix).exists():
+            href = html.escape(_home_project_href(output_dir, prefix), quote=True)
+            cards.append(
+                f"""      <article class="alm-root-feature alm-root-feature--guide">
+        <span class="alm-root-feature__label">The guide</span>
+        <h2><a href="{href}">Enterprise ALM for Power Platform</a></h2>
+        <p>How to decide on environments, solutions, branching, testing, approvals and recovery, and what goes wrong when you don't. Read it online, or as a PDF or EPUB.</p>
+        <div class="alm-root-feature__actions">
+          <a class="alm-root-btn alm-root-btn--light" href="{href}">Read the guide <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+"""
+            )
+    if not cards:
+        return ""
+    return '    <section class="alm-root-features" aria-label="Start here">\n' + "".join(cards) + "    </section>\n"
+
+
 def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -> str:
     canonical = site_page_url(site_url, "")
     description = (
@@ -2606,7 +2651,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
     title = "ALM4Dataverse documentation"
     items: list[str] = []
     for project_id in PROJECT_ORDER:
-        if project_id == HOME_GUIDE_ID or project_id not in manifests:
+        if project_id in (HOME_MAIN_ID, HOME_GUIDE_ID) or project_id not in manifests:
             continue
         copy = HOME_PROJECT_COPY.get(project_id)
         if not copy:
@@ -2629,16 +2674,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
             f'        <span class="alm-root-proj__arr" aria-hidden="true">&rarr;</span>\n'
             f"      </a>"
         )
-    guide_cta = ""
-    if HOME_GUIDE_ID in manifests:
-        guide_prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
-        guide_dir = output_dir / guide_prefix
-        if guide_dir.exists():
-            guide_href = html.escape(_home_project_href(output_dir, guide_prefix), quote=True)
-            guide_cta = (
-                f'    <a class="alm-root-btn alm-root-btn--primary alm-root-guide-cta" href="{guide_href}">'
-                f'Enterprise ALM for Power Platform Guide <span aria-hidden="true">&rarr;</span></a>\n'
-            )
+    features_html = _home_features_html(output_dir, manifests)
     structured_data = json.dumps(
         {
             "@context": "https://schema.org",
@@ -2697,12 +2733,12 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
       <div class="alm-root-hero-copy">
         <span class="alm-root-eyebrow"><span aria-hidden="true"></span>Open-source tools for Microsoft Dataverse</span>
         <h1>Ship Dataverse software with <span class="alm-root-accent">confidence</span>.</h1>
-        <p class="alm-root-lead">Source-controlled ALM, automation and testing tools for Power Platform and Dynamics 365 — from development to production.</p>
+        <p class="alm-root-lead">Start with ALM4Dataverse to put your releases under control, or read the guide first to decide how you want to work.</p>
       </div>
-{guide_cta}    </div>
-    <section class="alm-root-projects" aria-label="Project documentation">
-      <h2>Projects</h2>
-      <p class="alm-root-projects__sub">Every section has its own documentation.</p>
+    </div>
+{features_html}    <section class="alm-root-projects" aria-label="More tools">
+      <h2>More tools</h2>
+      <p class="alm-root-projects__sub">Use these alongside ALM4Dataverse or on their own. Each has its own documentation.</p>
       <div class="alm-root-projgrid">
 {items_html}
       </div>

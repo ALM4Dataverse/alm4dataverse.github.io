@@ -2570,10 +2570,110 @@ table.alm-range-table {
   background: #0d5f59;
 }
 
-.alm-root-guide-cta {
-  flex: 0 0 auto;
-  margin-bottom: 8px;
-  white-space: nowrap;
+.alm-root-btn--light {
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #0b4f4a;
+}
+
+.alm-root-btn--light:hover {
+  background: #ccfbf1;
+}
+
+.alm-root-features {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.alm-root-feature {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 30px 28px;
+  border-radius: 16px;
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(16, 24, 40, 0.16);
+}
+
+.alm-root-feature--main {
+  background: linear-gradient(150deg, #0f766e 0%, #0b4f4a 100%);
+}
+
+.alm-root-feature--guide {
+  background: linear-gradient(150deg, #16294a 0%, #0b1a33 100%);
+}
+
+.alm-root-feature__label {
+  color: #99f6e4;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.alm-root-feature h2 {
+  margin: 10px 0 10px;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.alm-root-feature--main h2 {
+  font-size: 34px;
+}
+
+.alm-root-feature--guide h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+.alm-root-feature h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.alm-root-feature h2 a:hover {
+  text-decoration: underline;
+}
+
+.alm-root-feature p {
+  margin: 0;
+  color: #e6f4f1;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.alm-root-steps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: #e6f4f1;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.alm-root-steps strong {
+  color: #ffffff;
+}
+
+.alm-root-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 14px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.alm-root-textlink {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.alm-root-page a:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
 }
 
 .alm-root-projects {
@@ -2680,9 +2780,8 @@ table.alm-range-table {
     align-items: flex-start;
   }
 
-  .alm-root-guide-cta {
-    max-width: 100%;
-    white-space: normal;
+  .alm-root-features {
+    grid-template-columns: 1fr;
   }
 }
 

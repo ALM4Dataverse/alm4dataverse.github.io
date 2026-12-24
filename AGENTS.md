@@ -92,7 +92,8 @@ instructions for the site live here.
   guide_version=...)` wiring in step. PDF links use the deep teal underlined link style so
   they stand out from body text; keep EPUB links underlined too.
 - `/` is the organisation landing page generated during assembly (`home_page_html` in
-  `scripts/build.py`) from `PROJECT_ORDER`/`HOME_PROJECT_COPY`, using the generic mark in
+  `scripts/build.py`). `_home_features_html` puts ALM4Dataverse first and the guide beside it;
+  the other tools come from `PROJECT_ORDER`/`HOME_PROJECT_COPY`. It uses the generic mark in
   `theme/assets/images/alm4dataverse-mark.svg`. Keep its project titles in step with the
   `PROJECTS` table (for example **Dataverse PowerShell ToolBox** and **Enterprise ALM for
   Power Platform Guide** in the switcher, cards and page titles).

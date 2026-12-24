@@ -366,6 +366,8 @@ jobs:
           root_page = (site / "index.html").read_text(encoding="utf-8")
           assert 'class="alm-root-projects"' in root_page
           assert "Ship Dataverse software with" in root_page
+          for feature in ("alm-root-feature--main", "alm-root-feature--guide", "getting-started/quickstart-github/", "getting-started/quickstart-azdo/"):
+              assert feature in root_page, f"missing {feature} on the home page"
           assert "Enterprise ALM for Power Platform Guide" in root_page
           assert "Dataverse PowerShell ToolBox" in root_page
           assert "Fake4Dataverse" in root_page

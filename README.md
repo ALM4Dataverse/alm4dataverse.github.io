@@ -43,9 +43,9 @@ For each project:
   `/stable/` to `/latest/`.
 - `/latest/` is the `main` documentation preview.
 - `/vX.Y.Z/` is an immutable release path for recent tags.
-- `/` is the organisation landing page generated during assembly: a short title, a
-  call to action for the Enterprise ALM for Power Platform Guide, and links to every
-  project section. ALM4Dataverse documentation itself starts at `/stable/`; each
+- `/` is the organisation landing page generated during assembly: a short title, feature
+  cards for ALM4Dataverse and the Enterprise ALM for Power Platform Guide, and links to the
+  other tools. ALM4Dataverse documentation itself starts at `/stable/`; each
   project root such as `/powershell/` redirects to that project's `/stable/` path.
 - Unversioned documentation URLs redirect to the matching `/stable/` page. Retired project
   prefixes (`/power-platform-alm/`) redirect to the equivalent
