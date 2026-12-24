@@ -36,9 +36,9 @@ instructions for the site live here.
   **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
   ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
   Every chapter has `## Configuring in ALM4Dataverse` containing the
-  `how-alm4dataverse-approaches-this` anchor, describing what ALM4Dataverse does during
-  EXPORT, BUILD and DEPLOY, then naming the guided-setup path, the specific options/values
-  to set and `alm-config.psd1` underneath (short; enforced by the source checker),
+  `how-alm4dataverse-approaches-this` anchor: a link to the matching task in the ALM4Dataverse
+  docs, plus any limit that would change the reader's decision (at most 60 words, enforced
+  by the source checker),
   followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
   (brief, platform-specific, YAML snippets where relevant, key points only where the
   platform makes automation unrealistic), then references and related reading. There are
@@ -57,14 +57,10 @@ instructions for the site live here.
   anti-pattern detail pages; their URLs redirect through `LEGACY_PAGE_REDIRECTS`.
   Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
   costs; ALM4Dataverse's own responsibilities and limits stay explicit.
-  Be explicit in intro copy that Power Platform Pipelines
-  and manual export/import do not fit enterprise ALM: manual export/import depends on a person,
-  is non-repeatable and gives weak review, audit and evidence; Power Platform Pipelines is an
-  in-product, maker-led, single-solution deployment tool with managed-target and licensing
-  constraints, one development environment per solution, no multi-solution dependency builds,
-  no arbitrary data, assets or hooks, no custom build logic, limited repository review and no
-  cross-tenant delivery, so it suits simple single-solution cases rather than enterprise
-  delivery. Keep them comparison and context only, never configuration sections or an
+  Say in intro copy that Power Platform Pipelines is enough for one solution in one tenant
+  with managed targets and no data or code to coordinate, and that the guide is for releases
+  that have outgrown it. Manual export/import leaves source, file and settings to whoever
+  runs it. Keep them comparison and context only, never configuration sections or an
   implementation route, and link the source repository's `approach-comparison.md` page as the
   base comparison. Dataverse Git integration is comparison and context only where relevant.
   Setup belongs in ALM4Dataverse documentation, not in the guide: the former shared
@@ -74,10 +70,8 @@ instructions for the site live here.
   best practices and why (technology-independent first) plus a short ALM4Dataverse approach
   per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
   the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
-  Configuration sections are short notes (aim 60-120 words, hard limit 150 words
-  enforced by the source checker's word count, no code blocks, config catalogues, commands or
-  version numbers); never
-  turn them into feature tours. Keep the Enterprise ALM for Power Platform landing page,
+  Configuration sections are links, not summaries: no code blocks, configuration catalogues
+  or feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, configuration-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
   configuration guidance "Configuring in ALM4Dataverse" and the own-pipelines section
@@ -95,7 +89,8 @@ instructions for the site live here.
   review `projects/alm4dataverse/compatibility-map.json` against the product version
   profiles. Check a current and an older source tree: no current feature should be
   stranded under More, and older builds must not link to missing pages. Keep the
-  warning index and diagnostic pages together. The product homepage should link
+  warning index and diagnostic pages together. List design notes that shouldn't be
+  published in `UNPUBLISHED_PAGES` and redirect their old URLs. The product homepage should link
   directly to the stable enterprise guide as well as the two quickstarts.
 - Check that the guide overview map, navigation and ebook order agree. Preserve
   stable links in both directions and verify their meaning against the product tag,

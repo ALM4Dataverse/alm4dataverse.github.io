@@ -340,6 +340,8 @@ jobs:
                               "config/configuration-warnings", "cli/static-analysis", "cli/warning"):
               assert f'href="{destination}/"' in landing, f"missing navigation link to {destination}"
           assert not re.search(r'>\s*More\s*<', landing), "place new product pages in the task navigation"
+          for plan in ("platform-cli-plan", "powerbi-fabric-integration-plan"):
+              assert f'development/{plan}/' not in landing, f"internal plan {plan} should not be in navigation"
           assert "Set up your workflows or pipelines automatically" in landing
           assert "caller" not in landing.lower()
           assert "Check which versions support a feature" not in landing

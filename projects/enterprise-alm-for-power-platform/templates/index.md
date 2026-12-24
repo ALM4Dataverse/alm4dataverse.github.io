@@ -169,11 +169,11 @@ description: "Enterprise ALM for Power Platform: Using ALM4Dataverse. A practica
       </div>
       <div>
         <span class="book-eyebrow">How to read it</span>
-        <p>Section landings explain each part's intent and reading order. The pro-code shift pages explain team challenges in plain language, link to the technical chapters and end with short ALM4Dataverse and custom-pipeline guidance. Chapters give the general techniques and trade-offs, then <strong>Configuring in ALM4Dataverse</strong> notes linked to ALM4Dataverse documentation. Reference pages are lookup material.</p>
+        <p>Section landings explain each part's intent and reading order. The pro-code shift pages explain team challenges in plain language, link to the technical chapters and end with short ALM4Dataverse and custom-pipeline guidance. Chapters give the general techniques and trade-offs, then link to the matching task in the ALM4Dataverse documentation under <strong>Configuring in ALM4Dataverse</strong>, with any limit that could change your decision. Reference pages are lookup material.</p>
       </div>
       <div>
         <span class="book-eyebrow">Scope boundary</span>
-        <p>Power Platform Pipelines and manual export/import don't fit enterprise ALM. Manual export/import depends on a person, is non-repeatable and gives weak review, audit and evidence; Power Platform Pipelines is an in-product, maker-led, single-solution tool with managed-target and licensing constraints. Read the <a href="approach-comparison/">comparison of approaches</a> for the detail.</p>
+        <p>Power Platform Pipelines is enough for one solution in one tenant with managed targets and no data or code to coordinate. This guide is for releases that have outgrown it: several solutions, configuration data, compiled code, or evidence that one reviewed build reached production. Manual export and import leaves the choice of source, file and settings to whoever runs it. Read the <a href="approach-comparison/">comparison of approaches</a> for the detail.</p>
       </div>
     </section>
 

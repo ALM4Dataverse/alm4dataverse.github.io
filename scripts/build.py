@@ -31,8 +31,18 @@ LEGACY_PROJECT_PREFIXES = {
     "power-platform-alm": "enterprise-alm-for-power-platform",
 }
 # Pages moved within a project keep their old unversioned, stable and latest URLs working.
+# Design notes kept beside the product docs for contributors. They describe plans, not the
+# released product, so the site doesn't publish them; links to them go to the source file.
+UNPUBLISHED_PAGES = {
+    "alm4dataverse": {
+        "development/platform-cli-plan.md",
+        "development/powerbi-fabric-integration-plan.md",
+    },
+}
 LEGACY_PAGE_REDIRECTS = {
     "alm4dataverse": {
+        "development/platform-cli-plan": "cli/overview",
+        "development/powerbi-fabric-integration-plan": "usage/powerbi-fabric",
         "setup/provider-limitations": "setup/platform-limitations",
     },
     "enterprise-alm-for-power-platform": {
@@ -594,8 +604,8 @@ def rewrite_links(
             return f"{prefix}{rewritten_project_link}{title}{suffix}"
         resolved = (page_dir / decoded).resolve()
         try:
-            resolved.relative_to(docs_root)
-            if resolved.exists():
+            docs_target = resolved.relative_to(docs_root).as_posix()
+            if resolved.exists() and docs_target not in UNPUBLISHED_PAGES.get(project_id, set()):
                 return match.group(0)
         except ValueError:
             pass
@@ -1662,6 +1672,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/deployment-ordering.md",
                 "setup/static-analysis.md",
                 "setup/infrastructure-modules.md",
+                "setup/dataverse-requirement.md",
                 "setup/dataverse-runtime-values.md",
                 "setup/environment-value-sources.md",
                 "setup/configuration-settings.md",
@@ -1731,13 +1742,14 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         ),
         group(
             "Repository",
-            pages("cli/repo.md", "cli/provider.md", "cli/shared.md", "cli/publication.md", "cli/cloud.md"),
+            pages("cli/repo.md", "cli/scaffold.md", "cli/provider.md", "cli/shared.md", "cli/publication.md", "cli/cloud.md"),
         ),
         group(
             "Configuration",
             pages(
                 "cli/branch.md",
                 "cli/environment.md",
+                "cli/dataverse-requirement.md",
                 "cli/identity.md",
                 "cli/value.md",
                 "cli/value-source.md",
@@ -1759,6 +1771,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "cli/tuning.md",
                 "cli/runtime.md",
                 "cli/deployment.md",
+                "cli/deployment-order.md",
                 "cli/config.md",
                 "cli/assurance.md",
                 "cli/workaround.md",
@@ -1814,8 +1827,6 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             pages(
                 "development/powershell.md",
                 "development/setup-e2e.md",
-                "development/platform-cli-plan.md",
-                "development/powerbi-fabric-integration-plan.md",
                 "setup/launcher-integration.md",
             ),
         ),
@@ -2065,6 +2076,9 @@ def build_site(args: argparse.Namespace) -> None:
                 if placeholder.exists():
                     placeholder.unlink()
                 generate_cmdlet_index(cmdlet_dir)
+
+        for unpublished in UNPUBLISHED_PAGES.get(project_id, set()):
+            (staged_docs / unpublished).unlink(missing_ok=True)
 
         walkthrough_template = project_dir / "templates/setup-walkthrough.md"
         if project_id == "alm4dataverse" and walkthrough_template.is_file():

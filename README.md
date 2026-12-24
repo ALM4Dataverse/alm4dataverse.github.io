@@ -96,7 +96,8 @@ for custom Azure DevOps and GitHub pipelines. Section landings explain each sect
 reading order; reference pages are lookup material (consolidated anti-patterns, the tools
 catalogue and the glossary). The guide also covers Fabric and Power BI, Azure infrastructure,
 SharePoint templates and scaling across many repositories. Power Platform Pipelines and
-manual export/import are comparison context only and don't fit enterprise ALM. See the
+manual export/import are comparison context only: the guide says where Pipelines is enough
+and is written for releases that have outgrown it. See the
 [comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
 Follow the Enterprise ALM for Power Platform source repository's `AGENTS.md` for its
 British English voice, page structure, section intent, glossary, anti-patterns and
