@@ -2147,6 +2147,9 @@ def build_site(args: argparse.Namespace) -> None:
             if compatibility is not None:
                 page_capabilities = list(compatibility_map.get(rel_path, []))
                 depth = len(Path(rel_path).parts) - 1
+                # Every page except an index is served from its own folder, one level deeper.
+                if Path(rel_path).name != "index.md":
+                    depth += 1
                 banner = page_banner_html(page_capabilities, compatibility, "../" * depth)
                 transformed = inject_banner(transformed, banner)
             maintainer_pages = {"development.md", "releasing.md", "launcher-integration.md", "screenshots.md"}
