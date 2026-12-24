@@ -32,27 +32,17 @@ instructions for the site live here.
   behavior described vaguely.
 - For Enterprise ALM for Power Platform changes, follow the source repository's `AGENTS.md` for
   the author's British English voice, configuration-section format, page-size limits, glossary,
-  anti-patterns, diagram rules and section landings. The guide is titled
+  anti-patterns and diagram rules. The guide is titled
   **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
   ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
-  Every chapter has `## Configuring in ALM4Dataverse` containing the
+  Most chapters have `## Configuring in ALM4Dataverse` containing the
   `how-alm4dataverse-approaches-this` anchor: a link to the matching task in the ALM4Dataverse
   docs, plus any limit that would change the reader's decision (at most 60 words, enforced
-  by the source checker),
-  followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
-  (brief, platform-specific, YAML snippets where relevant, key points only where the
-  platform makes automation unrealistic), then references and related reading. There are
-  no capability comparison sections; route comparison lives in the
-  approach-comparison chapter's general explanation. Section landings (`pro-code-shift.md`, `foundations.md`, `delivery-pipeline.md`,
-  `components-and-platforms.md`, `adjacent-technologies.md`, `operations.md`,
-  `reference.md`) and reference pages (`anti-patterns.md`, `tools-and-building-blocks.md`,
-  `glossary.md`) are exempt from the chapter implementation/own-pipelines contract and should
-  stay focused on orientation, signposting, lookup or catalogue material. Keep the seven
-  sections' intents distinct: The pro-code shift (team decisions and external coding agents),
-  Foundations (decisions before tooling), Delivery lifecycle
-  (the ALM4Dataverse pipeline stages), Components and platforms (component/platform
-  playbooks), Adjacent technologies (non-solution technologies), Operations and security
-  (supply chain, governance and operations) and Reference (anti-patterns, tools, glossary).
+  by the source checker). Building the same controls yourself is one chapter,
+  `your-own-pipelines.md`; route comparison lives in `approach-comparison.md`.
+  `overview.md` holds the only list of pages, and `build_enterprise_alm_nav` follows its
+  headings and order: Decide, Build and prove, Release and recover, Component notes, Working
+  with AI agents, and Look something up. There are no section landing pages.
   Do not reintroduce the removed quick-answers, choose-a-route, separate hub or repeated
   anti-pattern detail pages; their URLs redirect through `LEGACY_PAGE_REDIRECTS`.
   Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
@@ -74,8 +64,7 @@ instructions for the site live here.
   or feature tours. Keep the Enterprise ALM for Power Platform landing page,
   navigation labels, configuration-section description and styling, and PDF/EPUB ebook output
   in step with that source. In user-facing landing, ebook and README copy, call the
-  configuration guidance "Configuring in ALM4Dataverse" and the own-pipelines section
-  "Implementing this in your own Azure DevOps or GitHub pipelines". Route comparison
+  configuration guidance "Configuring in ALM4Dataverse". Route comparison
   lives in the approach-comparison chapter; do not use tab terminology in reader-facing prose.
   Never use the words "provider" or "caller" in guide prose: name Azure DevOps or GitHub,
   the platform, or generated workflow and pipeline files as appropriate.

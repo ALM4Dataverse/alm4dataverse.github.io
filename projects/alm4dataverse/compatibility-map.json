@@ -30,7 +30,7 @@
     "usage/branching-strategies.md": ["environments-identities", "deployment"],
     "usage/managed-identities.md": ["managed-identities"],
     "usage/versioning-configuration-data.md": ["configuration-data"],
-    "usage/writing-hooks.md": ["hooks"],
+    "usage/writing-hooks.md": ["assets", "hooks"],
     "cli/asset.md": ["assets"],
     "cli/branch.md": ["environments-identities"],
     "cli/classic-pages.md": ["classic-pages"],
