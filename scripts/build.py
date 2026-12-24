@@ -41,34 +41,34 @@ UNPUBLISHED_PAGES = {
 }
 LEGACY_PAGE_REDIRECTS = {
     "alm4dataverse": {
+        "concepts/static-analysis": "setup/static-analysis",
         "development/platform-cli-plan": "cli/overview",
         "development/powerbi-fabric-integration-plan": "usage/powerbi-fabric",
+        "development/powershell": "start-here",
+        "development/setup-e2e": "start-here",
+        "maintainers": "start-here",
+        "setup/assets-and-hooks": "usage/writing-hooks",
+        "setup/azdo-automated-setup": "setup/automated-setup",
+        "setup/cmr": "usage/copilot-managed-runtime-apps",
+        "setup/data-configuration": "usage/versioning-configuration-data",
+        "setup/deployment-assurance": "usage/deployment-assurance",
+        "setup/environment-value-sources": "usage/environment-value-sources",
+        "setup/fabric": "usage/powerbi-fabric",
+        "setup/github-setup": "setup/automated-setup",
+        "setup/infrastructure-modules": "usage/adding-azure-resources",
+        "setup/launcher-integration": "start-here",
+        "setup/playwright-tests": "usage/adding-ui-tests",
         "setup/provider-limitations": "setup/platform-limitations",
+        "setup/security-assignments": "usage/security-assignments",
+        "setup/shared-repository-updates": "usage/updating",
+        "setup/sharepoint-pnp": "usage/sharepoint-pnp-templates",
     },
     "enterprise-alm-for-power-platform": {
-        "artifacts/azure-infrastructure": "adjacent/azure-infrastructure",
-        "artifacts/sharepoint-templates": "adjacent/sharepoint-templates",
-        "quick-answers": "overview",
-        "implementation-setup": "overview",
-        "choose-a-route": "overview",
-        "core-principles": "principles",
-        "environments-and-solutions": "environment-topology",
-        "branching-strategies": "solutions-and-branching",
-        "source-control": "repository-structure",
-        "approaches": "approach-comparison",
-        "build-and-artifacts": "build-process",
-        "artifacts/release-artifacts-evidence": "artifact-management",
-        "deployment-settings": "settings-and-secrets",
-        "artifacts/environment-settings-secrets": "settings-and-secrets",
-        "artifacts/configuration-reference-data": "data-assets-hooks",
-        "data-movement-principles": "data-migration-and-reconciliation",
-        "data-assets-approaches": "data-assets-hooks",
-        "testing-strategy": "testing-validation",
-        "approvals-recovery": "approvals-and-promotion",
-        "security-governance": "release-supply-chain",
-        "copilot-harness-quirks": "copilot-studio-agents",
-        "dataverse-for-teams": "components-and-platforms",
-        "operations-and-reference": "operations",
+        "adjacent-technologies": "components/outside-dataverse",
+        "adjacent/azure-infrastructure": "components/outside-dataverse",
+        "adjacent/fabric-and-power-bi": "components/outside-dataverse",
+        "adjacent/sharepoint-pnp-templates": "components/outside-dataverse",
+        "adjacent/sharepoint-templates": "components/outside-dataverse",
         "anti-patterns/approval-after-deployment": "anti-patterns",
         "anti-patterns/broad-long-lived-credentials": "anti-patterns",
         "anti-patterns/desktop-zip-releases": "anti-patterns",
@@ -79,6 +79,71 @@ LEGACY_PAGE_REDIRECTS = {
         "anti-patterns/successful-import-as-working-release": "anti-patterns",
         "anti-patterns/target-values-and-secrets-in-git": "anti-patterns",
         "anti-patterns/unmanaged-customizations-downstream": "anti-patterns",
+        "approaches": "approach-comparison",
+        "approvals-recovery": "approvals-and-promotion",
+        "artifact-management": "build-process",
+        "artifacts/azure-infrastructure": "components/outside-dataverse",
+        "artifacts/code-apps": "components/code-components",
+        "artifacts/configuration-reference-data": "data-assets-hooks",
+        "artifacts/custom-connectors": "components/custom-connectors",
+        "artifacts/deployment-hooks-scripts": "data-assets-hooks",
+        "artifacts/desktop-flows-rpa": "components/desktop-flows",
+        "artifacts/environment-settings-secrets": "settings-and-secrets",
+        "artifacts/plugins-controls-identities": "components/code-components",
+        "artifacts/power-pages-sites": "components/power-pages",
+        "artifacts/release-artifacts-evidence": "build-process",
+        "artifacts/security-roles-assignments": "deployment-identities",
+        "artifacts/sharepoint-templates": "components/outside-dataverse",
+        "artifacts/solution-layers-and-component-inclusion": "solution-layers",
+        "artifacts/solutions-and-packages": "solutions",
+        "artifacts/web-resources-frontend": "components/code-components",
+        "assessing-an-existing-process": "principles",
+        "branches-and-reviews": "source-control",
+        "branching-strategies": "solutions",
+        "build-and-artifacts": "build-process",
+        "choose-a-route": "overview",
+        "choosing-an-approach": "approach-comparison",
+        "components-and-platforms": "overview",
+        "composing-delivery-actions": "your-own-pipelines",
+        "connections-and-connection-references": "settings-and-secrets",
+        "copilot-harness-quirks": "components/copilot-studio",
+        "copilot-managed-runtime": "components/copilot-managed-runtime",
+        "copilot-studio-agents": "components/copilot-studio",
+        "copilot-studio-environments-and-source-control": "components/copilot-studio",
+        "copilot-studio-harnesses": "components/copilot-studio",
+        "core-principles": "principles",
+        "data-assets-approaches": "data-assets-hooks",
+        "data-movement-principles": "data-migration-and-reconciliation",
+        "dataverse-for-teams": "overview",
+        "delivery-pipeline": "release-story",
+        "dependencies-and-pinning": "release-supply-chain",
+        "deployment-settings": "settings-and-secrets",
+        "environments-and-solutions": "environment-topology",
+        "foundations": "overview",
+        "implementation-setup": "overview",
+        "migration-rehearsal-and-reconciliation": "data-migration-and-reconciliation",
+        "operations": "governance-and-operations",
+        "operations-and-reference": "governance-and-operations",
+        "power-apps-canvas": "components/canvas-apps",
+        "power-automate-cloud-flows": "components/cloud-flows",
+        "power-platform-dataflows": "components/dataflows",
+        "pro-code-shift": "moving-to-pro-code",
+        "pro-code/identity-and-trust": "ai-agents-in-delivery",
+        "pro-code/release-and-team-model": "moving-to-pro-code",
+        "pro-code/review-and-quality": "ai-agents-in-delivery",
+        "pro-code/security-with-ai-agents": "ai-agents-in-delivery",
+        "pro-code/skills-and-support": "moving-to-pro-code",
+        "pro-code/source-of-truth": "source-control",
+        "pro-code/why-pro-code-with-ai-agents": "moving-to-pro-code",
+        "quick-answers": "overview",
+        "reference": "overview",
+        "release-cadence-and-feature-flags": "approvals-and-promotion",
+        "repository-structure": "source-control",
+        "security-governance": "release-supply-chain",
+        "solutions-and-branching": "solutions",
+        "test-data-and-quality-gates": "testing-validation",
+        "testing-strategy": "testing-validation",
+        "tools-and-building-blocks": "your-own-pipelines",
     },
 }
 LEGACY_EBOOK_FILENAMES = {
@@ -1271,134 +1336,75 @@ def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
         used.add(rel_path)
         return {label: rel_path}
 
-    overview = chapter("Guide overview", "overview.md")
-    if overview:
-        nav.append(overview)
-    pro_code_shift = group(
-        "The pro-code shift",
-        chapter("The pro-code shift overview", "pro-code-shift.md"),
-        chapter("Why pro-code with AI agents is different", "pro-code/why-pro-code-with-ai-agents.md"),
-        chapter("Who is the source of truth?", "pro-code/source-of-truth.md"),
-        chapter("Teams without a pro-code background", "pro-code/skills-and-support.md"),
-        chapter("Review and quality at agent speed", "pro-code/review-and-quality.md"),
-        chapter("Identity, access and trust boundaries", "pro-code/identity-and-trust.md"),
-        chapter("Security when AI agents and new contributors join", "pro-code/security-with-ai-agents.md"),
-        chapter("Release discipline and the team operating model", "pro-code/release-and-team-model.md"),
-    )
-    if pro_code_shift:
-        nav.append(pro_code_shift)
-    foundations = group(
-        "Foundations",
-        chapter("Foundations overview", "foundations.md"),
-        chapter("Principles and ownership", "principles.md"),
-        chapter("Assessing an existing process", "assessing-an-existing-process.md"),
-        chapter("Environments, roles and topology", "environment-topology.md"),
-        chapter("Designing solutions and branching models", "solutions-and-branching.md"),
-        chapter("Branching and promotion models", "branching-and-promotion-models.md"),
-        chapter("Source control and repository structure", "repository-structure.md"),
-        chapter("Branches, reviews and repository hygiene", "branches-and-reviews.md"),
-        chapter("Choosing Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
-        chapter("Why ALM4Dataverse and how alternatives compare", "approach-comparison.md"),
-        chapter("Alternatives, coexistence and migration", "choosing-an-approach.md"),
-        chapter("Scaling across repositories", "scaling-across-repositories.md"),
-    )
-    if foundations:
-        nav.append(foundations)
-    delivery = group(
-        "Delivery lifecycle",
-        chapter("Delivery lifecycle overview", "delivery-pipeline.md"),
+    for opening in (
+        chapter("Start here", "overview.md"),
+        chapter("The release that went wrong", "release-story.md"),
+    ):
+        if opening:
+            nav.append(opening)
+    for section in (
         group(
-            "Build once",
-            chapter("Building releases reproducibly", "build-process.md"),
-            chapter("Release artefacts, versions and evidence", "artifact-management.md"),
-            chapter("Dependencies and pinning", "dependencies-and-pinning.md"),
+            "Decide",
+            chapter("Principles and ownership", "principles.md"),
+            chapter("Environments", "environment-topology.md"),
+            chapter("Solutions", "solutions.md"),
+            chapter("Solution layers", "solution-layers.md"),
+            chapter("Branching and promotion", "branching-and-promotion-models.md"),
+            chapter("Source control and reviews", "source-control.md"),
+            chapter("Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
+            chapter("Approaches compared", "approach-comparison.md"),
+            chapter("Building your own pipelines", "your-own-pipelines.md"),
+            chapter("Many repositories", "scaling-across-repositories.md"),
         ),
         group(
-            "Target configuration and identities",
-            chapter("Settings, values and secrets", "settings-and-secrets.md"),
-            chapter("Connections and connection references", "connections-and-connection-references.md"),
-            chapter("Deployment identities and authentication", "deployment-identities.md"),
-            chapter("Security roles and assignments", "artifacts/security-roles-assignments.md"),
+            "Build and prove",
+            chapter("Builds and release artefacts", "build-process.md"),
+            chapter("Dependencies and the supply chain", "release-supply-chain.md"),
+            chapter("Testing", "testing-validation.md"),
+            chapter("Tests and analysis for code", "unit-testing-and-static-analysis.md"),
+            chapter("Configuration data, assets and hooks", "data-assets-hooks.md"),
+            chapter("Data migration", "data-migration-and-reconciliation.md"),
         ),
         group(
-            "Data, configuration and hooks",
-            chapter("Data, configuration and hooks in a release", "data-assets-hooks.md"),
-            chapter("Data movement, migration and reconciliation", "data-migration-and-reconciliation.md"),
-            chapter("Migration rehearsal, cutover and reconciliation", "migration-rehearsal-and-reconciliation.md"),
-            chapter("Deployment hooks and scripts", "artifacts/deployment-hooks-scripts.md"),
-        ),
-        group(
-            "Quality, release and recovery",
-            chapter("Testing and validation", "testing-validation.md"),
-            chapter("Unit testing, test doubles and static analysis", "unit-testing-and-static-analysis.md"),
-            chapter("Test data, validation environments and quality gates", "test-data-and-quality-gates.md"),
+            "Release and recover",
+            chapter("Settings, connections and secrets", "settings-and-secrets.md"),
+            chapter("Identities and access", "deployment-identities.md"),
             chapter("Approvals and promotion", "approvals-and-promotion.md"),
-            chapter("Release cadence, trains and hotfixes", "release-cadence-and-feature-flags.md"),
-            chapter("Feature flags in Power Platform ALM", "feature-flags.md"),
+            chapter("Feature flags", "feature-flags.md"),
             chapter("Recovery", "recovery.md"),
-        ),
-        chapter("Composing delivery actions: YAML, PAC CLI and PowerShell", "composing-delivery-actions.md"),
-    )
-    if delivery:
-        nav.append(delivery)
-    components = group(
-        "Components and platforms",
-        chapter("Components and platforms overview", "components-and-platforms.md"),
-        group(
-            "Solution and code components",
-            chapter("Solutions and packages", "artifacts/solutions-and-packages.md"),
-            chapter("Solution layers, publishers and component inclusion", "artifacts/solution-layers-and-component-inclusion.md"),
-            chapter("Custom connectors and API integrations", "artifacts/custom-connectors.md"),
-            chapter("Plug-ins, controls and identities", "artifacts/plugins-controls-identities.md"),
-            chapter("Web resources and front-end assets", "artifacts/web-resources-frontend.md"),
-            chapter("Code Apps", "artifacts/code-apps.md"),
-            chapter("Power Pages sites", "artifacts/power-pages-sites.md"),
-            chapter("Desktop flows and RPA", "artifacts/desktop-flows-rpa.md"),
+            chapter("Governance and operations", "governance-and-operations.md"),
         ),
         group(
-            "Apps and agents",
-            chapter("Power Apps canvas apps", "power-apps-canvas.md"),
-            chapter("Power Automate cloud flows", "power-automate-cloud-flows.md"),
-            chapter("Power Platform dataflows", "power-platform-dataflows.md"),
-            chapter("Copilot Studio environments and source control", "copilot-studio-environments-and-source-control.md"),
-            chapter("Copilot Studio agents", "copilot-studio-agents.md"),
-            chapter("Copilot Studio harnesses and model lifecycle", "copilot-studio-harnesses.md"),
-            chapter("Copilot Managed Runtime apps", "copilot-managed-runtime.md"),
+            "Component notes",
+            chapter("Canvas apps", "components/canvas-apps.md"),
+            chapter("Cloud flows", "components/cloud-flows.md"),
+            chapter("Code components: plug-ins, controls, web resources and Code Apps", "components/code-components.md"),
+            chapter("Copilot Managed Runtime apps", "components/copilot-managed-runtime.md"),
+            chapter("Copilot Studio agents", "components/copilot-studio.md"),
+            chapter("Custom connectors", "components/custom-connectors.md"),
+            chapter("Dataflows", "components/dataflows.md"),
+            chapter("Desktop flows", "components/desktop-flows.md"),
+            chapter("Power Pages", "components/power-pages.md"),
+            chapter("Fabric, Azure and SharePoint", "components/outside-dataverse.md"),
         ),
-    )
-    if components:
-        nav.append(components)
-    adjacent = group(
-        "Adjacent technologies",
-        chapter("Adjacent technologies overview", "adjacent-technologies.md"),
-        chapter("Fabric and Power BI", "adjacent/fabric-and-power-bi.md"),
-        chapter("Azure infrastructure", "adjacent/azure-infrastructure.md"),
-        chapter("SharePoint templates", "adjacent/sharepoint-templates.md"),
-    )
-    if adjacent:
-        nav.append(adjacent)
-    operations = group(
-        "Operations and security",
-        chapter("Operations and security overview", "operations.md"),
-        chapter("AI-assisted delivery: agents, tools and trust boundaries", "ai-agents-in-delivery.md"),
-        chapter("Securing the release supply chain", "release-supply-chain.md"),
-        chapter("Governance and operations", "governance-and-operations.md"),
-    )
-    if operations:
-        nav.append(operations)
-    reference = group(
-        "Reference",
-        chapter("Reference overview", "reference.md"),
-        chapter("Anti-patterns overview", "anti-patterns.md"),
-        chapter("Tools and building blocks catalogue", "tools-and-building-blocks.md"),
-        chapter("Glossary", "glossary.md"),
-    )
-    if reference:
-        nav.append(reference)
+        group(
+            "Working with AI agents",
+            chapter("AI agents in delivery", "ai-agents-in-delivery.md"),
+            chapter("Moving a team to pro-code", "moving-to-pro-code.md"),
+        ),
+        group(
+            "Look something up",
+            chapter("Anti-patterns", "anti-patterns.md"),
+            chapter("Glossary", "glossary.md"),
+        ),
+    ):
+        if section:
+            nav.append(section)
     leftovers = sorted(rel for rel in files if rel not in used)
     if leftovers:
         nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
     return nav
+
 
 def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
@@ -2141,6 +2147,9 @@ def build_site(args: argparse.Namespace) -> None:
             if compatibility is not None:
                 page_capabilities = list(compatibility_map.get(rel_path, []))
                 depth = len(Path(rel_path).parts) - 1
+                # Every page except an index is served from its own folder, one level deeper.
+                if Path(rel_path).name != "index.md":
+                    depth += 1
                 banner = page_banner_html(page_capabilities, compatibility, "../" * depth)
                 transformed = inject_banner(transformed, banner)
             maintainer_pages = {"development.md", "releasing.md", "launcher-integration.md", "screenshots.md"}
@@ -2532,13 +2541,9 @@ def not_found_html(site_url: str) -> str:
     )
 
 
+HOME_MAIN_ID = "alm4dataverse"
 HOME_GUIDE_ID = "enterprise-alm-for-power-platform"
 HOME_PROJECT_COPY: dict[str, dict[str, str]] = {
-    "alm4dataverse": {
-        "title": "ALM4Dataverse",
-        "icon": "alm-i-branch",
-        "description": "Releases for Dataverse apps: export maker changes to Git, build one numbered package, promote it to test and production with approvals — on GitHub Actions or Azure DevOps.",
-    },
     "powershell": {
         "title": "Dataverse PowerShell",
         "icon": "alm-i-terminal",
@@ -2588,6 +2593,55 @@ def _home_project_href(output_dir: Path, prefix: str) -> str:
     return base
 
 
+def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
+    """Feature cards for the main project and the guide, shown above the other tools."""
+    cards: list[str] = []
+    if HOME_MAIN_ID in manifests:
+        base = _home_project_href(output_dir, str(PROJECTS[HOME_MAIN_ID]["prefix"]))
+        starts = "".join(
+            f'          <a class="alm-root-btn alm-root-btn--{style}" href="{html.escape(base + page, quote=True)}">{label}</a>\n'
+            for style, page, label in (
+                ("light", "getting-started/quickstart-github/", "Start with GitHub Actions"),
+                ("light", "getting-started/quickstart-azdo/", "Start with Azure DevOps"),
+            )
+            if (output_dir / base / page).exists()
+        )
+        cards.append(
+            f"""      <article class="alm-root-feature alm-root-feature--main">
+        <span class="alm-root-feature__label">The main project</span>
+        <h2><a href="{html.escape(base, quote=True)}">ALM4Dataverse</a></h2>
+        <p>Release Dataverse apps from Git. Makers keep working in their development environment, and ALM4Dataverse takes each change through to production.</p>
+        <ol class="alm-root-steps">
+          <li><strong>Export</strong> maker changes to Git for review</li>
+          <li><strong>Build</strong> one numbered package</li>
+          <li><strong>Deploy</strong> that same package to test, then production</li>
+        </ol>
+        <div class="alm-root-feature__actions">
+{starts}          <a class="alm-root-textlink" href="{html.escape(base, quote=True)}">Read the docs <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+"""
+        )
+    if HOME_GUIDE_ID in manifests:
+        prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
+        if (output_dir / prefix).exists():
+            href = html.escape(_home_project_href(output_dir, prefix), quote=True)
+            cards.append(
+                f"""      <article class="alm-root-feature alm-root-feature--guide">
+        <span class="alm-root-feature__label">The guide</span>
+        <h2><a href="{href}">Enterprise ALM for Power Platform Guide</a></h2>
+        <p>How to decide on environments, solutions, branching, testing, approvals and recovery, and what goes wrong when you don't. Read it online, or as a PDF or EPUB.</p>
+        <div class="alm-root-feature__actions">
+          <a class="alm-root-btn alm-root-btn--light" href="{href}">Read the guide <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+"""
+            )
+    if not cards:
+        return ""
+    return '    <section class="alm-root-features" aria-label="Start here">\n' + "".join(cards) + "    </section>\n"
+
+
 def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -> str:
     canonical = site_page_url(site_url, "")
     description = (
@@ -2597,7 +2651,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
     title = "ALM4Dataverse documentation"
     items: list[str] = []
     for project_id in PROJECT_ORDER:
-        if project_id == HOME_GUIDE_ID or project_id not in manifests:
+        if project_id in (HOME_MAIN_ID, HOME_GUIDE_ID) or project_id not in manifests:
             continue
         copy = HOME_PROJECT_COPY.get(project_id)
         if not copy:
@@ -2620,16 +2674,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
             f'        <span class="alm-root-proj__arr" aria-hidden="true">&rarr;</span>\n'
             f"      </a>"
         )
-    guide_cta = ""
-    if HOME_GUIDE_ID in manifests:
-        guide_prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
-        guide_dir = output_dir / guide_prefix
-        if guide_dir.exists():
-            guide_href = html.escape(_home_project_href(output_dir, guide_prefix), quote=True)
-            guide_cta = (
-                f'    <a class="alm-root-btn alm-root-btn--primary alm-root-guide-cta" href="{guide_href}">'
-                f'Enterprise ALM for Power Platform Guide <span aria-hidden="true">&rarr;</span></a>\n'
-            )
+    features_html = _home_features_html(output_dir, manifests)
     structured_data = json.dumps(
         {
             "@context": "https://schema.org",
@@ -2688,12 +2733,12 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
       <div class="alm-root-hero-copy">
         <span class="alm-root-eyebrow"><span aria-hidden="true"></span>Open-source tools for Microsoft Dataverse</span>
         <h1>Ship Dataverse software with <span class="alm-root-accent">confidence</span>.</h1>
-        <p class="alm-root-lead">Source-controlled ALM, automation and testing tools for Power Platform and Dynamics 365 — from development to production.</p>
+        <p class="alm-root-lead">Start with ALM4Dataverse to put your releases under control, or read the guide first to decide how you want to work.</p>
       </div>
-{guide_cta}    </div>
-    <section class="alm-root-projects" aria-label="Project documentation">
-      <h2>Projects</h2>
-      <p class="alm-root-projects__sub">Every section has its own documentation.</p>
+    </div>
+{features_html}    <section class="alm-root-projects" aria-label="More tools">
+      <h2>More tools</h2>
+      <p class="alm-root-projects__sub">Use these alongside ALM4Dataverse or on their own. Each has its own documentation.</p>
       <div class="alm-root-projgrid">
 {items_html}
       </div>

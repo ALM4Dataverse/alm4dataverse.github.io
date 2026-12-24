@@ -43,9 +43,9 @@ For each project:
   `/stable/` to `/latest/`.
 - `/latest/` is the `main` documentation preview.
 - `/vX.Y.Z/` is an immutable release path for recent tags.
-- `/` is the organisation landing page generated during assembly: a short title, a
-  call to action for the Enterprise ALM for Power Platform Guide, and links to every
-  project section. ALM4Dataverse documentation itself starts at `/stable/`; each
+- `/` is the organisation landing page generated during assembly: a short title, feature
+  cards for ALM4Dataverse and the Enterprise ALM for Power Platform Guide, and links to the
+  other tools. ALM4Dataverse documentation itself starts at `/stable/`; each
   project root such as `/powershell/` redirects to that project's `/stable/` path.
 - Unversioned documentation URLs redirect to the matching `/stable/` page. Retired project
   prefixes (`/power-platform-alm/`) redirect to the equivalent
@@ -85,17 +85,11 @@ publishes only the latest stable tag and `main`: `/stable/` is the default entry
 hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
 and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
 primary enterprise implementation route the guide uses and recommends. The guide is
-organised into seven sections: The pro-code shift, Foundations, Delivery lifecycle,
-Components and platforms, Adjacent technologies, Operations and security, and Reference.
-The pro-code shift section contains plain-language briefing pages for teams moving from
-low-code to pro-code with AI agents. Its non-landing pages conclude with the same short
-ALM4Dataverse configuration and custom-pipeline sections as chapters. Every chapter has
-`## Configuring in ALM4Dataverse` section linked to ALM4Dataverse product
-documentation, followed by `## Implementing this in your own Azure DevOps or GitHub pipelines`
-for custom Azure DevOps and GitHub pipelines. Section landings explain each section's intent and
-reading order; reference pages are lookup material (consolidated anti-patterns, the tools
-catalogue and the glossary). The guide also covers Fabric and Power BI, Azure infrastructure,
-SharePoint templates and scaling across many repositories. Power Platform Pipelines and
+organised under six headings: Decide, Build and prove, Release and recover, Component notes,
+Working with AI agents, and Look something up. It opens with one release that went wrong and
+returns to it throughout. Most chapters end with a short `## Configuring in ALM4Dataverse`
+section that links to the product documentation, and one chapter covers building your own
+Azure DevOps or GitHub pipelines. Power Platform Pipelines and
 manual export/import are comparison context only: the guide says where Pipelines is enough
 and is written for releases that have outgrown it. See the
 [comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
@@ -104,8 +98,8 @@ British English voice, page structure, section intent, glossary, anti-patterns a
 illustration rules. The docs-site build loads its project-specific stylesheet and social
 card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source repository's
 `brand/` directory. The Enterprise ALM for Power Platform landing page is customised in
-`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the seven
-section landing pages and the generated PDF/EPUB downloads. The ebook files are produced by
+`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the
+main chapters and the generated PDF/EPUB downloads. The ebook files are produced by
 `scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
 must stay in step with the site's palette, configuration guidance and content structure.
 

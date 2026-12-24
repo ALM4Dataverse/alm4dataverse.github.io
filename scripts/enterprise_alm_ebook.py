@@ -4,7 +4,7 @@
 The documentation site already renders every chapter to semantic HTML. This
 module reuses that HTML so the ebook editions stay in step with the web
 guide: reading order comes from the MkDocs navigation, code blocks, tables,
-callouts, configuration sections, own-pipelines sections, links and SVG diagrams are preserved, and both editions carry the
+callouts, configuration sections, links and SVG diagrams are preserved, and both editions carry the
 modern technical styling. The PDF is a fixed-layout A4 book built with ReportLab; the
 EPUB 3 edition uses reflowable CSS and a generated JPEG cover for e-readers.
 """
@@ -1455,15 +1455,10 @@ def _front_matter_story(guide_version: str = DEFAULT_GUIDE_VERSION) -> list[Flow
     flowables.append(
         Paragraph(
             "Getting Power Platform, Dynamics 365 and Copilot apps on Dataverse through the whole lifecycle without losing your grip "
-            "on what went where. This practical, opinionated reference covers the decisions to make before tooling, then the "
-            "ALM4Dataverse delivery lifecycle: environments and solutions, source control, builds, deployment settings and "
-            "identities, configuration data and assets, testing, approvals, recovery, security and operations. The pro-code shift "
-            "pages give teams and their leads a plain-language view of low-code to pro-code work with AI agents, source of truth, "
-            "skills, review, identity, security and the team operating model, linking to technical chapters for detail and ending "
-            "with short ALM4Dataverse and custom-pipeline guidance. Component and "
-            "platform guides cover solutions, connectors, plug-ins, web resources, Code Apps, Power Pages, desktop flows, canvas "
-            "apps, cloud flows, Copilot Studio agents and Copilot Managed Runtime; adjacent technology guides cover Microsoft "
-            "Fabric and Power BI, Azure infrastructure and SharePoint templates.",
+            "on what went where. This practical, opinionated guide starts with one release that went wrong, then works through the "
+            "decisions to make before tooling, building and proving a release, and releasing and recovering it. Short component "
+            "notes cover what canvas apps, cloud flows, code components, connectors, Power Pages, Copilot Studio agents, Fabric, "
+            "Azure and SharePoint each change about a release. Two chapters cover AI agents and moving a team to pro-code.",
             PDF_STYLES["lead"],
         )
     )
@@ -1492,9 +1487,8 @@ def _front_matter_story(guide_version: str = DEFAULT_GUIDE_VERSION) -> list[Flow
     flowables.append(
         Paragraph(
             "Chapters start with the general explanation and trade-offs. <b>Configuring in ALM4Dataverse</b> then links to the "
-            "matching task in the ALM4Dataverse documentation, with any limit that could change your decision, and "
-            "<b>Implementing this in your own Azure DevOps or GitHub pipelines</b> covers building the same controls yourself. "
-            "The pro-code shift pages explain team challenges in plain language and link to those technical chapters. "
+            "matching task in the ALM4Dataverse documentation, with any limit that could change your decision. "
+            "One chapter covers what it takes to build your own Azure DevOps or GitHub pipelines. "
             "Power Platform Pipelines is enough for one solution in one tenant with managed targets and no data or code to "
             "coordinate. This guide is for releases that have outgrown it: several solutions, configuration data, compiled "
             "code, or evidence that one reviewed build reached production. Manual export and import leaves the choice of "
@@ -1506,8 +1500,8 @@ def _front_matter_story(guide_version: str = DEFAULT_GUIDE_VERSION) -> list[Flow
     )
     flowables.append(
         Paragraph(
-            "This edition is generated directly from the same source as the online guide, so briefing pages, chapters, diagrams, "
-            "configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
+            "This edition is generated directly from the same source as the online guide, so chapters, diagrams, "
+            "tables and references stay in step with the web edition. Links are clickable, headings are bookmarked and "
             "the contents page lists every chapter. The PDF keeps a clean technical layout; an EPUB edition is available "
             "alongside it for e-readers and smaller screens.",
             PDF_STYLES["body"],
@@ -1660,10 +1654,10 @@ def _epub_frontmatter_html(guide_version: str = DEFAULT_GUIDE_VERSION) -> str:
   <p class="kicker">Enterprise ALM for Power Platform · Using ALM4Dataverse</p>
   <h1>{html.escape(BOOK_TITLE)}</h1>
   <p class="subtitle">{html.escape(BOOK_SUBTITLE)}</p>
-  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It follows the whole lifecycle across seven sections: The pro-code shift, Foundations, Delivery lifecycle, Components and platforms, Adjacent technologies, Operations and security, and Reference. The pro-code shift section explains the move from low-code to pro-code with AI agents in plain language for teams and their leads, and ends each briefing page with practical ALM4Dataverse and custom Azure DevOps or GitHub pipeline guidance. It covers environments and solutions, source control, builds, deployment settings and identities, configuration data and assets, testing, approvals and recovery, security, operations, and adjacent technologies such as Microsoft Fabric and Power BI, Azure infrastructure and SharePoint templates.</p>
+  <p>A practical, opinionated enterprise ALM reference for Power Platform, Dynamics 365 and Copilot apps on Dataverse. It starts with one release that went wrong, then works through the decisions to make before tooling, building and proving a release, and releasing and recovering it. Short component notes cover what each kind of component changes about a release, and two chapters cover AI agents and moving a team to pro-code.</p>
   <div class="perspective-note"><strong>Perspective · using ALM4Dataverse.</strong> This guide is written by the <a href="{html.escape(NEUTRALITY_LINK, quote=True)}">author of ALM4Dataverse</a> and uses <strong>ALM4Dataverse</strong> as the primary enterprise implementation route. It says so plainly. Custom Azure DevOps pipelines and custom GitHub Actions workflows are covered as an alternative, with the work needed to own that route, and ALM4Dataverse's own responsibilities and limits are called out where they matter.</div>
-  <p>Every chapter starts with the general explanation and trade-offs. <strong>Configuring in ALM4Dataverse</strong> then links to the matching task in the ALM4Dataverse documentation, with any limit that could change your decision, and <strong>Implementing this in your own Azure DevOps or GitHub pipelines</strong> covers building the same controls yourself. The pro-code shift pages explain team challenges in plain language and link to the technical chapters. Power Platform Pipelines is enough for one solution in one tenant with managed targets and no data or code to coordinate. This guide is for releases that have outgrown it: several solutions, configuration data, compiled code, or evidence that one reviewed build reached production. Manual export and import leaves the choice of source, file and settings to whoever runs it. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
-  <p>This edition is generated directly from the same source as the online guide, so briefing pages, chapters, diagrams, configuration guidance, own-pipelines sections, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
+  <p>Every chapter starts with the general explanation and trade-offs. <strong>Configuring in ALM4Dataverse</strong> then links to the matching task in the ALM4Dataverse documentation, with any limit that could change your decision. One chapter covers what it takes to build your own Azure DevOps or GitHub pipelines. Power Platform Pipelines is enough for one solution in one tenant with managed targets and no data or code to coordinate. This guide is for releases that have outgrown it: several solutions, configuration data, compiled code, or evidence that one reviewed build reached production. Manual export and import leaves the choice of source, file and settings to whoever runs it. Read the <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/">comparison of approaches</a> for the detail.</p>
+  <p>This edition is generated directly from the same source as the online guide, so chapters, diagrams, tables and references stay in step with the web edition. Links and table-of-contents navigation work in e-readers. Typography and colours follow a clean modern technical style as far as each reading system allows; your e-reader's font, spacing and theme controls still win where they need to.</p>
   <p class="edition">Version {html.escape(guide_version)} · {BOOK_YEAR}<br/>alm4dataverse.github.io/enterprise-alm-for-power-platform</p>
 </div>
 </body>
