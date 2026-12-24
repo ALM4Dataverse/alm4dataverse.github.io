@@ -2629,7 +2629,7 @@ def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
             cards.append(
                 f"""      <article class="alm-root-feature alm-root-feature--guide">
         <span class="alm-root-feature__label">The guide</span>
-        <h2><a href="{href}">Enterprise ALM for Power Platform</a></h2>
+        <h2><a href="{href}">Enterprise ALM for Power Platform Guide</a></h2>
         <p>How to decide on environments, solutions, branching, testing, approvals and recovery, and what goes wrong when you don't. Read it online, or as a PDF or EPUB.</p>
         <div class="alm-root-feature__actions">
           <a class="alm-root-btn alm-root-btn--light" href="{href}">Read the guide <span aria-hidden="true">&rarr;</span></a>
