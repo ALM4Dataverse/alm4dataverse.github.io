@@ -246,9 +246,15 @@ jobs:
           assert "Build once. Promote with" in landing
           assert "<h2>Plan how you'll work</h2>" in landing
           assert "<!-- if " not in landing
+          for text in ("See it working", "Decide if it fits", "Set up your first app", "Learn what changes for your team",
+                       "Already using it?", "Which route suits you?"):
+              assert text in landing, f"missing '{text}' on the ALM4Dataverse home page"
+          for section in ("Is it right for you?", "Get started", "How your team works", "Add to your release", "Run and fix", "Reference"):
+              assert re.search(rf">\s*{re.escape(section)}\s*<", landing), f"missing menu section {section}"
           assert "enterprise-alm-for-power-platform" not in landing
           assert 'href="usage/troubleshooting/"' in landing
-          for destination in ("start-here", "usage/quality-and-validation", "setup/deployment-ordering",
+          for destination in ("start-here", "getting-started/prepare", "concepts/how-your-team-works",
+                              "setup/run-setup-script", "usage/shared-repository", "usage/package-deployer", "usage/quality-and-validation", "setup/deployment-ordering",
                               "concepts/why-alm4dataverse", "concepts/environments", "concepts/solution-layers",
                               "concepts/recovery-and-operations", "components/flows", "components/copilot-studio",
                               "config/configuration-warnings", "cli/static-analysis", "cli/warning"):
@@ -312,7 +318,9 @@ jobs:
                           has_target(link, redirect_file, entry["sections"][anchor])
           for old_page, new_page in (
               ("setup/data-configuration", "usage/versioning-configuration-data"),
-              ("setup/shared-repository-updates", "usage/updating"),
+              ("setup/shared-repository-updates", "usage/shared-repository"),
+              ("setup/console-setup", "setup/run-setup-script"),
+              ("setup/alternative-launch-options", "setup/run-setup-script"),
               ("maintainers", "start-here"),
           ):
               redirect = (site / "latest" / old_page / "index.html").read_text(encoding="utf-8")
