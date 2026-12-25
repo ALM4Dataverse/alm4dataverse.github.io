@@ -1642,6 +1642,8 @@ def build_alm4dataverse_reader_nav(staged_docs: Path) -> list[Any]:
             pages("concepts/application-repository.md"),
             alm4dataverse_cli_group("Command line (CLI)", pages, group, labelled),
             labelled("Pipelines and actions", "config/pipelines.md"),
+            labelled("Setup script parameters", "config/setup-script-parameters.md"),
+            labelled("Running the scripts directly", "config/direct-powershell.md"),
             group(
                 "GitHub and Azure DevOps settings",
                 pages(
