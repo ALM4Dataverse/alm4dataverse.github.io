@@ -1,16 +1,13 @@
 name: Preview Documentation
 
 # Manual-only special-version preview: builds the full site exactly like the
-# Publish workflow, plus two extra versions built from caller-supplied guide and
-# ALM4Dataverse refs (for example open PR branches). The preview versions are
-# published alongside the normal paths (for example
-# /enterprise-alm-for-power-platform/preview-<name>/ and /preview-<name>/ for
-# ALM4Dataverse) and never replace stable or latest. Dispatch from any branch
-# that contains this workflow, e.g.:
+# Publish workflow, plus one extra version built from the ALM4Dataverse ref you
+# give (for example an open PR branch). It is published at /preview-<name>/
+# alongside the normal paths and never replaces stable or latest. Dispatch from
+# any branch that contains this workflow, e.g.:
 #   gh workflow run preview.yml --ref <docs-site-branch> \
 #     -f preview_name=review \
-#     -f guide_ref=docs/recent-alm-coverage \
-#     -f alm_ref=docs/reorg-detail-pages
+#     -f alm_ref=<alm4dataverse-branch>
 
 on:
   workflow_dispatch:
@@ -19,11 +16,6 @@ on:
         description: Preview version name (letters, digits, hyphens)
         required: true
         default: review
-        type: string
-      guide_ref:
-        description: Enterprise ALM guide source ref (branch, tag or SHA)
-        required: true
-        default: main
         type: string
       alm_ref:
         description: ALM4Dataverse source ref (branch, tag or SHA)
@@ -43,7 +35,6 @@ concurrency:
 
 env:
   ALM4DATAVERSE_REPOSITORY: alm4dataverse/alm4dataverse
-  ENTERPRISE_ALM_REPOSITORY: ALM4Dataverse/Enterprise-ALM-for-Power-Platform
   POWERSHELL_REPOSITORY: alm4dataverse/Rnwood.Dataverse.Data.PowerShell
   MIGRATION4DATAVERSE_REPOSITORY: alm4dataverse/Migration4Dataverse
   AZDO_EXTENSIONS_REPOSITORY: alm4dataverse/ALM4Dataverse-AzDOExtensions
@@ -77,11 +68,6 @@ jobs:
             --source-repo "https://github.com/${ALM4DATAVERSE_REPOSITORY}.git" \
             --limit 10 \
             --output manifests/alm4dataverse.json
-          python3 scripts/build.py versions \
-            --project enterprise-alm-for-power-platform \
-            --source-repo "https://github.com/${ENTERPRISE_ALM_REPOSITORY}.git" \
-            --limit 1 \
-            --output manifests/enterprise-alm-for-power-platform.json
           python3 scripts/build.py versions \
             --project powershell \
             --source-repo "https://github.com/${POWERSHELL_REPOSITORY}.git" \
@@ -127,7 +113,6 @@ jobs:
           manifests = {}
           for project in (
               "alm4dataverse",
-              "enterprise-alm-for-power-platform",
               "powershell",
               "migration4dataverse",
               "azdo-extensions",
@@ -141,14 +126,6 @@ jobs:
               builds.extend(manifests[project]["builds"])
           preview_entries = [
               {
-                  "project": "enterprise-alm-for-power-platform",
-                  "sourceRepository": os.environ["ENTERPRISE_ALM_REPOSITORY"],
-                  "version": version,
-                  "title": f"Preview ({name})",
-                  "ref": os.environ["GUIDE_REF"],
-                  "selectorVersion": version,
-              },
-              {
                   "project": "alm4dataverse",
                   "sourceRepository": os.environ["ALM4DATAVERSE_REPOSITORY"],
                   "version": version,
@@ -160,7 +137,7 @@ jobs:
           for entry in preview_entries:
               builds.append(entry)
               manifests[entry["project"]]["builds"].append(entry)
-          for project in ("alm4dataverse", "enterprise-alm-for-power-platform"):
+          for project in ("alm4dataverse",):
               with open(f"manifests/{project}.json", "w", encoding="utf-8") as handle:
                   json.dump(manifests[project], handle, indent=2)
           print(json.dumps(builds, separators=(",", ":")))
@@ -172,7 +149,6 @@ jobs:
           PY
         env:
           PREVIEW_NAME: ${{ inputs.preview_name }}
-          GUIDE_REF: ${{ inputs.guide_ref }}
           ALM_REF: ${{ inputs.alm_ref }}
 
       - name: Upload version manifests
@@ -251,7 +227,6 @@ jobs:
           fi
           case "${DOCS_PROJECT}" in
             alm4dataverse) project_base="${pages_base}" ;;
-            enterprise-alm-for-power-platform) project_base="${pages_base}enterprise-alm-for-power-platform/" ;;
             powershell) project_base="${pages_base}powershell/" ;;
             migration4dataverse) project_base="${pages_base}migration4dataverse/" ;;
             azdo-extensions) project_base="${pages_base}azdo-extensions/" ;;

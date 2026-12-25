@@ -9,7 +9,6 @@ pages and published docs, are in [AGENTS.md](AGENTS.md).
 | Project | Source repository | Published path |
 | --- | --- | --- |
 | ALM4Dataverse | [alm4dataverse/alm4dataverse](https://github.com/alm4dataverse/alm4dataverse) | `/` |
-| Enterprise ALM for Power Platform Guide | [ALM4Dataverse/Enterprise-ALM-for-Power-Platform](https://github.com/ALM4Dataverse/Enterprise-ALM-for-Power-Platform) | `/enterprise-alm-for-power-platform/` |
 | Rnwood.Dataverse.Data.PowerShell | [alm4dataverse/Rnwood.Dataverse.Data.PowerShell](https://github.com/alm4dataverse/Rnwood.Dataverse.Data.PowerShell) | `/powershell/` |
 | Migration4Dataverse | [alm4dataverse/Migration4Dataverse](https://github.com/alm4dataverse/Migration4Dataverse) | `/migration4dataverse/` |
 | ALM4Dataverse Azure DevOps Extensions | [alm4dataverse/ALM4Dataverse-AzDOExtensions](https://github.com/alm4dataverse/ALM4Dataverse-AzDOExtensions) | `/azdo-extensions/` |
@@ -44,13 +43,13 @@ For each project:
 - `/latest/` is the `main` documentation preview.
 - `/vX.Y.Z/` is an immutable release path for recent tags.
 - `/` is the organisation landing page generated during assembly: a short title, feature
-  cards for ALM4Dataverse and the Enterprise ALM for Power Platform Guide, and links to the
-  other tools. ALM4Dataverse documentation itself starts at `/stable/`; each
+  cards for ALM4Dataverse and its planning pages, and links to the other tools. ALM4Dataverse documentation itself starts at `/stable/`; each
   project root such as `/powershell/` redirects to that project's `/stable/` path.
-- Unversioned documentation URLs redirect to the matching `/stable/` page. Retired project
-  prefixes (`/power-platform-alm/`) redirect to the equivalent
-  `/enterprise-alm-for-power-platform/` stable, latest or unversioned page, including old
-  ebook filenames, and pages moved between sections keep their old URLs redirecting.
+- Unversioned documentation URLs redirect to the matching `/stable/` page. Pages that
+  move keep their old URLs redirecting. The retired Enterprise ALM for Power Platform guide
+  (`/enterprise-alm-for-power-platform/` and the older `/power-platform-alm/`) redirects page by
+  page, and heading by heading, using
+  `projects/_retired/enterprise-alm-for-power-platform.json`.
 - Older release documentation shows a notice linking to the current stable documentation
   and its GitHub release.
 - Search engines only index each project's current stable documentation. `/latest/` and
@@ -67,9 +66,8 @@ For each project:
 - Links between documentation pages stay in the selected version. Source links point to
   the matching release tag.
 - When a visitor opens a floating version (`/stable/` or `/latest/`) from another site,
-  the shared theme shows a version chooser dialog once per tab session for every project
-  except the Enterprise ALM for Power Platform guide, with the latest stable release
-  selected by default. It uses `document.referrer` to distinguish external entries from
+  the shared theme shows a version chooser dialog once per tab session for every project,
+  with the latest stable release selected by default. It uses `document.referrer` to distinguish external entries from
   same-site navigation; immutable `/vX.Y.Z/` pages do not prompt. Cross-origin referrer
   policies can shorten the referrer to the source host, so the dialog cannot reliably
   infer the source page's release tag.
@@ -77,31 +75,6 @@ For each project:
   targets. ALM4Dataverse ToolBox reads `pptb/setup/pinned-release.json`; PowerShell
   ToolBox reads the default `ModuleVersion` from `scripts/build.ps1`, so the links follow
   future version changes.
-
-**Enterprise ALM for Power Platform: Using ALM4Dataverse** is a separate branded project
-with its own landing page, navigation group, palette, logo, favicon and social card. It
-publishes only the latest stable tag and `main`: `/stable/` is the default entry point,
-`/latest/` is reachable by URL, older tags are not built, and the docs version selector is
-hidden for this project. Its content is opinionated enterprise ALM guidance for Power Apps
-and Dynamics 365 rather than ALM4Dataverse product documentation. ALM4Dataverse is the
-primary enterprise implementation route the guide uses and recommends. The guide is
-organised under six headings: Decide, Build and prove, Release and recover, Component notes,
-Working with AI agents, and Look something up. It opens with one release that went wrong and
-returns to it throughout. Most chapters end with a short `## Configuring in ALM4Dataverse`
-section that links to the product documentation, and one chapter covers building your own
-Azure DevOps or GitHub pipelines. Power Platform Pipelines and
-manual export/import are comparison context only: the guide says where Pipelines is enough
-and is written for releases that have outgrown it. See the
-[comparison of approaches](https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/approach-comparison/).
-Follow the Enterprise ALM for Power Platform source repository's `AGENTS.md` for its
-British English voice, page structure, section intent, glossary, anti-patterns and
-illustration rules. The docs-site build loads its project-specific stylesheet and social
-card from `theme/assets/stylesheets/brand-enterprise-alm.css` and the source repository's
-`brand/` directory. The Enterprise ALM for Power Platform landing page is customised in
-`projects/enterprise-alm-for-power-platform/templates/index.md`; it links to the
-main chapters and the generated PDF/EPUB downloads. The ebook files are produced by
-`scripts/enterprise_alm_ebook.py` during the Enterprise ALM for Power Platform build and
-must stay in step with the site's palette, configuration guidance and content structure.
 
 The ALM4Dataverse project also exports compatibility information from
 `setup/common/version-profiles.ps1`. Its feature pages show the versions that support a

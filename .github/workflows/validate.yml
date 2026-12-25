@@ -26,15 +26,6 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Checkout Enterprise ALM for Power Platform documentation source
-        uses: actions/checkout@v4
-        with:
-          repository: ALM4Dataverse/Enterprise-ALM-for-Power-Platform
-          ref: main
-          path: source-enterprise-alm-for-power-platform
-          fetch-depth: 1
-          persist-credentials: false
-
       - name: Checkout PowerShell module documentation source
         uses: actions/checkout@v4
         with:
@@ -122,14 +113,6 @@ jobs:
             --ref main \
             --site-url https://alm4dataverse.github.io/latest/
           python scripts/build.py build \
-            --project enterprise-alm-for-power-platform \
-            --source-root source-enterprise-alm-for-power-platform \
-            --output-dir build/enterprise-alm-for-power-platform/latest \
-            --version latest \
-            --selector-version latest \
-            --ref main \
-            --site-url https://alm4dataverse.github.io/enterprise-alm-for-power-platform/latest/
-          python scripts/build.py build \
             --project powershell \
             --source-root source-powershell \
             --output-dir build/powershell/latest \
@@ -188,47 +171,6 @@ jobs:
           test -f build/alm4dataverse/latest/index.html
           test -f build/alm4dataverse/latest/setup-walkthrough/index.html
           test -f build/alm4dataverse/latest/compatibility/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/ai-agents-in-delivery/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/anti-patterns/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/approach-comparison/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/approvals-and-promotion/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/branching-and-promotion-models/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/build-process/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/choosing-azure-devops-or-github/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/canvas-apps/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/cloud-flows/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/code-components/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/copilot-managed-runtime/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/copilot-studio/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/custom-connectors/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/dataflows/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/desktop-flows/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/outside-dataverse/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/components/power-pages/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/data-assets-hooks/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/data-migration-and-reconciliation/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/deployment-identities/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/environment-topology/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/feature-flags/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/glossary/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/governance-and-operations/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/moving-to-pro-code/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/overview/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/principles/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/recovery/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/release-story/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/release-supply-chain/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/scaling-across-repositories/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/settings-and-secrets/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/solution-layers/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/solutions/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/source-control/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/testing-validation/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/unit-testing-and-static-analysis/index.html
-          test -f build/enterprise-alm-for-power-platform/latest/your-own-pipelines/index.html
-          test -s build/enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.pdf
-          test -s build/enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.epub
           test -f build/powershell/latest/index.html
           test -f build/migration4dataverse/latest/index.html
           test -f build/azdo-extensions/latest/index.html
@@ -247,7 +189,7 @@ jobs:
           test ! -e build/alm4dataverse/latest/sitemap.xml
           test ! -e build/alm4dataverse/latest/sitemap.xml.gz
           mkdir -p validate-versions validate-manifests
-          for project in alm4dataverse enterprise-alm-for-power-platform powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox dataverse-analyzers fake4dataverse; do
+          for project in alm4dataverse powershell migration4dataverse azdo-extensions alm4dataverse-toolbox powershell-toolbox dataverse-analyzers fake4dataverse; do
             mkdir -p "validate-versions/${project}"
             cp -R "build/${project}/latest" "validate-versions/${project}/latest"
             printf '{"project":"%s","stable":null,"builds":[{"version":"latest"}],"selector":[{"version":"latest"}]}\n' "${project}" > "validate-manifests/${project}.json"
@@ -264,13 +206,11 @@ jobs:
           import json
           import re
           import xml.etree.ElementTree as ET
-          import zipfile
           from pathlib import Path
 
           site = Path("build/site")
           projects = (
               "alm4dataverse",
-              "enterprise-alm-for-power-platform",
               "powershell",
               "migration4dataverse",
               "azdo-extensions",
@@ -279,15 +219,6 @@ jobs:
               "dataverse-analyzers",
               "fake4dataverse",
           )
-          pages = list((site / "enterprise-alm-for-power-platform" / "latest").rglob("index.html"))
-          assert pages, "missing built book pages"
-          for built_page in pages:
-              page_text = built_page.read_text(encoding="utf-8")
-              assert "fieldbook-footnote" not in page_text, f"legacy footnote in {built_page}"
-          book_sample = (site / "enterprise-alm-for-power-platform" / "latest" / "build-process" / "index.html").read_text(encoding="utf-8")
-          assert "tabbed-set" not in book_sample
-          assert 'id="alm-version-select"' not in book_sample
-          assert 'id="alm-version-select-mobile"' not in book_sample
           descriptions = set()
           for project in projects:
               index = site / ("" if project == "alm4dataverse" else project) / "latest" / "index.html"
@@ -313,9 +244,13 @@ jobs:
           landing = (site / "latest" / "index.html").read_text(encoding="utf-8")
           assert 'class="alm-header-brand"' in landing
           assert "Build once. Promote with" in landing
-          assert 'href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/"' in landing
+          assert "<h2>Plan how you'll work</h2>" in landing
+          assert "<!-- if " not in landing
+          assert "enterprise-alm-for-power-platform" not in landing
           assert 'href="usage/troubleshooting/"' in landing
           for destination in ("start-here", "usage/quality-and-validation", "setup/deployment-ordering",
+                              "concepts/why-alm4dataverse", "concepts/environments", "concepts/solution-layers",
+                              "concepts/recovery-and-operations", "components/flows", "components/copilot-studio",
                               "config/configuration-warnings", "cli/static-analysis", "cli/warning"):
               assert f'href="{destination}/"' in landing, f"missing navigation link to {destination}"
           assert not re.search(r'>\s*More\s*<', landing), "place new product pages in the task navigation"
@@ -324,39 +259,6 @@ jobs:
           assert "Set up your workflows or pipelines automatically" in landing
           assert "caller" not in landing.lower()
           assert "Check which versions support a feature" not in landing
-          guide = (site / "enterprise-alm-for-power-platform" / "latest" / "index.html").read_text(encoding="utf-8")
-          assert "brand-enterprise-alm.css" in guide
-          assert "social-card.png" in guide
-          assert "<title>Enterprise ALM for Power Platform Guide - Using ALM4Dataverse</title>" in guide
-          assert "custom GitHub Actions workflow" in guide
-          assert "Using ALM4Dataverse" in guide
-          assert "One release, from decision to recovery" in guide
-          assert "The release that went wrong" in guide
-          assert 'href="overview/"' in guide
-          assert 'href="release-story/"' in guide
-          assert 'href="your-own-pipelines/"' in guide
-          assert 'href="ai-agents-in-delivery/"' in guide
-          assert 'href="glossary/"' in guide
-          assert 'href="anti-patterns/"' in guide
-          assert 'href="build-process/"' in guide
-          assert 'href="choosing-azure-devops-or-github/"' in guide
-          for section in ("principles", "build-process", "settings-and-secrets", "components/cloud-flows", "ai-agents-in-delivery", "anti-patterns"):
-              assert f'href="{section}/"' in guide
-          assert 'href="ebook/enterprise-alm-for-power-platform.pdf"' in guide
-          assert 'href="ebook/enterprise-alm-for-power-platform.epub"' in guide
-          assert 'id="alm-version-select"' not in guide
-          assert 'id="alm-version-select-mobile"' not in guide
-          ebook_dir = site / "enterprise-alm-for-power-platform" / "latest" / "ebook"
-          pdf_bytes = (ebook_dir / "enterprise-alm-for-power-platform.pdf").read_bytes()
-          assert pdf_bytes.startswith(b"%PDF-") and len(pdf_bytes) > 200_000
-          epub_path = ebook_dir / "enterprise-alm-for-power-platform.epub"
-          assert zipfile.is_zipfile(epub_path)
-          with zipfile.ZipFile(epub_path) as archive:
-              assert archive.read("mimetype") == b"application/epub+zip"
-              assert "EPUB/content.opf" in archive.namelist()
-              assert "EPUB/nav.xhtml" in archive.namelist()
-              assert any(name.endswith(".svg") for name in archive.namelist())
-
           robots = (site / "robots.txt").read_text(encoding="utf-8")
           assert "Sitemap: https://alm4dataverse.github.io/sitemap.xml" in robots
           sitemap = ET.parse(site / "sitemap.xml").getroot()
@@ -366,9 +268,8 @@ jobs:
           root_page = (site / "index.html").read_text(encoding="utf-8")
           assert 'class="alm-root-projects"' in root_page
           assert "Ship Dataverse software with" in root_page
-          for feature in ("alm-root-feature--main", "alm-root-feature--guide", "getting-started/quickstart-github/", "getting-started/quickstart-azdo/"):
+          for feature in ("alm-root-feature--main", "alm-root-feature--plan", "concepts/why-alm4dataverse/", "concepts/recovery-and-operations/", "getting-started/quickstart-github/", "getting-started/quickstart-azdo/"):
               assert feature in root_page, f"missing {feature} on the home page"
-          assert "Enterprise ALM for Power Platform Guide" in root_page
           assert "Dataverse PowerShell ToolBox" in root_page
           assert "Fake4Dataverse" in root_page
           assert 'class="alm-redirect' not in root_page
@@ -380,39 +281,35 @@ jobs:
               project_root = site / project
               project_redirect = (project_root / "index.html").read_text(encoding="utf-8")
               assert 'class="alm-redirect' in project_redirect, f"unstyled redirect in {project}"
-              if project == "enterprise-alm-for-power-platform":
-                  assert 'class="alm-redirect alm-redirect--notebook"' in project_redirect
-              else:
-                  assert 'class="alm-redirect alm-redirect--notebook"' not in project_redirect
           assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/">', root_page)
           alias_redirect = (site / "powershell-toolbox" / "stable" / "index.html").read_text(encoding="utf-8")
           assert re.search(r'<link rel="canonical" href="https://alm4dataverse\.github\.io/powershell-toolbox/latest/"', alias_redirect)
-          legacy_root = (site / "power-platform-alm" / "index.html").read_text(encoding="utf-8")
-          assert 'class="alm-redirect alm-redirect--notebook"' in legacy_root
-          assert "enterprise-alm-for-power-platform/stable/" in legacy_root
-          legacy_overview = (site / "power-platform-alm" / "overview" / "index.html").read_text(encoding="utf-8")
-          assert "enterprise-alm-for-power-platform/stable/overview/" in legacy_overview
-          legacy_stable = (site / "power-platform-alm" / "stable" / "overview" / "index.html").read_text(encoding="utf-8")
-          assert "enterprise-alm-for-power-platform/stable/overview/" in legacy_stable
-          legacy_latest = (site / "power-platform-alm" / "latest" / "overview" / "index.html").read_text(encoding="utf-8")
-          assert "enterprise-alm-for-power-platform/latest/overview/" in legacy_latest
-          for old_page, new_page in (
-              ("approaches", "approach-comparison"),
-              ("quick-answers", "overview"),
-              ("testing-strategy", "testing-validation"),
-              ("anti-patterns/editing-production-directly", "anti-patterns"),
-              ("operations-and-reference", "governance-and-operations"),
-              ("copilot-harness-quirks", "components/copilot-studio"),
-              ("pro-code/skills-and-support", "moving-to-pro-code"),
-          ):
-              redirect = (site / "power-platform-alm" / "stable" / old_page / "index.html").read_text(encoding="utf-8")
-              assert f"enterprise-alm-for-power-platform/stable/{new_page}/" in redirect, old_page
-          new_prefix_redirect = (site / "enterprise-alm-for-power-platform" / "quick-answers" / "index.html").read_text(encoding="utf-8")
-          assert "stable/overview/" in new_prefix_redirect
-          legacy_ebook = (site / "power-platform-alm" / "latest" / "ebook" / "power-platform-enterprise-alm-bible.pdf").read_text(encoding="utf-8")
-          assert "enterprise-alm-for-power-platform/latest/ebook/enterprise-alm-for-power-platform.pdf" in legacy_ebook
-          moved_page = (site / "enterprise-alm-for-power-platform" / "artifacts" / "azure-infrastructure" / "index.html").read_text(encoding="utf-8")
-          assert "components/outside-dataverse/" in moved_page
+          # Every page and heading of the retired guide has its own new home, and it exists.
+          retired = json.loads(Path("projects/_retired/enterprise-alm-for-power-platform.json").read_text(encoding="utf-8"))
+          ids = {}
+          def has_target(link, redirect_file, expected):
+              path, _, fragment = link.partition("#")
+              assert fragment == expected.partition("#")[2], f"{redirect_file}: {expected} doesn't exist"
+              page = (redirect_file.parent / path / "index.html").resolve()
+              assert page.is_file(), f"{redirect_file}: missing {link}"
+              if fragment:
+                  if page not in ids:
+                      ids[page] = set(re.findall(r'\sid="([^"]+)"', page.read_text(encoding="utf-8")))
+                  assert fragment in ids[page], f"{redirect_file}: missing heading {link}"
+              return page
+          start_here = (site / "latest" / "start-here" / "index.html").resolve()
+          for old_prefix in retired["prefixes"]:
+              for base in ("", "stable", "latest"):
+                  for old_page, entry in retired["pages"].items():
+                      redirect_file = site / old_prefix / base / old_page / "index.html"
+                      text = redirect_file.read_text(encoding="utf-8")
+                      page = has_target(re.search(r'content="0; url=([^"]+)"', text).group(1), redirect_file, entry["to"])
+                      assert page != start_here or entry["to"].startswith("start-here"), f"{old_page} fell back to Start Here"
+                      sections = re.search(r"var sections = (\{.*?\});", text)
+                      found = json.loads(sections.group(1)) if sections else {}
+                      assert set(found) == set(entry.get("sections", {})), f"{old_page}: missing section redirects"
+                      for anchor, link in found.items():
+                          has_target(link, redirect_file, entry["sections"][anchor])
           for old_page, new_page in (
               ("setup/data-configuration", "usage/versioning-configuration-data"),
               ("setup/shared-repository-updates", "usage/updating"),

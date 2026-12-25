@@ -23,8 +23,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         </div>
         <p class="alm-hero__faq">
           <a href="faqs/#should-i-use-azure-devops-or-github">Compare GitHub and Azure DevOps</a>
-          or plan your release with
-          <a href="https://alm4dataverse.github.io/enterprise-alm-for-power-platform/stable/">Enterprise ALM for Power Platform</a>.
+          or <a href="start-here/">find the page for your task</a>.
         </p>
         <div class="alm-hero__meta">
           <span>Guided setup</span>
@@ -93,7 +92,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>IMPORT</span>
-          <p>Synchronise development from source with unmanaged solutions. Save outstanding maker changes first.</p>
+          <p>Synchronize development from source with unmanaged solutions. Save outstanding maker changes first.</p>
           <a href="usage/importing-changes/">Importing changes &rarr;</a>
         </article>
       </div>
@@ -140,6 +139,49 @@ description: Source-controlled application lifecycle management for Microsoft Da
       </div>
     </div>
   </section>
+
+  <!-- if concepts/principles.md -->
+  <section class="alm-section">
+    <div class="alm-section__inner">
+      <div class="alm-section__header">
+        <h2>Plan how you'll work</h2>
+        <p>Decide these before production depends on them. Not sure ALM4Dataverse fits? <a href="concepts/why-alm4dataverse/">Compare it with the alternatives</a>, including when to choose one of them.</p>
+      </div>
+      <div class="alm-link-grid">
+        <a class="alm-link-card" href="concepts/environments/">
+          <span class="alm-icon-tile alm-i-layers" aria-hidden="true"></span>
+          <strong>Environments</strong>
+          <span>How many you need, what each is for and when to isolate development.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/solutions/">
+          <span class="alm-icon-tile alm-i-package" aria-hidden="true"></span>
+          <strong>Solutions</strong>
+          <span>Where to split them, and what an upgrade deletes.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/source-control/">
+          <span class="alm-icon-tile alm-i-branch" aria-hidden="true"></span>
+          <strong>Source control</strong>
+          <span>What belongs in Git, and how to protect the path to production.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/testing/">
+          <span class="alm-icon-tile alm-i-shield-check" aria-hidden="true"></span>
+          <strong>Testing</strong>
+          <span>What each check proves, and what still needs a person.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/approvals-and-releases/">
+          <span class="alm-icon-tile alm-i-send" aria-hidden="true"></span>
+          <strong>Approvals</strong>
+          <span>Who decides, how often you release, and how to release later.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/recovery-and-operations/">
+          <span class="alm-icon-tile alm-i-refresh" aria-hidden="true"></span>
+          <strong>Recovery</strong>
+          <span>When to retry, fix forward or restore.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- endif -->
 
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
@@ -208,7 +250,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Reference</h2>
-        <p>Detailed guides and reference pages for day-to-day work and customization.</p>
+        <p>Detailed reference pages for day-to-day work and customization.</p>
       </div>
       <div class="alm-doc-links">
         <a class="alm-doc-link" href="usage/updating/">
