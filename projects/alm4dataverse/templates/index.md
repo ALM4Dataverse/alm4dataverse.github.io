@@ -14,8 +14,9 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <div class="alm-hero__eyebrow">Source-controlled ALM for Microsoft Dataverse</div>
         <h1>Build once. Promote with <span class="alm-hero__accent">confidence</span>.</h1>
         <p class="alm-hero__lead">
-          Export maker changes, build a numbered deployment package, and promote that same
-          package through test and production on GitHub Actions or Azure DevOps.
+          Save your Power Platform changes in Git, turn them into one numbered package, and send
+          that same package to test and then production. Guided setup creates the GitHub Actions
+          or Azure DevOps automation for you.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/"><span class="alm-glyph alm-i-github" aria-hidden="true"></span>GitHub Actions quickstart</a>
@@ -23,87 +24,127 @@ description: Source-controlled application lifecycle management for Microsoft Da
         </div>
         <p class="alm-hero__faq">
           <a href="faqs/#should-i-use-azure-devops-or-github">Compare GitHub and Azure DevOps</a>
-          or <a href="start-here/">find the page for your task</a>.
+          if you haven't chosen.
         </p>
         <div class="alm-hero__meta">
-          <span>Guided setup</span>
-          <span>Pinned dependencies</span>
-          <span>Deployment validation</span>
-          <span>Environment approvals</span>
+          <span>Free and open source</span>
+          <span>No pipelines to write</span>
+          <span>Works from XrmToolBox</span>
+          <span>No Managed Environments needed</span>
         </div>
       </div>
       <aside class="alm-start-card" aria-label="Suggested starting points">
         <h2>Start here</h2>
         <ul>
           <li>
-            <a href="usage/troubleshooting/">
+            <a href="setup-walkthrough/">
               <span class="alm-glyph alm-i-play alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Investigate a failed run</strong>
-              <span>Check what changed before you retry an import or deployment.</span>
+              <strong>See it working</strong>
+              <span>Watch setup and a deployment in one minute.</span>
             </a>
           </li>
+          <!-- if concepts/why-alm4dataverse.md -->
           <li>
-            <a href="setup/automated-setup/">
-              <span class="alm-glyph alm-i-sparkles alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Run guided setup</strong>
-              <span>Choose settings, preview changes, and generate your workflows or pipelines.</span>
-            </a>
-          </li>
-          <li>
-            <a href="compatibility/">
-              <span class="alm-glyph alm-i-shield-check alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Check version support</strong>
-              <span>See which ALM4Dataverse versions support a feature.</span>
-            </a>
-          </li>
-          <li>
-            <a href="config/alm-config/">
+            <a href="concepts/why-alm4dataverse/">
               <span class="alm-glyph alm-i-search alm-start-card__icon" aria-hidden="true"></span>
-              <strong>Look up a setting</strong>
-              <span>Read the reference for application and deployment settings.</span>
+              <strong>Decide if it fits</strong>
+              <span>Compare it with Power Platform Pipelines and with building your own.</span>
             </a>
           </li>
+          <!-- endif -->
+          <!-- if getting-started/prepare.md -->
+          <li>
+            <a href="getting-started/prepare/">
+              <span class="alm-glyph alm-i-sparkles alm-start-card__icon" aria-hidden="true"></span>
+              <strong>Set up your first app</strong>
+              <span>Check what you need, then follow an illustrated quickstart.</span>
+            </a>
+          </li>
+          <!-- endif -->
+          <!-- if concepts/how-your-team-works.md -->
+          <li>
+            <a href="concepts/how-your-team-works/">
+              <span class="alm-glyph alm-i-branch alm-start-card__icon" aria-hidden="true"></span>
+              <strong>Learn what changes for your team</strong>
+              <span>See a normal week, who does what and why.</span>
+            </a>
+          </li>
+          <!-- endif -->
         </ul>
       </aside>
+    </div>
+  </section>
+
+  <section class="alm-section alm-section--returning">
+    <div class="alm-section__inner">
+      <p class="alm-help-line"><strong>Already using it?</strong> <a href="usage/troubleshooting/">Fix a failed run</a> &middot; <a href="config/alm-config/#find-a-setting">Find a setting</a> &middot; <a href="usage/deploying/">Deploy a build</a> &middot; <a href="usage/updating/">Update ALM4Dataverse</a> &middot; <a href="cli/overview/">Use the command line</a></p>
     </div>
   </section>
 
   <section class="alm-section">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>How ALM4Dataverse works</h2>
-        <p>Guided setup generates your workflows or pipelines. Use an integration branch for maker exports if changes need review before they reach the release branch.</p>
+        <h2>How it works</h2>
+        <p>Makers keep building in Power Apps, Power Automate and Copilot Studio. These four jobs do the rest, and you run them from GitHub, Azure DevOps or the dashboard (preview).</p>
       </div>
       <div class="alm-steps">
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-upload" aria-hidden="true"></span>EXPORT</span>
-          <p>Copy solutions and configuration data from your development environment into source control.</p>
+          <p>Copies your solutions and chosen data from development into Git, so every change is recorded and can be reviewed.</p>
           <a href="usage/exporting-changes/">Exporting changes &rarr;</a>
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-package" aria-hidden="true"></span>BUILD</span>
-          <p>Create one numbered deployment package with a dependency lock and optional checks.</p>
+          <p>Makes one numbered package from what's in Git, and runs the checks you turn on.</p>
           <a href="usage/building-releases/">Building releases &rarr;</a>
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-send" aria-hidden="true"></span>DEPLOY</span>
-          <p>Deploy that same package to your test and production environments.</p>
+          <p>Installs that exact package in test, then production, with each environment's own connections and settings.</p>
           <a href="usage/deploying/">Deploying &rarr;</a>
         </article>
         <article class="alm-step">
           <span class="alm-step__name"><span class="alm-glyph alm-i-download" aria-hidden="true"></span>IMPORT</span>
-          <p>Synchronize development from source with unmanaged solutions. Save outstanding maker changes first.</p>
+          <p>Brings development up to date with Git, for example after two people's work is combined.</p>
           <a href="usage/importing-changes/">Importing changes &rarr;</a>
         </article>
       </div>
     </div>
   </section>
 
+  <!-- if concepts/how-your-team-works.md -->
+  <section class="alm-section">
+    <div class="alm-section__inner">
+      <div class="alm-section__header">
+        <h2>Which route suits you?</h2>
+        <p>ALM4Dataverse isn't always the answer. <a href="concepts/why-alm4dataverse/">Read the full comparison</a>, including when not to use it.</p>
+      </div>
+      <div class="alm-link-grid">
+        <a class="alm-link-card" href="concepts/why-alm4dataverse/#when-something-simpler-is-enough">
+          <span class="alm-icon-tile alm-i-play" aria-hidden="true"></span>
+          <strong>Power Platform Pipelines</strong>
+          <span>Best when each release is one solution, makers deploy it themselves, and your targets can be Managed Environments.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/why-alm4dataverse/#what-alm4dataverse-adds">
+          <span class="alm-icon-tile alm-i-package" aria-hidden="true"></span>
+          <strong>ALM4Dataverse</strong>
+          <span>Best when solutions, code, data and scripts must release together, or changes need review before they're built.</span>
+        </a>
+        <a class="alm-link-card" href="concepts/why-alm4dataverse/#what-building-your-own-costs">
+          <span class="alm-icon-tile alm-i-code" aria-hidden="true"></span>
+          <strong>Your own pipelines</strong>
+          <span>Best when you need something neither route can do, and you have people to maintain it for years.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- endif -->
+
   <section class="alm-section alm-section--tinted">
     <div class="alm-section__inner">
       <div class="alm-section__header">
-        <h2>What you can configure</h2>
-        <p>Common capabilities you can set up during guided setup for your workflows and pipelines.</p>
+        <h2>What a release can carry</h2>
+        <p>Start with your solutions and add the rest when you need it. <a href="usage/adding-dataverse-components/">See everything you can include</a>.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="usage/adding-dataverse-components/">
@@ -145,7 +186,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Plan how you'll work</h2>
-        <p>Decide these before production depends on them. Not sure ALM4Dataverse fits? <a href="concepts/why-alm4dataverse/">Compare it with the alternatives</a>, including when to choose one of them.</p>
+        <p>Decide these before production depends on them. Each page gives you a default and says when to choose differently.</p>
       </div>
       <div class="alm-link-grid">
         <a class="alm-link-card" href="concepts/environments/">
@@ -238,7 +279,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
           <li>Promote a selected build. Redeploying an older build does not undo data changes.</li>
           <li>Open branch and environment editors directly from the dashboard</li>
         </ul>
-        <a class="alm-link-arrow" href="setup/automated-setup/#project-dashboard-preview">Read about the project dashboard &rarr;</a>
+        <a class="alm-link-arrow" href="setup/project-dashboard/">Read about the project dashboard &rarr;</a>
       </div>
       <div class="alm-shot-frame alm-shot-frame--natural">
         <img src="setup/screenshots/github-dashboard.png" alt="Preview project dashboard showing branch lanes, recent commits, environments, jobs, deployments, approvals and release actions" loading="lazy">

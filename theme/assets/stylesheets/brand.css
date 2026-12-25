@@ -1438,6 +1438,10 @@
   background: var(--md-default-bg-color);
 }
 
+.alm-section--returning {
+  padding-block: 1.1rem 0;
+}
+
 .alm-section--tinted {
   border-block: 1px solid var(--alm-border);
   background: var(--alm-surface);

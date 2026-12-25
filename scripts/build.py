@@ -47,9 +47,11 @@ LEGACY_PAGE_REDIRECTS = {
         "development/powershell": "start-here",
         "development/setup-e2e": "start-here",
         "maintainers": "start-here",
+        "setup/alternative-launch-options": "setup/run-setup-script",
         "setup/assets-and-hooks": "usage/writing-hooks",
         "setup/azdo-automated-setup": "setup/automated-setup",
         "setup/cmr": "usage/copilot-managed-runtime-apps",
+        "setup/console-setup": "setup/run-setup-script",
         "setup/data-configuration": "usage/versioning-configuration-data",
         "setup/deployment-assurance": "usage/deployment-assurance",
         "setup/environment-value-sources": "usage/environment-value-sources",
@@ -60,7 +62,7 @@ LEGACY_PAGE_REDIRECTS = {
         "setup/playwright-tests": "usage/adding-ui-tests",
         "setup/provider-limitations": "setup/platform-limitations",
         "setup/security-assignments": "usage/security-assignments",
-        "setup/shared-repository-updates": "usage/updating",
+        "setup/shared-repository-updates": "usage/shared-repository",
         "setup/sharepoint-pnp": "usage/sharepoint-pnp-templates",
     },
 }
@@ -1052,7 +1054,7 @@ def related_docs_banner(project_id: str, docs_base: str) -> str:
     if project_id == "alm4dataverse-toolbox":
         links = (
             f'<a href="{docs_base}/setup/automated-setup/">Setup guide</a>'
-            f' &middot; <a href="{docs_base}/setup/automated-setup/#project-dashboard-preview">Project dashboard</a>'
+            f' &middot; <a href="{docs_base}/setup/project-dashboard/">Project dashboard</a>'
             f' &middot; <a href="{docs_base}/config/alm-config/">Configuration reference</a>'
         )
         label = f"More about setup and the dashboard in the ALM4Dataverse {target_version} documentation:"
@@ -1400,7 +1402,278 @@ CORE_CONCEPT_PAGES = (
 )
 
 
+def alm4dataverse_cli_group(label: str, pages: Any, group: Any, labelled: Any) -> dict[str, Any]:
+    """The command-line pages, shared by the menus for old and current releases."""
+    return group(
+        label,
+        labelled("CLI overview", "cli/overview.md"),
+        labelled("Use the CLI from agents", "cli/agents.md"),
+        group(
+            "Session and setup",
+            pages(
+                "cli/setup.md",
+                "cli/version.md",
+                "cli/help.md",
+                "cli/schema.md",
+                "cli/completion.md",
+                "cli/target.md",
+                "cli/context.md",
+                "cli/auth.md",
+                "cli/doctor.md",
+            ),
+        ),
+        group(
+            "Repository",
+            pages("cli/repo.md", "cli/scaffold.md", "cli/provider.md", "cli/shared.md", "cli/publication.md", "cli/cloud.md"),
+        ),
+        group(
+            "Configuration",
+            pages(
+                "cli/branch.md",
+                "cli/environment.md",
+                "cli/dataverse-requirement.md",
+                "cli/identity.md",
+                "cli/value.md",
+                "cli/value-source.md",
+                "cli/solution.md",
+                "cli/solution-check.md",
+                "cli/static-analysis.md",
+                "cli/warning.md",
+                "cli/d365-app.md",
+                "cli/classic-pages.md",
+                "cli/cmr.md",
+                "cli/data.md",
+                "cli/asset.md",
+                "cli/hook.md",
+                "cli/sharepoint.md",
+                "cli/fabric.md",
+                "cli/infrastructure-module.md",
+                "cli/setting.md",
+                "cli/runner.md",
+                "cli/tuning.md",
+                "cli/runtime.md",
+                "cli/deployment.md",
+                "cli/deployment-order.md",
+                "cli/config.md",
+                "cli/assurance.md",
+                "cli/workaround.md",
+            ),
+        ),
+        group("Lifecycle", pages("cli/change-set.md", "cli/plan.md", "cli/apply.md", "cli/result.md")),
+        group(
+            "Operations",
+            pages(
+                "cli/generate.md",
+                "cli/export.md",
+                "cli/build.md",
+                "cli/compare.md",
+                "cli/playwright.md",
+                "cli/deploy.md",
+                "cli/run.md",
+                "cli/approval.md",
+                "cli/dashboard.md",
+            ),
+        ),
+    )
+
+
+def build_alm4dataverse_reader_nav(staged_docs: Path) -> list[Any]:
+    """Menu ordered by what a reader is trying to do: decide, start, work as a team, extend, run, look up."""
+    files, used, page_link, pages, group = nav_builder(staged_docs)
+
+    def labelled(label: str, rel_path: str) -> dict[str, str]:
+        return {label: rel_path} if page_link(rel_path) else {}
+
+    version_support = {"Version support": "compatibility.md"} if (staged_docs / "compatibility.md").exists() else {}
+    nav: list[Any] = [
+        {"Home": "index.md"},
+        labelled("Start here", "start-here.md"),
+        group(
+            "Is it right for you?",
+            labelled("Compare your options", "concepts/why-alm4dataverse.md"),
+            labelled("GitHub or Azure DevOps", "setup/platform-limitations.md"),
+            labelled("Costs and limits", "setup/platform-pricing-and-limits.md"),
+            labelled("What stays your job", "concepts/responsibilities.md"),
+            labelled("Preview features", "usage/preview-features.md"),
+            labelled("Common questions", "faqs.md"),
+        ),
+        group(
+            "Get started",
+            labelled("Watch the setup", "setup-walkthrough.md"),
+            labelled("1. Prepare", "getting-started/prepare.md"),
+            labelled("2. Quickstart: GitHub Actions", "getting-started/quickstart-github.md"),
+            labelled("2. Quickstart: Azure DevOps", "getting-started/quickstart-azdo.md"),
+            group(
+                "Other ways to set up",
+                labelled("Run the setup script", "setup/run-setup-script.md"),
+                labelled("GitHub by hand", "setup/github-manual-setup.md"),
+                labelled("Azure DevOps by hand", "setup/azdo-manual-setup.md"),
+                labelled("Azure DevOps permissions", "setup/azdo-organisation-requirements.md"),
+            ),
+        ),
+        group(
+            "How your team works",
+            labelled("The normal week", "concepts/how-your-team-works.md"),
+            pages("concepts/principles.md"),
+            group(
+                "Plan where you build",
+                pages(
+                    "concepts/environments.md",
+                    "usage/branching-strategies.md",
+                    "concepts/source-control.md",
+                    "concepts/solutions.md",
+                    "concepts/solution-layers.md",
+                ),
+            ),
+            group(
+                "Plan what each environment needs",
+                pages(
+                    "concepts/identities-and-access.md",
+                    "concepts/settings-and-connections.md",
+                    "concepts/data-and-migration.md",
+                ),
+            ),
+            group(
+                "Plan how you release",
+                pages(
+                    "concepts/builds-and-supply-chain.md",
+                    "concepts/testing.md",
+                    "concepts/approvals-and-releases.md",
+                    "concepts/recovery-and-operations.md",
+                ),
+            ),
+            labelled("Working with AI agents", "concepts/ai-agents.md"),
+        ),
+        group(
+            "Add to your release",
+            labelled("What a release can carry", "usage/adding-dataverse-components.md"),
+            group(
+                "Solutions and code",
+                pages("setup/solutions-and-solution-checker.md"),
+                labelled("Plug-ins, web resources and Code Apps", "setup/component-mappings.md"),
+                pages("usage/managed-identities.md", "setup/d365-apps.md"),
+            ),
+            group(
+                "Apps, flows and agents",
+                pages(
+                    "components/canvas-apps.md",
+                    "components/flows.md",
+                    "components/custom-connectors.md",
+                    "components/copilot-studio.md",
+                    "components/dataflows.md",
+                    "setup/classic-power-pages.md",
+                    "usage/copilot-managed-runtime-apps.md",
+                ),
+            ),
+            group(
+                "Data, settings and access",
+                pages("usage/versioning-configuration-data.md"),
+                labelled("Connections and variables", "setup/dataverse-runtime-values.md"),
+                labelled("Where values are stored", "usage/environment-value-sources.md"),
+                labelled("Organization settings", "setup/configuration-settings.md"),
+                pages("usage/security-assignments.md"),
+            ),
+            group(
+                "Outside Dataverse",
+                pages(
+                    "usage/adding-azure-resources.md",
+                    "usage/powerbi-fabric.md",
+                    "usage/sharepoint-pnp-templates.md",
+                ),
+            ),
+            group(
+                "Checks and tests",
+                pages(
+                    "usage/quality-and-validation.md",
+                    "usage/adding-ui-tests.md",
+                    "setup/static-analysis.md",
+                    "usage/deployment-assurance.md",
+                ),
+            ),
+            group(
+                "Your own steps",
+                labelled("Files and scripts (hooks)", "usage/writing-hooks.md"),
+                pages(
+                    "setup/deployment-ordering.md",
+                    "config/example-hooks/data-import-export.md",
+                    "config/example-hooks/deployment-smoke-test.md",
+                    "usage/package-deployer.md",
+                ),
+            ),
+        ),
+        group(
+            "Run and fix",
+            labelled("EXPORT: save your changes", "usage/exporting-changes.md"),
+            labelled("BUILD: make the package", "usage/building-releases.md"),
+            labelled("DEPLOY: test and production", "usage/deploying.md"),
+            labelled("IMPORT: update development", "usage/importing-changes.md"),
+            pages(
+                "setup/project-dashboard.md",
+                "usage/environment-analysis.md",
+                "usage/troubleshooting.md",
+            ),
+            group(
+                "Change your setup",
+                labelled("The setup wizard", "setup/automated-setup.md"),
+                pages(
+                    "setup/apply-committed-config.md",
+                    "setup/authentication-options.md",
+                    "setup/dataverse-requirement.md",
+                    "setup/runtime-dependencies.md",
+                    "setup/build-export-tuning.md",
+                    "setup/advanced-settings.md",
+                ),
+            ),
+            group(
+                "Update ALM4Dataverse",
+                labelled("Update an application", "usage/updating.md"),
+                pages(
+                    "usage/shared-repository.md",
+                    "usage/upgrade-notes.md",
+                    "concepts/versioning-and-pinning.md",
+                ),
+                version_support,
+            ),
+        ),
+        group(
+            "Reference",
+            pages("concepts/glossary.md"),
+            labelled("Find a setting", "config/alm-config.md"),
+            pages("concepts/application-repository.md"),
+            alm4dataverse_cli_group("Command line (CLI)", pages, group, labelled),
+            labelled("Pipelines and actions", "config/pipelines.md"),
+            group(
+                "GitHub and Azure DevOps settings",
+                pages(
+                    "setup/github-variables.md",
+                    "config/github-secrets.md",
+                    "config/azdo-environment-service-connection.md",
+                    "config/azdo-environment-variable-group.md",
+                    "config/git-tags.md",
+                ),
+            ),
+            group(
+                "Configuration warnings",
+                pages("config/configuration-warnings.md"),
+                pages(*sorted(path for path in files if path.startswith("config/warnings/"))),
+            ),
+        ),
+    ]
+    leftovers = sorted(rel for rel in files if rel not in used)
+    if leftovers:
+        print(
+            f"WARNING: {len(leftovers)} ALM4Dataverse documentation page(s) are not listed in "
+            f"navigation and will appear under 'More': {', '.join(leftovers)}",
+            file=sys.stderr,
+        )
+        nav.append({"More": [{first_heading(staged_docs / rel): rel} for rel in leftovers]})
+    return [item for item in nav if item]
+
+
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
+    # Earlier releases don't have the pages the reader menu is built around, so they keep theirs.
+    if (staged_docs / "concepts/how-your-team-works.md").is_file():
+        return build_alm4dataverse_reader_nav(staged_docs)
     files, used, page_link, pages, group = nav_builder(staged_docs)
 
     def labelled(label: str, rel_path: str) -> dict[str, str]:
@@ -1574,77 +1847,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     )
     if components:
         nav.append(components)
-    cli = group(
-        "CLI",
-        labelled("CLI overview", "cli/overview.md"),
-        labelled("Use the CLI from agents", "cli/agents.md"),
-        group(
-            "Session and setup",
-            pages(
-                "cli/setup.md",
-                "cli/version.md",
-                "cli/help.md",
-                "cli/schema.md",
-                "cli/completion.md",
-                "cli/target.md",
-                "cli/context.md",
-                "cli/auth.md",
-                "cli/doctor.md",
-            ),
-        ),
-        group(
-            "Repository",
-            pages("cli/repo.md", "cli/scaffold.md", "cli/provider.md", "cli/shared.md", "cli/publication.md", "cli/cloud.md"),
-        ),
-        group(
-            "Configuration",
-            pages(
-                "cli/branch.md",
-                "cli/environment.md",
-                "cli/dataverse-requirement.md",
-                "cli/identity.md",
-                "cli/value.md",
-                "cli/value-source.md",
-                "cli/solution.md",
-                "cli/solution-check.md",
-                "cli/static-analysis.md",
-                "cli/warning.md",
-                "cli/d365-app.md",
-                "cli/classic-pages.md",
-                "cli/cmr.md",
-                "cli/data.md",
-                "cli/asset.md",
-                "cli/hook.md",
-                "cli/sharepoint.md",
-                "cli/fabric.md",
-                "cli/infrastructure-module.md",
-                "cli/setting.md",
-                "cli/runner.md",
-                "cli/tuning.md",
-                "cli/runtime.md",
-                "cli/deployment.md",
-                "cli/deployment-order.md",
-                "cli/config.md",
-                "cli/assurance.md",
-                "cli/workaround.md",
-            ),
-        ),
-        group("Lifecycle", pages("cli/change-set.md", "cli/plan.md", "cli/apply.md", "cli/result.md")),
-        group(
-            "Operations",
-            pages(
-                "cli/generate.md",
-                "cli/export.md",
-                "cli/build.md",
-                "cli/compare.md",
-                "cli/playwright.md",
-                "cli/deploy.md",
-                "cli/run.md",
-                "cli/approval.md",
-                "cli/dashboard.md",
-            ),
-        ),
-    )
+    cli = alm4dataverse_cli_group("CLI", pages, group, labelled)
     if cli:
         nav.append(cli)
     reference = group(
@@ -2498,8 +2701,8 @@ def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
             f'          <li><a href="{html.escape(concept(page), quote=True)}">{label}</a></li>\n'
             for page, label in (
                 ("concepts/why-alm4dataverse", "Is ALM4Dataverse right for you?"),
+                ("concepts/how-your-team-works", "What changes for your team"),
                 ("concepts/environments", "Which environments you need"),
-                ("concepts/solutions", "How to divide your solutions"),
                 ("concepts/approvals-and-releases", "Approvals that mean something"),
                 ("concepts/recovery-and-operations", "What to do when a release goes wrong"),
             )
