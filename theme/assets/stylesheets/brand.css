@@ -1,6 +1,5 @@
 /* ALM4Dataverse documentation theme: White Utility reference platform.
-   Shared by every project except Enterprise ALM for Power Platform, which loads
-   its own notebook theme after this file. */
+   Shared by every project. */
 
 :root {
   --alm-accent: #0f766e;
@@ -2600,7 +2599,7 @@ table.alm-range-table {
   background: linear-gradient(150deg, #0f766e 0%, #0b4f4a 100%);
 }
 
-.alm-root-feature--guide {
+.alm-root-feature--plan {
   background: linear-gradient(150deg, #16294a 0%, #0b1a33 100%);
 }
 
@@ -2623,9 +2622,27 @@ table.alm-range-table {
   font-size: 34px;
 }
 
-.alm-root-feature--guide h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: -0.01em;
+.alm-root-topics {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alm-root-topics li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.alm-root-topics a {
+  display: block;
+  padding: 8px 0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.alm-root-topics a:hover {
+  text-decoration: underline;
 }
 
 .alm-root-feature h2 a {
@@ -2750,6 +2767,13 @@ table.alm-range-table {
   margin-left: auto;
   color: var(--alm-accent);
   font-weight: 800;
+}
+
+@media (prefers-color-scheme: dark) {
+  .alm-root-accent,
+  .alm-root-proj__arr {
+    color: #2dd4bf;
+  }
 }
 
 .alm-root-badge {

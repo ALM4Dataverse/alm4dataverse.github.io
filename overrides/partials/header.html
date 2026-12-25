@@ -1,6 +1,5 @@
 {#-
-  Shared header override: White Utility reference theme for product sites and
-  the Modern Technical Press header for Enterprise ALM for Power Platform. Project,
+  Shared header override: White Utility reference theme. Project,
   documentation version and product version selectors remain available in the
   drawer on small screens.
 -#}
@@ -10,8 +9,7 @@
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
-{% set is_enterprise_alm = config.extra.current_project == "enterprise-alm-for-power-platform" %}
-<header class="{{ class }}{% if not is_enterprise_alm %} alm-header--utility{% endif %}" data-md-component="header">
+<header class="{{ class }} alm-header--utility" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
       {% include "partials/logo.html" %}
@@ -20,41 +18,20 @@
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
-    {% if is_enterprise_alm %}
-      <div class="md-header__title" data-md-component="header-title">
-        <div class="md-header__ellipsis">
-          <div class="md-header__topic">
-            <span class="md-ellipsis">
-              {{ config.site_name }}
-            </span>
-          </div>
-          <div class="md-header__topic" data-md-component="header-topic">
-            <span class="md-ellipsis">
-              {% if page.meta and page.meta.title %}
-                {{ page.meta.title }}
-              {% else %}
-                {{ page.title }}
-              {% endif %}
-            </span>
-          </div>
-        </div>
-      </div>
-    {% else %}
-      <div class="alm-header-brand">
-        {% if not config.extra.logo_wordmark %}
-          <span class="alm-header-brand__name">{{ config.extra.project_title }}</span>
-        {% endif %}
-        <span class="alm-header-brand__tag">Docs</span>
-      </div>
-      {% if "material/search" in config.plugins %}
-        {% set search = config.plugins["material/search"] | attr("config") %}
-        {% if search.enabled %}
-          <label class="md-header__button md-icon" for="__search" title="Search documentation" aria-label="Search documentation">
-            {% set icon = config.theme.icon.search or "material/magnify" %}
-            {% include ".icons/" ~ icon ~ ".svg" %}
-          </label>
-          {% include "partials/search.html" %}
-        {% endif %}
+    <div class="alm-header-brand">
+      {% if not config.extra.logo_wordmark %}
+        <span class="alm-header-brand__name">{{ config.extra.project_title }}</span>
+      {% endif %}
+      <span class="alm-header-brand__tag">Docs</span>
+    </div>
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search" title="Search documentation" aria-label="Search documentation">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
       {% endif %}
     {% endif %}
     {% if config.extra.projects %}
@@ -100,16 +77,6 @@
     {% endif %}
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
-    {% endif %}
-    {% if is_enterprise_alm and "material/search" in config.plugins %}
-      {% set search = config.plugins["material/search"] | attr("config") %}
-      {% if search.enabled %}
-        <label class="md-header__button md-icon" for="__search" title="Search documentation" aria-label="Search documentation">
-          {% set icon = config.theme.icon.search or "material/magnify" %}
-          {% include ".icons/" ~ icon ~ ".svg" %}
-        </label>
-        {% include "partials/search.html" %}
-      {% endif %}
     {% endif %}
     {% if config.repo_url %}
       <div class="md-header__source">

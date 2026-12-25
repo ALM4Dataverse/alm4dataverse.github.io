@@ -26,10 +26,10 @@ from urllib.parse import unquote
 DEFAULT_SITE_URL = "https://alm4dataverse.github.io/"
 DEFAULT_SOCIAL_IMAGE_URL = "https://alm4dataverse.github.io/stable/assets/images/logo.png"
 
-# Retired project prefixes stay reachable through generated client-side redirects.
-LEGACY_PROJECT_PREFIXES = {
-    "power-platform-alm": "enterprise-alm-for-power-platform",
-}
+# Whole projects that were folded into another project's documentation. Each file in
+# projects/_retired/ names the old URL prefixes and gives every old page, and every old
+# heading, its own new home.
+RETIRED_PROJECTS_DIR = Path(__file__).resolve().parents[1] / "projects" / "_retired"
 # Pages moved within a project keep their old unversioned, stable and latest URLs working.
 # Design notes kept beside the product docs for contributors. They describe plans, not the
 # released product, so the site doesn't publish them; links to them go to the source file.
@@ -63,100 +63,10 @@ LEGACY_PAGE_REDIRECTS = {
         "setup/shared-repository-updates": "usage/updating",
         "setup/sharepoint-pnp": "usage/sharepoint-pnp-templates",
     },
-    "enterprise-alm-for-power-platform": {
-        "adjacent-technologies": "components/outside-dataverse",
-        "adjacent/azure-infrastructure": "components/outside-dataverse",
-        "adjacent/fabric-and-power-bi": "components/outside-dataverse",
-        "adjacent/sharepoint-pnp-templates": "components/outside-dataverse",
-        "adjacent/sharepoint-templates": "components/outside-dataverse",
-        "anti-patterns/approval-after-deployment": "anti-patterns",
-        "anti-patterns/broad-long-lived-credentials": "anti-patterns",
-        "anti-patterns/desktop-zip-releases": "anti-patterns",
-        "anti-patterns/editing-production-directly": "anti-patterns",
-        "anti-patterns/giant-or-uncontrolled-solutions": "anti-patterns",
-        "anti-patterns/rebuilding-for-every-environment": "anti-patterns",
-        "anti-patterns/solutions-only-thinking": "anti-patterns",
-        "anti-patterns/successful-import-as-working-release": "anti-patterns",
-        "anti-patterns/target-values-and-secrets-in-git": "anti-patterns",
-        "anti-patterns/unmanaged-customizations-downstream": "anti-patterns",
-        "approaches": "approach-comparison",
-        "approvals-recovery": "approvals-and-promotion",
-        "artifact-management": "build-process",
-        "artifacts/azure-infrastructure": "components/outside-dataverse",
-        "artifacts/code-apps": "components/code-components",
-        "artifacts/configuration-reference-data": "data-assets-hooks",
-        "artifacts/custom-connectors": "components/custom-connectors",
-        "artifacts/deployment-hooks-scripts": "data-assets-hooks",
-        "artifacts/desktop-flows-rpa": "components/desktop-flows",
-        "artifacts/environment-settings-secrets": "settings-and-secrets",
-        "artifacts/plugins-controls-identities": "components/code-components",
-        "artifacts/power-pages-sites": "components/power-pages",
-        "artifacts/release-artifacts-evidence": "build-process",
-        "artifacts/security-roles-assignments": "deployment-identities",
-        "artifacts/sharepoint-templates": "components/outside-dataverse",
-        "artifacts/solution-layers-and-component-inclusion": "solution-layers",
-        "artifacts/solutions-and-packages": "solutions",
-        "artifacts/web-resources-frontend": "components/code-components",
-        "assessing-an-existing-process": "principles",
-        "branches-and-reviews": "source-control",
-        "branching-strategies": "solutions",
-        "build-and-artifacts": "build-process",
-        "choose-a-route": "overview",
-        "choosing-an-approach": "approach-comparison",
-        "components-and-platforms": "overview",
-        "composing-delivery-actions": "your-own-pipelines",
-        "connections-and-connection-references": "settings-and-secrets",
-        "copilot-harness-quirks": "components/copilot-studio",
-        "copilot-managed-runtime": "components/copilot-managed-runtime",
-        "copilot-studio-agents": "components/copilot-studio",
-        "copilot-studio-environments-and-source-control": "components/copilot-studio",
-        "copilot-studio-harnesses": "components/copilot-studio",
-        "core-principles": "principles",
-        "data-assets-approaches": "data-assets-hooks",
-        "data-movement-principles": "data-migration-and-reconciliation",
-        "dataverse-for-teams": "overview",
-        "delivery-pipeline": "release-story",
-        "dependencies-and-pinning": "release-supply-chain",
-        "deployment-settings": "settings-and-secrets",
-        "environments-and-solutions": "environment-topology",
-        "foundations": "overview",
-        "implementation-setup": "overview",
-        "migration-rehearsal-and-reconciliation": "data-migration-and-reconciliation",
-        "operations": "governance-and-operations",
-        "operations-and-reference": "governance-and-operations",
-        "power-apps-canvas": "components/canvas-apps",
-        "power-automate-cloud-flows": "components/cloud-flows",
-        "power-platform-dataflows": "components/dataflows",
-        "pro-code-shift": "moving-to-pro-code",
-        "pro-code/identity-and-trust": "ai-agents-in-delivery",
-        "pro-code/release-and-team-model": "moving-to-pro-code",
-        "pro-code/review-and-quality": "ai-agents-in-delivery",
-        "pro-code/security-with-ai-agents": "ai-agents-in-delivery",
-        "pro-code/skills-and-support": "moving-to-pro-code",
-        "pro-code/source-of-truth": "source-control",
-        "pro-code/why-pro-code-with-ai-agents": "moving-to-pro-code",
-        "quick-answers": "overview",
-        "reference": "overview",
-        "release-cadence-and-feature-flags": "approvals-and-promotion",
-        "repository-structure": "source-control",
-        "security-governance": "release-supply-chain",
-        "solutions-and-branching": "solutions",
-        "test-data-and-quality-gates": "testing-validation",
-        "testing-strategy": "testing-validation",
-        "tools-and-building-blocks": "your-own-pipelines",
-    },
 }
-LEGACY_EBOOK_FILENAMES = {
-    "enterprise-alm-for-power-platform": {
-        "power-platform-enterprise-alm-bible.pdf": "enterprise-alm-for-power-platform.pdf",
-        "power-platform-enterprise-alm-bible.epub": "enterprise-alm-for-power-platform.epub",
-    },
-}
-
 SITE_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ORDER = [
     "alm4dataverse",
-    "enterprise-alm-for-power-platform",
     "powershell",
     "migration4dataverse",
     "azdo-extensions",
@@ -180,25 +90,6 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "seo_title": "ALM4Dataverse documentation - Dataverse ALM with GitHub Actions or Azure DevOps",
         "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.",
         "seo_operating_system": "Windows, Linux, macOS",
-    },
-    "enterprise-alm-for-power-platform": {
-        "id": "enterprise-alm-for-power-platform",
-        "site_name": "Enterprise ALM for Power Platform Guide",
-        "switcher_title": "Enterprise ALM for Power Platform Guide",
-        "prefix": "enterprise-alm-for-power-platform",
-        "repository": "ALM4Dataverse/Enterprise-ALM-for-Power-Platform",
-        "docs_path": "docs",
-        "tag_pattern": r"^v\d+\.\d+\.\d+$",
-        "has_compatibility": False,
-        "logo_path": "brand/logo.png",
-        "favicon_path": "brand/favicon.svg",
-        "social_image_path": "brand/social-card.png",
-        "brand_css": "assets/stylesheets/brand-enterprise-alm.css",
-        "version_selector": False,
-        "stable_version_limit": 1,
-        "seo_title": "Enterprise ALM for Power Platform Guide - Using ALM4Dataverse",
-        "seo_description": "Enterprise ALM for Power Platform: Using ALM4Dataverse. Principles, environments, builds, delivery, testing, recovery and ALM4Dataverse implementation guidance.",
-        "seo_operating_system": "Web",
     },
     "powershell": {
         "id": "powershell",
@@ -363,31 +254,6 @@ def parse_version(value: str) -> tuple[int, ...]:
         except ValueError:
             return ()
     return tuple(numbers)
-
-
-def resolve_guide_version(version: str, source_root: Path, version_manifest: dict[str, Any]) -> str:
-    """Return the concrete guide release version for landing and ebook labels."""
-    def tidy(value: object) -> str:
-        match = re.fullmatch(r"v?(\d+\.\d+(?:\.\d+)?)", str(value or "").strip())
-        return match.group(1) if match else ""
-
-    resolved = tidy(version)
-    if resolved:
-        return resolved
-    version_file = source_root / "VERSION"
-    if version_file.is_file():
-        resolved = tidy(version_file.read_text(encoding="utf-8").strip())
-        if resolved:
-            return resolved
-    result = run(["git", "-C", str(source_root), "describe", "--tags", "--abbrev=0"], check=False)
-    if result.returncode == 0:
-        resolved = tidy(result.stdout)
-        if resolved:
-            return resolved
-    resolved = tidy(version_manifest.get("stable"))
-    if resolved:
-        return resolved
-    return version
 
 
 def normalize_version_slug(project_id: str, tag: str) -> str:
@@ -1326,86 +1192,6 @@ def build_migration4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
-def build_enterprise_alm_nav(staged_docs: Path) -> list[Any]:
-    files, used, page_link, pages, group = nav_builder(staged_docs)
-    nav: list[Any] = [{"Home": "index.md"}]
-
-    def chapter(label: str, rel_path: str) -> Any:
-        if rel_path not in files:
-            return {}
-        used.add(rel_path)
-        return {label: rel_path}
-
-    for opening in (
-        chapter("Start here", "overview.md"),
-        chapter("The release that went wrong", "release-story.md"),
-    ):
-        if opening:
-            nav.append(opening)
-    for section in (
-        group(
-            "Decide",
-            chapter("Principles and ownership", "principles.md"),
-            chapter("Environments", "environment-topology.md"),
-            chapter("Solutions", "solutions.md"),
-            chapter("Solution layers", "solution-layers.md"),
-            chapter("Branching and promotion", "branching-and-promotion-models.md"),
-            chapter("Source control and reviews", "source-control.md"),
-            chapter("Azure DevOps or GitHub", "choosing-azure-devops-or-github.md"),
-            chapter("Approaches compared", "approach-comparison.md"),
-            chapter("Building your own pipelines", "your-own-pipelines.md"),
-            chapter("Many repositories", "scaling-across-repositories.md"),
-        ),
-        group(
-            "Build and prove",
-            chapter("Builds and release artefacts", "build-process.md"),
-            chapter("Dependencies and the supply chain", "release-supply-chain.md"),
-            chapter("Testing", "testing-validation.md"),
-            chapter("Tests and analysis for code", "unit-testing-and-static-analysis.md"),
-            chapter("Configuration data, assets and hooks", "data-assets-hooks.md"),
-            chapter("Data migration", "data-migration-and-reconciliation.md"),
-        ),
-        group(
-            "Release and recover",
-            chapter("Settings, connections and secrets", "settings-and-secrets.md"),
-            chapter("Identities and access", "deployment-identities.md"),
-            chapter("Approvals and promotion", "approvals-and-promotion.md"),
-            chapter("Feature flags", "feature-flags.md"),
-            chapter("Recovery", "recovery.md"),
-            chapter("Governance and operations", "governance-and-operations.md"),
-        ),
-        group(
-            "Component notes",
-            chapter("Canvas apps", "components/canvas-apps.md"),
-            chapter("Cloud flows", "components/cloud-flows.md"),
-            chapter("Code components: plug-ins, controls, web resources and Code Apps", "components/code-components.md"),
-            chapter("Copilot Managed Runtime apps", "components/copilot-managed-runtime.md"),
-            chapter("Copilot Studio agents", "components/copilot-studio.md"),
-            chapter("Custom connectors", "components/custom-connectors.md"),
-            chapter("Dataflows", "components/dataflows.md"),
-            chapter("Desktop flows", "components/desktop-flows.md"),
-            chapter("Power Pages", "components/power-pages.md"),
-            chapter("Fabric, Azure and SharePoint", "components/outside-dataverse.md"),
-        ),
-        group(
-            "Working with AI agents",
-            chapter("AI agents in delivery", "ai-agents-in-delivery.md"),
-            chapter("Moving a team to pro-code", "moving-to-pro-code.md"),
-        ),
-        group(
-            "Look something up",
-            chapter("Anti-patterns", "anti-patterns.md"),
-            chapter("Glossary", "glossary.md"),
-        ),
-    ):
-        if section:
-            nav.append(section)
-    leftovers = sorted(rel for rel in files if rel not in used)
-    if leftovers:
-        nav.append({"More": [{Path(rel).stem.replace("-", " ").title(): rel} for rel in leftovers]})
-    return nav
-
-
 def build_alm4dataverse_toolbox_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
     nav: list[Any] = [{"Home": "index.md"}]
@@ -1604,8 +1390,24 @@ def build_fake4dataverse_nav(staged_docs: Path) -> list[Any]:
     return nav
 
 
+CORE_CONCEPT_PAGES = (
+    "concepts/application-repository.md",
+    "concepts/glossary.md",
+    "concepts/responsibilities.md",
+    "concepts/versioning-and-pinning.md",
+    "concepts/static-analysis.md",
+    "usage/preview-features.md",
+)
+
+
 def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     files, used, page_link, pages, group = nav_builder(staged_docs)
+
+    def labelled(label: str, rel_path: str) -> dict[str, str]:
+        return {label: rel_path} if page_link(rel_path) else {}
+
+    has_planning_pages = "concepts/why-alm4dataverse.md" in files
+    version_support = {"Version support": "compatibility.md"} if (staged_docs / "compatibility.md").exists() else {}
     nav: list[Any] = [{"Home": "index.md"}]
     nav.extend(pages("start-here.md"))
     if "setup-walkthrough.md" in files:
@@ -1614,22 +1416,44 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     getting_started = group(
         "Getting started",
         pages("getting-started/quickstart-github.md", "getting-started/quickstart-azdo.md"),
-        group(
-            "Concepts",
-            pages(
-                "concepts/application-repository.md",
-                "concepts/glossary.md",
-                "concepts/responsibilities.md",
-                "concepts/versioning-and-pinning.md",
-                "concepts/static-analysis.md",
-                "usage/preview-features.md",
-            ),
-        ),
+        # Releases before the planning pages kept their few concept pages here.
+        group("Concepts", pages(*CORE_CONCEPT_PAGES))
+        if not has_planning_pages
+        else {},
+        {} if has_planning_pages else version_support,
     )
     if getting_started:
         nav.append(getting_started)
-    if (staged_docs / "compatibility.md").exists():
-        nav.append({"Version support": "compatibility.md"})
+    if has_planning_pages:
+        nav.append(
+            group(
+                "Concepts",
+                pages("concepts/why-alm4dataverse.md", "concepts/principles.md", "concepts/ai-agents.md"),
+                group(
+                    "Plan your environments and source",
+                    pages(
+                        "concepts/environments.md",
+                        "concepts/solutions.md",
+                        "concepts/solution-layers.md",
+                        "concepts/source-control.md",
+                        "usage/branching-strategies.md",
+                        "concepts/identities-and-access.md",
+                        "concepts/settings-and-connections.md",
+                        "concepts/data-and-migration.md",
+                    ),
+                ),
+                group(
+                    "Plan your releases",
+                    pages(
+                        "concepts/builds-and-supply-chain.md",
+                        "concepts/testing.md",
+                        "concepts/approvals-and-releases.md",
+                        "concepts/recovery-and-operations.md",
+                    ),
+                ),
+                group("How ALM4Dataverse works", pages(*CORE_CONCEPT_PAGES), version_support),
+            )
+        )
     setup = group(
         "Setup",
         group(
@@ -1662,10 +1486,8 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             "Solutions and data",
             pages(
                 "setup/solutions-and-solution-checker.md",
-                "setup/component-mappings.md",
                 "setup/data-configuration.md",
                 "setup/d365-apps.md",
-                "setup/classic-power-pages.md",
                 "setup/cmr.md",
                 "setup/fabric.md",
                 "setup/sharepoint-pnp.md",
@@ -1704,14 +1526,12 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/deploying.md",
                 "usage/environment-analysis.md",
                 "usage/importing-changes.md",
-                "usage/branching-strategies.md",
             ),
+            [] if has_planning_pages else pages("usage/branching-strategies.md"),
         ),
         group(
             "Features",
             pages(
-                "usage/adding-dataverse-components.md",
-                "usage/adding-azure-resources.md",
                 "usage/versioning-configuration-data.md",
                 "usage/environment-value-sources.md",
                 "usage/writing-hooks.md",
@@ -1719,9 +1539,6 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "usage/deployment-assurance.md",
                 "usage/managed-identities.md",
                 "usage/security-assignments.md",
-                "usage/copilot-managed-runtime-apps.md",
-                "usage/powerbi-fabric.md",
-                "usage/sharepoint-pnp-templates.md",
                 "setup/project-dashboard.md",
             ),
         ),
@@ -1729,9 +1546,38 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
     )
     if usage:
         nav.append(usage)
+    # Everything a release can carry, wherever the page lives.
+    components = group(
+        "Components",
+        labelled("Add components to a release", "usage/adding-dataverse-components.md"),
+        group(
+            "Apps, flows and agents",
+            pages(
+                "components/canvas-apps.md",
+                "components/flows.md",
+                "components/custom-connectors.md",
+                "components/copilot-studio.md",
+                "components/dataflows.md",
+                "setup/classic-power-pages.md",
+                "usage/copilot-managed-runtime-apps.md",
+            ),
+        ),
+        labelled("Code built from source", "setup/component-mappings.md"),
+        group(
+            "Outside Dataverse",
+            pages(
+                "usage/adding-azure-resources.md",
+                "usage/powerbi-fabric.md",
+                "usage/sharepoint-pnp-templates.md",
+            ),
+        ),
+    )
+    if components:
+        nav.append(components)
     cli = group(
         "CLI",
-        pages("cli/overview.md", "cli/agents.md"),
+        labelled("CLI overview", "cli/overview.md"),
+        labelled("Use the CLI from agents", "cli/agents.md"),
         group(
             "Session and setup",
             pages(
@@ -2018,11 +1864,6 @@ def build_site(args: argparse.Namespace) -> None:
             compatibility_map = read_json(project_dir / "compatibility-map.json").get("pages", {})
 
         version_manifest = read_version_manifest(args.versions_file or None)
-        guide_version = (
-            resolve_guide_version(version, source_root, version_manifest)
-            if project_id == "enterprise-alm-for-power-platform"
-            else ""
-        )
         main_docs_base = main_project_docs_base(project_id, source_root)
         main_docs_version = main_docs_base.rsplit("/", 1)[-1] if main_docs_base else ""
         template_index = (
@@ -2030,7 +1871,6 @@ def build_site(args: argparse.Namespace) -> None:
             .read_text(encoding="utf-8")
             .replace("{{MAIN_DOCS_BASE}}", main_docs_base)
             .replace("{{MAIN_DOCS_VERSION}}", main_docs_version)
-            .replace("{{GUIDE_VERSION}}", guide_version)
         )
         template_compatibility = (
             (project_dir / "templates/compatibility.md").read_text(encoding="utf-8")
@@ -2091,6 +1931,14 @@ def build_site(args: argparse.Namespace) -> None:
             walkthrough_page = staged_docs / "setup-walkthrough.md"
             if not walkthrough_page.exists():
                 shutil.copy2(walkthrough_template, walkthrough_page)
+
+        # Landing sections about pages that this version of the documentation doesn't have.
+        template_index = re.sub(
+            r"[ \t]*<!-- if (\S+) -->\n(.*?)[ \t]*<!-- endif -->\n\n?",
+            lambda match: match[2] + "\n" if (staged_docs / match[1]).is_file() else "",
+            template_index,
+            flags=re.DOTALL,
+        )
 
         assets_dir = staged_docs / "assets"
         shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
@@ -2163,7 +2011,6 @@ def build_site(args: argparse.Namespace) -> None:
 
         nav_builders = {
             "alm4dataverse": build_alm4dataverse_nav,
-            "enterprise-alm-for-power-platform": build_enterprise_alm_nav,
             "powershell": build_powershell_nav,
             "migration4dataverse": build_migration4dataverse_nav,
             "azdo-extensions": build_azdo_extensions_nav,
@@ -2235,11 +2082,6 @@ def build_site(args: argparse.Namespace) -> None:
         config["theme"]["custom_dir"] = str(site_root / "overrides")
         config["theme"]["logo"] = logo_name
         config["theme"]["favicon"] = favicon_name
-        if project.get("brand_css"):
-            extra_css = list(config.get("extra_css") or [])
-            if str(project["brand_css"]) not in extra_css:
-                extra_css.append(str(project["brand_css"]))
-            config["extra_css"] = extra_css
         social_image_url = DEFAULT_SOCIAL_IMAGE_URL
         if social_image_name:
             social_image_url = f"{site_url.rstrip('/')}/{social_image_name}"
@@ -2293,17 +2135,6 @@ def build_site(args: argparse.Namespace) -> None:
             sitemap_path = output_dir / sitemap_name
             if sitemap_path.exists():
                 sitemap_path.unlink()
-        if project_id == "enterprise-alm-for-power-platform":
-            from enterprise_alm_ebook import build_enterprise_alm_ebooks
-
-            build_enterprise_alm_ebooks(
-                output_dir=output_dir,
-                nav=nav,
-                site_url=site_url,
-                version=version,
-                ref=ref,
-                guide_version=guide_version,
-            )
         print(
             f"Built {project_id} documentation '{version}' into {output_dir} "
             f"({len(nav)} navigation sections, {len(warnings)} warnings)."
@@ -2327,14 +2158,22 @@ def redirect_html(
     target: str,
     canonical: str,
     title: str = "ALM4Dataverse documentation",
-    variant: str = "utility",
+    sections: dict[str, str] | None = None,
 ) -> str:
+    """Return a redirect page. `sections` sends an old heading link to its own new target."""
+    script = f"window.location.replace({json.dumps(target)});"
+    if sections:
+        script = (
+            f"var sections = {json.dumps(sections, sort_keys=True)};"
+            "var section = window.location.hash.slice(1);"
+            "window.location.replace(Object.prototype.hasOwnProperty.call(sections, section) "
+            f"? sections[section] : {json.dumps(target)});"
+        )
     display_title = title[:-len(" documentation")] if title.endswith(" documentation") else title
     escaped_target = html.escape(target, quote=True)
     escaped_title = html.escape(title)
     escaped_display = html.escape(display_title)
     escaped_canonical = html.escape(canonical, quote=True)
-    notebook_class = " alm-redirect--notebook" if variant == "notebook" else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -2443,56 +2282,9 @@ body {{
   color: var(--rd-muted);
   font-size: 12px;
 }}
-.alm-redirect--notebook {{
-  color-scheme: light;
-  background: #e4dcc6;
-  color: #1c2f54;
-}}
-.alm-redirect--notebook .alm-redirect__card {{
-  position: relative;
-  border: 1px solid #b9b098;
-  border-radius: 2px;
-  background: #fbf8ea;
-  box-shadow: 0 16px 40px rgba(28, 47, 84, .18);
-  padding: 34px 34px 30px 60px;
-}}
-.alm-redirect--notebook .alm-redirect__card::before {{
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 30px;
-  width: 1.5px;
-  background: #c8493c;
-  content: "";
-}}
-.alm-redirect--notebook .alm-redirect__eyebrow {{
-  border-color: #cbb55a;
-  border-radius: 1px;
-  background: #f0d95a;
-  color: #4d421a;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 10px;
-}}
-.alm-redirect--notebook .alm-redirect__card h1 {{
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-weight: 700;
-  color: #1c2f54;
-}}
-.alm-redirect--notebook .alm-redirect__lead {{ color: #364563; }}
-.alm-redirect--notebook .alm-redirect__button {{
-  border: 1.5px solid #1c2f54;
-  border-radius: 0;
-  background: #1c2f54;
-  box-shadow: 3px 3px 0 #f0d95a;
-  color: #fbf8ea;
-  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-size: 12px;
-  letter-spacing: .03em;
-}}
-.alm-redirect--notebook .alm-redirect__note {{ color: #5f6776; }}
 </style>
 </head>
-<body class="alm-redirect{notebook_class}">
+<body class="alm-redirect">
 <main class="alm-redirect__card" role="status" aria-live="polite">
   <p class="alm-redirect__eyebrow">Redirecting</p>
   <h1>{escaped_display}</h1>
@@ -2500,10 +2292,84 @@ body {{
   <a class="alm-redirect__button" href="{escaped_target}">Continue to documentation <span aria-hidden="true">&rarr;</span></a>
   <p class="alm-redirect__note">If nothing happens automatically, use the button above.</p>
 </main>
-<script>window.location.replace({json.dumps(target)});</script>
+<script>{script}</script>
 </body>
 </html>
 """
+
+
+def write_retired_project_redirects(output_dir: Path, manifests: dict[str, Any], site_url: str) -> int:
+    """Send every page and heading of a retired project to its new home.
+
+    Old `/latest/` links prefer the `main` documentation and all others prefer the stable
+    release. A page or heading that isn't in that version yet falls back to the other one, so
+    links keep working between merging new pages and releasing them.
+    """
+    written = 0
+    for source in sorted(RETIRED_PROJECTS_DIR.glob("*.json")):
+        retired = read_json(source)
+        project = PROJECTS[retired["target_project"]]
+        if retired["target_project"] not in manifests:
+            continue
+        prefix = str(project["prefix"])
+        project_dir = output_dir / prefix if prefix else output_dir
+        title = str(project["site_name"]) + " documentation"
+
+        known_ids: dict[Path, set[str]] = {}
+
+        def heading_ids(page: Path) -> set[str]:
+            if page not in known_ids:
+                known_ids[page] = set(re.findall(r'\sid="([^"]+)"', page.read_text(encoding="utf-8")))
+            return known_ids[page]
+
+        def resolve(target: str, versions: tuple[str, str]) -> tuple[Path, str] | None:
+            page, _, fragment = target.partition("#")
+            found = [
+                project_dir / version / page
+                for version in versions
+                if (project_dir / version / page / "index.html").exists()
+            ]
+            if not fragment:
+                return (found[0], "") if found else None
+            for directory in found:
+                if fragment in heading_ids(directory / "index.html"):
+                    return directory, fragment
+            return (found[0], "") if found else None
+
+        for old_prefix in retired["prefixes"]:
+            for base, versions in (
+                ("", ("stable", "latest")),
+                ("stable", ("stable", "latest")),
+                ("latest", ("latest", "stable")),
+            ):
+                for old_page, entry in retired["pages"].items():
+                    destination = output_dir / old_prefix / base / old_page / "index.html"
+                    resolved = resolve(entry["to"], versions) or resolve(retired["fallback"], versions)
+                    if destination.exists() or not resolved:
+                        continue
+
+                    def link(found: tuple[Path, str]) -> str:
+                        path = os.path.relpath(found[0], destination.parent).replace("\\", "/") + "/"
+                        return f"{path}#{found[1]}" if found[1] else path
+
+                    sections = {}
+                    for anchor, target in entry.get("sections", {}).items():
+                        found = resolve(target, versions)
+                        if found:
+                            sections[anchor] = link(found)
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_text(
+                        redirect_html(
+                            link(resolved),
+                            site_page_url(site_url, resolved[0].relative_to(output_dir)),
+                            title=title,
+                            sections=sections,
+                        ),
+                        encoding="utf-8",
+                        newline="\n",
+                    )
+                    written += 1
+    return written
 
 
 def not_found_html(site_url: str) -> str:
@@ -2542,7 +2408,6 @@ def not_found_html(site_url: str) -> str:
 
 
 HOME_MAIN_ID = "alm4dataverse"
-HOME_GUIDE_ID = "enterprise-alm-for-power-platform"
 HOME_PROJECT_COPY: dict[str, dict[str, str]] = {
     "powershell": {
         "title": "Dataverse PowerShell",
@@ -2594,7 +2459,7 @@ def _home_project_href(output_dir: Path, prefix: str) -> str:
 
 
 def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
-    """Feature cards for the main project and the guide, shown above the other tools."""
+    """Feature cards for ALM4Dataverse and its planning advice, shown above the other tools."""
     cards: list[str] = []
     if HOME_MAIN_ID in manifests:
         base = _home_project_href(output_dir, str(PROJECTS[HOME_MAIN_ID]["prefix"]))
@@ -2622,18 +2487,32 @@ def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
       </article>
 """
         )
-    if HOME_GUIDE_ID in manifests:
-        prefix = str(PROJECTS[HOME_GUIDE_ID]["prefix"])
-        if (output_dir / prefix).exists():
-            href = html.escape(_home_project_href(output_dir, prefix), quote=True)
+    if HOME_MAIN_ID in manifests:
+        def concept(page: str) -> str:
+            for version in ("stable", "latest"):
+                if (output_dir / version / page).exists():
+                    return f"./{version}/{page}/"
+            return ""
+
+        topics = "".join(
+            f'          <li><a href="{html.escape(concept(page), quote=True)}">{label}</a></li>\n'
+            for page, label in (
+                ("concepts/why-alm4dataverse", "Is ALM4Dataverse right for you?"),
+                ("concepts/environments", "Which environments you need"),
+                ("concepts/solutions", "How to divide your solutions"),
+                ("concepts/approvals-and-releases", "Approvals that mean something"),
+                ("concepts/recovery-and-operations", "What to do when a release goes wrong"),
+            )
+            if concept(page)
+        )
+        if topics:
             cards.append(
-                f"""      <article class="alm-root-feature alm-root-feature--guide">
-        <span class="alm-root-feature__label">The guide</span>
-        <h2><a href="{href}">Enterprise ALM for Power Platform Guide</a></h2>
-        <p>How to decide on environments, solutions, branching, testing, approvals and recovery, and what goes wrong when you don't. Read it online, or as a PDF or EPUB.</p>
-        <div class="alm-root-feature__actions">
-          <a class="alm-root-btn alm-root-btn--light" href="{href}">Read the guide <span aria-hidden="true">&rarr;</span></a>
-        </div>
+                f"""      <article class="alm-root-feature alm-root-feature--plan">
+        <span class="alm-root-feature__label">Plan your releases</span>
+        <h2>Decide how you'll work</h2>
+        <p>Practical advice for Power Platform teams, with the reasons behind it.</p>
+        <ul class="alm-root-topics">
+{topics}        </ul>
       </article>
 """
             )
@@ -2651,7 +2530,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
     title = "ALM4Dataverse documentation"
     items: list[str] = []
     for project_id in PROJECT_ORDER:
-        if project_id in (HOME_MAIN_ID, HOME_GUIDE_ID) or project_id not in manifests:
+        if project_id == HOME_MAIN_ID or project_id not in manifests:
             continue
         copy = HOME_PROJECT_COPY.get(project_id)
         if not copy:
@@ -2733,7 +2612,7 @@ def home_page_html(output_dir: Path, manifests: dict[str, Any], site_url: str) -
       <div class="alm-root-hero-copy">
         <span class="alm-root-eyebrow"><span aria-hidden="true"></span>Open-source tools for Microsoft Dataverse</span>
         <h1>Ship Dataverse software with <span class="alm-root-accent">confidence</span>.</h1>
-        <p class="alm-root-lead">Start with ALM4Dataverse to put your releases under control, or read the guide first to decide how you want to work.</p>
+        <p class="alm-root-lead">Start with ALM4Dataverse to put your releases under control, or plan how you want to work first.</p>
       </div>
     </div>
 {features_html}    <section class="alm-root-projects" aria-label="More tools">
@@ -2898,7 +2777,6 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
-                    variant="notebook" if project_id == "enterprise-alm-for-power-platform" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",
@@ -2930,7 +2808,6 @@ def assemble_site(args: argparse.Namespace) -> None:
                     relative_url,
                     canonical,
                     title=str(project["site_name"]) + " documentation",
-                    variant="notebook" if project_id == "enterprise-alm-for-power-platform" else "utility",
                 ),
                 encoding="utf-8",
                 newline="\n",
@@ -2943,7 +2820,6 @@ def assemble_site(args: argparse.Namespace) -> None:
         destination_dir: Path,
         target_dir: Path,
         title: str,
-        variant: str,
     ) -> None:
         destination = destination_dir / "index.html"
         if destination.exists() or not target_dir.exists():
@@ -2952,55 +2828,13 @@ def assemble_site(args: argparse.Namespace) -> None:
         relative_url = os.path.relpath(target_dir, destination.parent).replace("\\", "/") + "/"
         canonical = site_page_url(site_url, target_dir.relative_to(output_dir))
         destination.write_text(
-            redirect_html(relative_url, canonical, title=title, variant=variant),
+            redirect_html(relative_url, canonical, title=title),
             encoding="utf-8",
             newline="\n",
         )
         nonlocal legacy_redirects
         legacy_redirects += 1
 
-    for legacy_prefix, project_id in LEGACY_PROJECT_PREFIXES.items():
-        if project_id not in manifests:
-            continue
-        project = PROJECTS[project_id]
-        prefix = str(project["prefix"])
-        prefix_dir = output_dir / prefix
-        legacy_dir = output_dir / legacy_prefix
-        title = str(project["site_name"]) + " documentation"
-        variant = "notebook" if project_id == "enterprise-alm-for-power-platform" else "utility"
-        for version in ("stable", "latest"):
-            source_version_dir = prefix_dir / version
-            if not source_version_dir.exists():
-                continue
-            for source_index in sorted(source_version_dir.rglob("index.html")):
-                relative = source_index.relative_to(source_version_dir)
-                target_dir = prefix_dir / version / relative.parent
-                write_legacy_page_redirect(legacy_dir / version / relative.parent, target_dir, title, variant)
-                if version == "stable":
-                    write_legacy_page_redirect(legacy_dir / relative.parent, target_dir, title, variant)
-        for old_name, new_name in LEGACY_EBOOK_FILENAMES.get(project_id, {}).items():
-            for version in ("stable", "latest"):
-                target_file = prefix_dir / version / "ebook" / new_name
-                if not target_file.exists():
-                    continue
-                for destination_dir in (
-                    legacy_dir / version / "ebook",
-                    legacy_dir / "ebook" if version == "stable" else None,
-                ):
-                    if destination_dir is None:
-                        continue
-                    destination = destination_dir / old_name
-                    if destination.exists():
-                        continue
-                    destination_dir.mkdir(parents=True, exist_ok=True)
-                    relative_url = os.path.relpath(target_file, destination_dir).replace("\\", "/")
-                    canonical = site_url.rstrip("/") + "/" + target_file.relative_to(output_dir).as_posix()
-                    destination.write_text(
-                        redirect_html(relative_url, canonical, title=title, variant=variant),
-                        encoding="utf-8",
-                        newline="\n",
-                    )
-                    legacy_redirects += 1
     for project_id, page_redirects in LEGACY_PAGE_REDIRECTS.items():
         if project_id not in manifests:
             continue
@@ -3008,26 +2842,15 @@ def assemble_site(args: argparse.Namespace) -> None:
         prefix = str(project["prefix"])
         prefix_dir = output_dir / prefix
         title = str(project["site_name"]) + " documentation"
-        variant = "notebook" if project_id == "enterprise-alm-for-power-platform" else "utility"
-        legacy_prefixes = [
-            legacy_prefix
-            for legacy_prefix, legacy_project_id in LEGACY_PROJECT_PREFIXES.items()
-            if legacy_project_id == project_id
-        ]
         for old_path, new_path in page_redirects.items():
             for version in ("stable", "latest"):
                 target_dir = prefix_dir / version / new_path
                 if target_dir.exists():
-                    write_legacy_page_redirect(prefix_dir / version / old_path, target_dir, title, variant)
-                    for legacy_prefix in legacy_prefixes:
-                        write_legacy_page_redirect(
-                            output_dir / legacy_prefix / version / old_path, target_dir, title, variant
-                        )
+                    write_legacy_page_redirect(prefix_dir / version / old_path, target_dir, title)
             stable_target = prefix_dir / "stable" / new_path
             if stable_target.exists():
-                write_legacy_page_redirect(prefix_dir / old_path, stable_target, title, variant)
-                for legacy_prefix in legacy_prefixes:
-                    write_legacy_page_redirect(output_dir / legacy_prefix / old_path, stable_target, title, variant)
+                write_legacy_page_redirect(prefix_dir / old_path, stable_target, title)
+    legacy_redirects += write_retired_project_redirects(output_dir, manifests, site_url)
     if legacy_redirects:
         print(f"Generated {legacy_redirects} legacy project redirects.")
     sitemap_urls = write_root_seo_files(output_dir, manifests, site_url)

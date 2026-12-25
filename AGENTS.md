@@ -30,47 +30,6 @@ instructions for the site live here.
 - Any user-facing README or example in this repository must follow the same style: accurate
   commands, current headings/anchors, no contradictory or stale instructions, and no implemented
   behavior described vaguely.
-- For Enterprise ALM for Power Platform changes, follow the source repository's `AGENTS.md` for
-  the author's British English voice, configuration-section format, page-size limits, glossary,
-  anti-patterns and diagram rules. The guide is titled
-  **Enterprise ALM for Power Platform** with subtitle **Using ALM4Dataverse**. It promotes
-  ALM4Dataverse as the primary enterprise implementation route this guide uses and recommends.
-  Most chapters have `## Configuring in ALM4Dataverse` containing the
-  `how-alm4dataverse-approaches-this` anchor: a link to the matching task in the ALM4Dataverse
-  docs, plus any limit that would change the reader's decision (at most 60 words, enforced
-  by the source checker). Building the same controls yourself is one chapter,
-  `your-own-pipelines.md`; route comparison lives in `approach-comparison.md`.
-  `overview.md` holds the only list of pages, and `build_enterprise_alm_nav` follows its
-  headings and order: Decide, Build and prove, Release and recover, Component notes, Working
-  with AI agents, and Look something up. There are no section landing pages.
-  Do not reintroduce the removed quick-answers, choose-a-route, separate hub or repeated
-  anti-pattern detail pages; their URLs redirect through `LEGACY_PAGE_REDIRECTS`.
-  Custom Azure DevOps and GitHub Actions remain alternatives with honest extension
-  costs; ALM4Dataverse's own responsibilities and limits stay explicit.
-  Say in intro copy that Power Platform Pipelines is enough for one solution in one tenant
-  with managed targets and no data or code to coordinate, and that the guide is for releases
-  that have outgrown it. Manual export/import leaves source, file and settings to whoever
-  runs it. Keep them comparison and context only, never configuration sections or an
-  implementation route, and link the source repository's `approach-comparison.md` page as the
-  base comparison. Dataverse Git integration is comparison and context only where relevant.
-  Setup belongs in ALM4Dataverse documentation, not in the guide: the former shared
-  `implementation-setup` chapter is removed (its URL redirects to the overview), and
-  configuration sections add only short topic-specific notes, quirks and
-  limits linked to ALM4Dataverse detail pages — never a shared baseline link. The split of labour is strict: the guide teaches concepts,
-  best practices and why (technology-independent first) plus a short ALM4Dataverse approach
-  per chapter; detailed feature behaviour belongs in ALM4Dataverse product docs, linked from
-  the guide, and ALM4Dataverse detail pages link back to the guide chapters for the concepts.
-  Configuration sections are links, not summaries: no code blocks, configuration catalogues
-  or feature tours. Keep the Enterprise ALM for Power Platform landing page,
-  navigation labels, configuration-section description and styling, and PDF/EPUB ebook output
-  in step with that source. In user-facing landing, ebook and README copy, call the
-  configuration guidance "Configuring in ALM4Dataverse". Route comparison
-  lives in the approach-comparison chapter; do not use tab terminology in reader-facing prose.
-  Never use the words "provider" or "caller" in guide prose: name Azure DevOps or GitHub,
-  the platform, or generated workflow and pipeline files as appropriate.
-  The landing page's perspective note explains that the guide is written by the author of
-  ALM4Dataverse and uses it as the primary route; do not restore a neutrality claim that
-  contradicts the guide's stated perspective.
 
 ## Publishing and versioning
 
@@ -80,40 +39,30 @@ instructions for the site live here.
   stranded under More, and older builds must not link to missing pages. Keep the
   warning index and diagnostic pages together. List design notes that shouldn't be
   published in `UNPUBLISHED_PAGES` and redirect their old URLs. The product homepage should link
-  directly to the stable enterprise guide as well as the two quickstarts.
-- Check that the guide overview map, navigation and ebook order agree. Preserve
-  stable links in both directions and verify their meaning against the product tag,
-  especially defaults, permission boundaries, preview status and recovery.
-
-- The Enterprise ALM for Power Platform guide's landing page and PDF/EPUB labels show the
-  concrete release version from `resolve_guide_version` (`VERSION` in the guide source,
-  release manifest stable tag, build tag or nearest git tag), never a hard-coded edition.
-  Keep the template `{{GUIDE_VERSION}}` placeholder and `build_enterprise_alm_ebooks(...,
-  guide_version=...)` wiring in step. PDF links use the deep teal underlined link style so
-  they stand out from body text; keep EPUB links underlined too.
+  directly to the two quickstarts and the task map.
+- Landing templates in `projects/*/templates/` also build older releases. Wrap a section about pages
+  that older releases don't have in `<!-- if path/to/page.md -->` and `<!-- endif -->`.
+- The Enterprise ALM for Power Platform guide was folded into the ALM4Dataverse concept, component
+  and feature pages. `projects/_retired/enterprise-alm-for-power-platform.json` gives every old page
+  and heading its own new home, and assembly writes a redirect for each. When a target page or
+  heading moves in the product, update the file; `validate.yml` fails if any target is missing.
+  Old PDF and EPUB downloads have no replacement.
 - `/` is the organisation landing page generated during assembly (`home_page_html` in
-  `scripts/build.py`). `_home_features_html` puts ALM4Dataverse first and the guide beside it;
+  `scripts/build.py`). `_home_features_html` puts ALM4Dataverse first and its planning pages beside it;
   the other tools come from `PROJECT_ORDER`/`HOME_PROJECT_COPY`. It uses the generic mark in
   `theme/assets/images/alm4dataverse-mark.svg`. Keep its project titles in step with the
-  `PROJECTS` table (for example **Dataverse PowerShell ToolBox** and **Enterprise ALM for
-  Power Platform Guide** in the switcher, cards and page titles).
+  `PROJECTS` table (for example **Dataverse PowerShell ToolBox** in the switcher, cards and
+  page titles).
 - `/stable/` is the latest stable release; `/latest/` is the `main` preview; `/vX.Y.Z/` is an
   immutable release path. Projects without a stable release redirect `/stable/` to `/latest/`.
-  Enterprise ALM for Power Platform publishes only the latest stable tag and `main`, hides
-  the docs version selector for this project, and defaults users to `/stable/` while keeping
-  `/latest/` reachable by URL. Keep its version limits in the project configuration and
-  publish workflow.
 - Unversioned documentation URLs redirect to `/stable/`; links between pages stay in the selected
-  version; source links point to the matching release tag. Retired project prefixes, old
-  ebook filenames and pages removed or merged during the restructure generate
-  redirect pages to their new targets. Keep `LEGACY_PROJECT_PREFIXES`,
-  `LEGACY_PAGE_REDIRECTS` and `LEGACY_EBOOK_FILENAMES` in `scripts/build.py` and the
-  validation checks in step with renames and page removals.
+  version; source links point to the matching release tag. Pages removed or merged
+  generate redirect pages to their new targets. Keep `LEGACY_PAGE_REDIRECTS` in `scripts/build.py`,
+  `projects/_retired/` and the validation checks in step with renames and page removals.
 - Older release documentation shows a notice linking to the current stable documentation and its
   GitHub release. Keep notification behavior, styles and documentation in sync when changing it.
 - Floating-version entries from another origin show the shared version chooser dialog once per
-  tab session for every project except the Enterprise ALM for Power Platform guide, with the
-  latest stable release selected by default; immutable release paths and same-origin
+  tab session for every project, with the latest stable release selected by default; immutable release paths and same-origin
   navigation do not. Keep referrer handling, dialog styling and documentation in sync when
   changing entry behavior.
 - Search-engine indexing is limited to each project's current stable documentation (or `/latest/`

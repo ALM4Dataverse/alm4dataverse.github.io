@@ -1,0 +1,698 @@
+{
+  "target_project": "alm4dataverse",
+  "prefixes": [
+    "enterprise-alm-for-power-platform",
+    "power-platform-alm"
+  ],
+  "fallback": "start-here",
+  "pages": {
+    "": {
+      "to": "start-here"
+    },
+    "adjacent-technologies": {
+      "to": "usage/adding-dataverse-components"
+    },
+    "adjacent/azure-infrastructure": {
+      "to": "usage/adding-azure-resources#plan-for-partial-deployment"
+    },
+    "adjacent/fabric-and-power-bi": {
+      "to": "usage/powerbi-fabric"
+    },
+    "adjacent/sharepoint-pnp-templates": {
+      "to": "usage/sharepoint-pnp-templates"
+    },
+    "adjacent/sharepoint-templates": {
+      "to": "usage/sharepoint-pnp-templates"
+    },
+    "ai-agents-in-delivery": {
+      "to": "concepts/ai-agents",
+      "sections": {
+        "agents-and-tools-are-dependencies": "concepts/ai-agents#treat-agent-tools-as-dependencies",
+        "controls-that-dont-depend-on-perfect-attention": "concepts/ai-agents#let-checks-catch-the-routine-mistakes",
+        "exceptions-need-an-expiry-date": "concepts/ai-agents#let-checks-catch-the-routine-mistakes",
+        "plan-review-then-apply": "concepts/ai-agents#approve-a-plan-not-a-prompt",
+        "prompts-arent-proof-of-review": "concepts/ai-agents#approve-a-plan-not-a-prompt",
+        "review-what-the-agent-changed": "concepts/ai-agents#review-what-it-changed",
+        "treat-the-agent-as-a-scoped-actor": "concepts/ai-agents#decide-what-the-agent-can-reach",
+        "when-to-stop": "concepts/ai-agents#if-an-agent-targets-the-wrong-environment",
+        "which-account-will-it-use": "concepts/ai-agents#decide-what-the-agent-can-reach"
+      }
+    },
+    "anti-patterns": {
+      "to": "concepts/principles#the-principles",
+      "sections": {
+        "approval-after-deployment-or-automatic-approval": "concepts/principles#approve-a-specific-build-before-it-deploys",
+        "broad-long-lived-pipeline-credentials": "concepts/principles#give-each-identity-only-the-access-it-needs",
+        "desktop-zip-releases": "concepts/principles#build-once-and-promote-that-build",
+        "editing-production-directly": "concepts/principles#change-production-only-through-a-release",
+        "one-giant-solution-or-uncontrolled-splitting": "concepts/principles#keep-release-boundaries-small-and-deliberate",
+        "rebuilding-for-every-environment": "concepts/principles#build-once-and-promote-that-build",
+        "solutions-only-thinking": "concepts/principles#release-everything-the-app-needs",
+        "target-values-and-secrets-in-git": "concepts/principles#keep-target-values-and-secrets-out-of-source",
+        "treating-a-successful-import-as-a-working-release": "concepts/principles#prove-the-app-works-not-the-import",
+        "unmanaged-customisations-downstream": "concepts/principles#deploy-managed-solutions-downstream"
+      }
+    },
+    "anti-patterns/approval-after-deployment": {
+      "to": "concepts/principles#approve-a-specific-build-before-it-deploys"
+    },
+    "anti-patterns/broad-long-lived-credentials": {
+      "to": "concepts/principles#give-each-identity-only-the-access-it-needs"
+    },
+    "anti-patterns/desktop-zip-releases": {
+      "to": "concepts/principles#build-once-and-promote-that-build"
+    },
+    "anti-patterns/editing-production-directly": {
+      "to": "concepts/principles#change-production-only-through-a-release"
+    },
+    "anti-patterns/giant-or-uncontrolled-solutions": {
+      "to": "concepts/principles#keep-release-boundaries-small-and-deliberate"
+    },
+    "anti-patterns/rebuilding-for-every-environment": {
+      "to": "concepts/principles#build-once-and-promote-that-build"
+    },
+    "anti-patterns/solutions-only-thinking": {
+      "to": "concepts/principles#release-everything-the-app-needs"
+    },
+    "anti-patterns/successful-import-as-working-release": {
+      "to": "concepts/principles#prove-the-app-works-not-the-import"
+    },
+    "anti-patterns/target-values-and-secrets-in-git": {
+      "to": "concepts/principles#keep-target-values-and-secrets-out-of-source"
+    },
+    "anti-patterns/unmanaged-customizations-downstream": {
+      "to": "concepts/principles#deploy-managed-solutions-downstream"
+    },
+    "approach-comparison": {
+      "to": "concepts/why-alm4dataverse",
+      "sections": {
+        "if-you-sell-the-solution": "concepts/why-alm4dataverse#ship-to-customers",
+        "leaving": "concepts/why-alm4dataverse#how-to-leave",
+        "running-more-than-one-route": "concepts/why-alm4dataverse#run-it-beside-another-route",
+        "side-by-side": "concepts/why-alm4dataverse#choose-a-route",
+        "what-each-option-controls": "concepts/why-alm4dataverse#choose-a-route",
+        "what-if-the-maintainer-stops": "concepts/why-alm4dataverse#if-maintenance-stops",
+        "when-alm4dataverse-is-the-wrong-choice": "concepts/why-alm4dataverse#when-alm4dataverse-is-the-wrong-choice",
+        "where-power-platform-pipelines-and-manual-export-stop": "concepts/why-alm4dataverse#when-something-simpler-is-enough"
+      }
+    },
+    "approaches": {
+      "to": "concepts/why-alm4dataverse"
+    },
+    "approvals-and-promotion": {
+      "to": "concepts/approvals-and-releases",
+      "sections": {
+        "a-finished-deployment-isnt-a-successful-one": "concepts/approvals-and-releases#deployed-is-not-the-same-as-working",
+        "choose-a-cadence-you-can-sustain": "concepts/approvals-and-releases#choose-a-release-cadence",
+        "freezes-and-hotfixes": "concepts/approvals-and-releases#freezes-and-hotfixes",
+        "gates-that-match-the-risk": "concepts/approvals-and-releases#choose-gates-that-match-the-risk",
+        "promote-one-build": "concepts/approvals-and-releases#promote-one-build",
+        "release-trains": "concepts/approvals-and-releases#release-trains",
+        "separate-approval-from-deployment": "concepts/approvals-and-releases#separate-approval-from-deployment",
+        "what-id-put-in-the-approval-request": "concepts/approvals-and-releases#what-to-put-in-an-approval-request",
+        "when-two-repositories-deploy-to-one-environment": "concepts/approvals-and-releases#when-two-repositories-deploy-to-one-environment"
+      }
+    },
+    "approvals-recovery": {
+      "to": "concepts/approvals-and-releases"
+    },
+    "artifact-management": {
+      "to": "concepts/builds-and-supply-chain"
+    },
+    "artifacts/azure-infrastructure": {
+      "to": "usage/adding-azure-resources#plan-for-partial-deployment"
+    },
+    "artifacts/code-apps": {
+      "to": "setup/component-mappings#release-the-code-you-reviewed"
+    },
+    "artifacts/configuration-reference-data": {
+      "to": "concepts/data-and-migration#decide-who-owns-each-configuration-row"
+    },
+    "artifacts/custom-connectors": {
+      "to": "components/custom-connectors"
+    },
+    "artifacts/deployment-hooks-scripts": {
+      "to": "concepts/data-and-migration#use-a-hook-only-when-settings-cant-do-the-job"
+    },
+    "artifacts/desktop-flows-rpa": {
+      "to": "components/flows#desktop-flows-need-a-machine"
+    },
+    "artifacts/environment-settings-secrets": {
+      "to": "concepts/settings-and-connections"
+    },
+    "artifacts/plugins-controls-identities": {
+      "to": "setup/component-mappings#release-the-code-you-reviewed"
+    },
+    "artifacts/power-pages-sites": {
+      "to": "setup/classic-power-pages"
+    },
+    "artifacts/release-artifacts-evidence": {
+      "to": "concepts/builds-and-supply-chain#evidence-that-outlives-the-run"
+    },
+    "artifacts/security-roles-assignments": {
+      "to": "concepts/identities-and-access#decide-who-gains-or-loses-access"
+    },
+    "artifacts/sharepoint-templates": {
+      "to": "usage/sharepoint-pnp-templates"
+    },
+    "artifacts/solution-layers-and-component-inclusion": {
+      "to": "concepts/solution-layers"
+    },
+    "artifacts/solutions-and-packages": {
+      "to": "concepts/solutions"
+    },
+    "artifacts/web-resources-frontend": {
+      "to": "setup/component-mappings#release-the-code-you-reviewed"
+    },
+    "assessing-an-existing-process": {
+      "to": "concepts/principles#assess-one-real-change"
+    },
+    "branches-and-reviews": {
+      "to": "concepts/source-control#protect-the-path-to-production"
+    },
+    "branching-and-promotion-models": {
+      "to": "usage/branching-strategies#choose-a-branch-model",
+      "sections": {
+        "add-pull-request-review": "usage/branching-strategies#main-and-develop",
+        "branch-for-review-promote-builds": "usage/branching-strategies#merge-for-review-promote-the-build",
+        "compare-branching-models": "usage/branching-strategies#choose-a-branch-model",
+        "isolate-every-change-with-feature-branches": "usage/branching-strategies#feature-branch-per-feature",
+        "merging-changes": "usage/branching-strategies#merge-solution-source",
+        "one-branch-one-development-environment": "usage/branching-strategies#one-branch-one-development-environment",
+        "run-a-parallel-hotfix-stream": "usage/branching-strategies#hotfix-branch",
+        "start-with-a-shared-environment": "usage/branching-strategies#main-only",
+        "when-solution-source-conflicts": "usage/branching-strategies#when-solution-source-conflicts"
+      }
+    },
+    "branching-strategies": {
+      "to": "usage/branching-strategies"
+    },
+    "build-and-artifacts": {
+      "to": "concepts/builds-and-supply-chain"
+    },
+    "build-process": {
+      "to": "concepts/builds-and-supply-chain",
+      "sections": {
+        "build-solution-and-release-versions": "concepts/builds-and-supply-chain#three-versions-three-questions",
+        "evidence-that-outlives-the-pipeline-run": "concepts/builds-and-supply-chain#evidence-that-outlives-the-run",
+        "keep-it-then-promote-it": "concepts/builds-and-supply-chain#evidence-that-outlives-the-run",
+        "the-build-sequence": "usage/building-releases#what-happens-during-build",
+        "validation-during-the-build": "concepts/testing#what-each-check-proves",
+        "what-comes-out": "concepts/builds-and-supply-chain#what-a-build-must-guarantee",
+        "what-every-build-must-guarantee": "concepts/builds-and-supply-chain#what-a-build-must-guarantee",
+        "what-goes-in": "usage/building-releases#prerequisites-and-outputs",
+        "what-the-approver-checks-for-build-184": "concepts/builds-and-supply-chain#before-you-approve-a-package"
+      }
+    },
+    "choose-a-route": {
+      "to": "start-here"
+    },
+    "choosing-an-approach": {
+      "to": "concepts/why-alm4dataverse"
+    },
+    "choosing-azure-devops-or-github": {
+      "to": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+      "sections": {
+        "choosing-between-them": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+        "the-two-limits-people-miss": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+        "what-differs-in-practice": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+        "what-the-platform-decides": "concepts/responsibilities"
+      }
+    },
+    "components-and-platforms": {
+      "to": "usage/adding-dataverse-components"
+    },
+    "components/canvas-apps": {
+      "to": "components/canvas-apps",
+      "sections": {
+        "in-each-target": "components/canvas-apps#after-deployment",
+        "prove-a-round-trip-before-adopting-a-format": "components/canvas-apps#source-files-are-for-review",
+        "source-formats": "components/canvas-apps#source-files-are-for-review",
+        "what-the-release-has-to-cover": "components/canvas-apps#get-the-app-ready-to-export",
+        "what-to-know-first": "components/canvas-apps#get-the-app-ready-to-export"
+      }
+    },
+    "components/cloud-flows": {
+      "to": "components/flows",
+      "sections": {
+        "designer-and-format-limits": "components/flows#build-flows-in-a-solution",
+        "in-each-target": "components/flows#what-deploy-turns-on",
+        "solution-aware-or-not": "components/flows#build-flows-in-a-solution",
+        "what-to-know-first": "components/flows#build-flows-in-a-solution",
+        "when-the-notification-doesnt-arrive": "components/flows#when-something-goes-wrong"
+      }
+    },
+    "components/code-components": {
+      "to": "setup/component-mappings#release-the-code-you-reviewed",
+      "sections": {
+        "plug-ins-and-custom-controls": "setup/component-mappings#release-the-code-you-reviewed",
+        "power-apps-code-apps": "setup/component-mappings#release-the-code-you-reviewed",
+        "web-resources": "setup/component-mappings#check-what-was-packed-and-what-runs",
+        "what-to-know-first": "setup/component-mappings#release-the-code-you-reviewed"
+      }
+    },
+    "components/copilot-managed-runtime": {
+      "to": "usage/copilot-managed-runtime-apps#decide-whether-this-fits",
+      "sections": {
+        "before-you-call-it-deployed": "usage/copilot-managed-runtime-apps#decide-whether-this-fits",
+        "connections-and-permissions": "usage/copilot-managed-runtime-apps#connection-references",
+        "projects-targets-and-approvals": "usage/copilot-managed-runtime-apps#decide-whether-this-fits",
+        "which-release-record-will-you-have": "usage/copilot-managed-runtime-apps#decide-whether-this-fits"
+      }
+    },
+    "components/copilot-studio": {
+      "to": "components/copilot-studio",
+      "sections": {
+        "a-model-change-is-a-release": "components/copilot-studio#a-model-change-is-a-release",
+        "choose-one-source-for-the-agent": "components/copilot-studio#choose-one-source",
+        "environments": "components/copilot-studio#keep-environments-comparable",
+        "evaluate-before-you-promote": "components/copilot-studio#evaluate-before-you-promote",
+        "export-and-import": "components/copilot-studio#prepare-the-solution",
+        "harness-and-model": "components/copilot-studio#harness-and-model",
+        "managed-agents-can-be-read-only": "components/copilot-studio#managed-agents-can-be-read-only",
+        "upgrading-the-harness-creates-a-new-agent": "components/copilot-studio#upgrading-the-harness-creates-a-new-agent",
+        "what-an-agent-release-contains": "components/copilot-studio#what-an-agent-release-contains"
+      }
+    },
+    "components/custom-connectors": {
+      "to": "components/custom-connectors",
+      "sections": {
+        "change-the-host-and-credentials-per-environment": "components/custom-connectors#change-the-host-and-credentials-for-each-target",
+        "deploy-in-this-order": "components/custom-connectors#the-first-deployment-takes-two-steps",
+        "give-the-connector-one-owner": "components/custom-connectors#give-the-connector-its-own-solution",
+        "keep-secrets-in-key-vault": "components/custom-connectors#change-the-host-and-credentials-for-each-target",
+        "resave-the-connector-after-a-value-changes": "components/custom-connectors#change-the-host-and-credentials-for-each-target",
+        "what-to-know-first": "components/custom-connectors#give-the-connector-its-own-solution"
+      }
+    },
+    "components/dataflows": {
+      "to": "components/dataflows",
+      "sections": {
+        "deploy-it-unmanaged-on-purpose": "components/dataflows#use-one-owner-for-every-import",
+        "somebody-has-to-edit-the-connection": "components/dataflows#release-it",
+        "watch-the-refreshes": "components/dataflows#watch-refreshes",
+        "what-travels-and-what-doesnt": "components/dataflows",
+        "who-can-deploy-and-own-it": "components/dataflows#use-one-owner-for-every-import"
+      }
+    },
+    "components/desktop-flows": {
+      "to": "components/flows#desktop-flows-need-a-machine",
+      "sections": {
+        "controls-worth-adding": "components/flows#desktop-flows-need-a-machine",
+        "decide-where-they-run": "components/flows#desktop-flows-need-a-machine",
+        "what-makes-them-different": "components/flows#desktop-flows-need-a-machine",
+        "would-you-start-the-unattended-run": "components/flows#check-a-real-run"
+      }
+    },
+    "components/outside-dataverse": {
+      "to": "usage/adding-azure-resources#plan-for-partial-deployment",
+      "sections": {
+        "azure-infrastructure": "usage/adding-azure-resources#plan-for-partial-deployment",
+        "can-a-manager-trust-the-report": "usage/powerbi-fabric#check-the-report-not-only-the-deployment",
+        "microsoft-fabric-and-power-bi": "usage/powerbi-fabric#check-the-report-not-only-the-deployment",
+        "sharepoint-templates": "usage/sharepoint-pnp-templates#decide-what-the-template-owns",
+        "what-can-the-template-overwrite": "usage/sharepoint-pnp-templates#decide-what-the-template-owns"
+      }
+    },
+    "components/power-pages": {
+      "to": "setup/classic-power-pages",
+      "sections": {
+        "check-the-site-not-the-upload": "setup/classic-power-pages#check-the-site-not-the-upload",
+        "code-sites": "setup/classic-power-pages#power-pages-code-sites",
+        "enhanced-data-model-sites": "setup/classic-power-pages",
+        "standard-data-model-sites": "setup/classic-power-pages#classic-power-pages-sites"
+      }
+    },
+    "composing-delivery-actions": {
+      "to": "concepts/why-alm4dataverse#what-building-your-own-costs"
+    },
+    "connections-and-connection-references": {
+      "to": "concepts/settings-and-connections#understand-connections-and-connection-references"
+    },
+    "copilot-harness-quirks": {
+      "to": "components/copilot-studio#harness-and-model"
+    },
+    "copilot-managed-runtime": {
+      "to": "usage/copilot-managed-runtime-apps#decide-whether-this-fits"
+    },
+    "copilot-studio-agents": {
+      "to": "components/copilot-studio"
+    },
+    "copilot-studio-environments-and-source-control": {
+      "to": "components/copilot-studio#choose-one-source"
+    },
+    "copilot-studio-harnesses": {
+      "to": "components/copilot-studio#harness-and-model"
+    },
+    "core-principles": {
+      "to": "concepts/principles"
+    },
+    "data-assets-approaches": {
+      "to": "concepts/data-and-migration"
+    },
+    "data-assets-hooks": {
+      "to": "concepts/data-and-migration",
+      "sections": {
+        "assets": "usage/writing-hooks#assets",
+        "can-you-safely-run-the-hook-twice": "concepts/data-and-migration#make-hooks-safe-to-run-twice",
+        "configuration-and-reference-data": "concepts/data-and-migration#decide-who-owns-each-configuration-row",
+        "deployment-hooks": "concepts/data-and-migration#use-a-hook-only-when-settings-cant-do-the-job",
+        "get-the-order-right": "concepts/data-and-migration#put-steps-in-the-right-order",
+        "what-travels-with-a-release": "concepts/data-and-migration#separate-configuration-business-data-and-integrations"
+      }
+    },
+    "data-migration-and-reconciliation": {
+      "to": "concepts/data-and-migration#rehearse-then-cut-over",
+      "sections": {
+        "changing-schema-during-an-upgrade": "concepts/data-and-migration#change-schema-in-steps",
+        "choose-the-mechanism": "concepts/data-and-migration#choose-how-to-move-business-data",
+        "configuration-business-data-or-integration": "concepts/data-and-migration#separate-configuration-business-data-and-integrations",
+        "keep-the-records-out-of-your-repository": "concepts/data-and-migration#keep-personal-data-and-secrets-out-of-the-repository",
+        "plan-before-choosing-a-tool": "concepts/data-and-migration#plan-the-migration-first",
+        "reconcile-in-layers": "concepts/data-and-migration#reconcile-in-layers",
+        "rehearse-then-cut-over": "concepts/data-and-migration#rehearse-then-cut-over",
+        "why-build-179-was-rejected": "concepts/data-and-migration#example-a-count-that-looked-right"
+      }
+    },
+    "data-movement-principles": {
+      "to": "concepts/data-and-migration"
+    },
+    "dataverse-for-teams": {
+      "to": "start-here"
+    },
+    "delivery-pipeline": {
+      "to": "concepts/builds-and-supply-chain"
+    },
+    "dependencies-and-pinning": {
+      "to": "concepts/builds-and-supply-chain#pin-what-runs"
+    },
+    "deployment-identities": {
+      "to": "concepts/identities-and-access",
+      "sections": {
+        "can-you-narrow-the-deployment-role": "concepts/identities-and-access#try-a-narrower-role",
+        "four-identities-four-jobs": "concepts/identities-and-access#know-which-identity-does-which-job",
+        "how-the-pipeline-signs-in": "concepts/identities-and-access#choose-how-pipelines-sign-in",
+        "one-identity-per-environment": "concepts/identities-and-access#use-separate-identities-for-each-environment",
+        "roles-teams-and-assignments": "concepts/identities-and-access#decide-who-gains-or-loses-access",
+        "rotate-and-revoke": "concepts/identities-and-access#rotate-and-revoke",
+        "what-you-still-prepare-by-hand": "concepts/identities-and-access#prepare-what-setup-and-deploy-cant",
+        "who-should-gain-or-lose-access": "concepts/identities-and-access#decide-who-gains-or-loses-access"
+      }
+    },
+    "deployment-settings": {
+      "to": "concepts/settings-and-connections"
+    },
+    "environment-topology": {
+      "to": "concepts/environments",
+      "sections": {
+        "create-copy-reset-and-restore": "concepts/environments#know-what-reset-copy-and-restore-do",
+        "default-developer-and-team-environments": "concepts/environments#check-your-developer-environments-now",
+        "environment-roles-and-types": "concepts/environments#give-each-environment-one-job",
+        "managed-environments-and-licensing": "concepts/environments#decide-whether-to-use-managed-environments",
+        "regions-and-update-order": "concepts/environments#get-region-and-type-right-at-creation",
+        "shared-or-isolated-development": "concepts/environments#shared-or-isolated-development",
+        "when-two-applications-share-a-target": "concepts/environments#when-two-applications-share-a-target"
+      }
+    },
+    "environments-and-solutions": {
+      "to": "concepts/environments"
+    },
+    "feature-flags": {
+      "to": "concepts/approvals-and-releases#deploy-now-release-later",
+      "sections": {
+        "flags-you-can-retire": "concepts/approvals-and-releases#retire-it",
+        "rolling-out": "concepts/approvals-and-releases#roll-it-out",
+        "where-the-flag-can-live": "concepts/approvals-and-releases#where-a-flag-lives"
+      }
+    },
+    "foundations": {
+      "to": "concepts/principles"
+    },
+    "glossary": {
+      "to": "concepts/glossary",
+      "sections": {
+        "alm4dataverse-operations": "concepts/glossary#operations",
+        "one-word-several-meanings": "concepts/glossary#pairs-people-mix-up",
+        "pairs-people-mix-up": "concepts/glossary#pairs-people-mix-up"
+      }
+    },
+    "governance-and-operations": {
+      "to": "concepts/recovery-and-operations",
+      "sections": {
+        "alert-on-what-changes-risk": "concepts/recovery-and-operations#alert-on-the-business-outcome",
+        "measure-a-few-things": "concepts/recovery-and-operations#measure-a-few-things",
+        "policies-that-change-what-a-release-can-do": "concepts/recovery-and-operations#watch-for-breakage-without-a-deployment",
+        "when-nothing-fails-but-nothing-arrives": "concepts/recovery-and-operations#alert-on-the-business-outcome",
+        "who-owns-what": "concepts/recovery-and-operations#agree-who-owns-what"
+      }
+    },
+    "implementation-setup": {
+      "to": "start-here"
+    },
+    "migration-rehearsal-and-reconciliation": {
+      "to": "concepts/data-and-migration#rehearse-then-cut-over"
+    },
+    "moving-to-pro-code": {
+      "to": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+      "sections": {
+        "a-safe-way-to-start": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+        "go-one-team-at-a-time": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+        "match-support-to-experience-and-impact": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+        "questions-for-your-next-team-meeting": "concepts/ai-agents",
+        "signals-to-watch": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+        "the-bottleneck-moves": "concepts/ai-agents#review-what-it-changed",
+        "what-stays-hard": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work",
+        "who-owns-what": "concepts/principles#give-each-control-one-owner"
+      }
+    },
+    "operations": {
+      "to": "concepts/recovery-and-operations"
+    },
+    "operations-and-reference": {
+      "to": "concepts/recovery-and-operations"
+    },
+    "overview": {
+      "to": "start-here",
+      "sections": {
+        "build-and-prove": "start-here",
+        "component-notes": "usage/adding-dataverse-components",
+        "contents": "start-here",
+        "decide": "start-here",
+        "how-much-of-this-do-you-need": "concepts/principles",
+        "look-something-up": "concepts/glossary",
+        "release-and-recover": "start-here",
+        "what-this-guide-leaves-out": "concepts/responsibilities",
+        "where-to-start": "start-here",
+        "working-with-ai-agents": "concepts/ai-agents"
+      }
+    },
+    "power-apps-canvas": {
+      "to": "components/canvas-apps"
+    },
+    "power-automate-cloud-flows": {
+      "to": "components/flows"
+    },
+    "power-platform-dataflows": {
+      "to": "components/dataflows"
+    },
+    "principles": {
+      "to": "concepts/principles",
+      "sections": {
+        "assess-what-you-have": "concepts/principles#assess-one-real-change",
+        "eleven-principles": "concepts/principles#the-principles",
+        "fix-the-weakest-control-first": "concepts/principles#fix-the-weakest-control-first",
+        "one-accountable-owner-per-control": "concepts/principles#give-each-control-one-owner",
+        "the-ones-people-argue-about": "concepts/principles#approve-a-specific-build-before-it-deploys"
+      }
+    },
+    "pro-code-shift": {
+      "to": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work"
+    },
+    "pro-code/identity-and-trust": {
+      "to": "concepts/ai-agents#decide-what-the-agent-can-reach"
+    },
+    "pro-code/release-and-team-model": {
+      "to": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work"
+    },
+    "pro-code/review-and-quality": {
+      "to": "concepts/ai-agents#review-what-it-changed"
+    },
+    "pro-code/security-with-ai-agents": {
+      "to": "concepts/ai-agents"
+    },
+    "pro-code/skills-and-support": {
+      "to": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work"
+    },
+    "pro-code/source-of-truth": {
+      "to": "concepts/source-control#one-authoritative-copy-per-component"
+    },
+    "pro-code/why-pro-code-with-ai-agents": {
+      "to": "concepts/ai-agents#bring-in-a-team-new-to-source-based-work"
+    },
+    "quick-answers": {
+      "to": "start-here"
+    },
+    "recovery": {
+      "to": "concepts/recovery-and-operations",
+      "sections": {
+        "backups-and-restore": "concepts/recovery-and-operations#backups-and-restores",
+        "keep-what-recovery-needs": "concepts/recovery-and-operations#keep-what-recovery-needs",
+        "when-an-import-times-out": "concepts/recovery-and-operations#when-an-import-times-out",
+        "when-the-deployment-is-green-but-work-has-stopped": "concepts/recovery-and-operations#when-the-deployment-is-green-but-work-has-stopped",
+        "you-have-options-not-an-undo-button": "concepts/recovery-and-operations#choose-a-recovery-route"
+      }
+    },
+    "reference": {
+      "to": "start-here"
+    },
+    "release-cadence-and-feature-flags": {
+      "to": "concepts/approvals-and-releases#choose-a-release-cadence"
+    },
+    "release-story": {
+      "to": "concepts/principles#prove-the-app-works-not-the-import",
+      "sections": {
+        "it-sounded-like-an-afternoons-work": "concepts/principles#release-everything-the-app-needs",
+        "monday-morning": "concepts/recovery-and-operations",
+        "two-problems-that-were-caught": "concepts/data-and-migration",
+        "what-id-change": "concepts/principles#prove-the-app-works-not-the-import",
+        "what-the-approver-was-told": "concepts/principles#prove-the-app-works-not-the-import"
+      }
+    },
+    "release-supply-chain": {
+      "to": "concepts/builds-and-supply-chain",
+      "sections": {
+        "limit-what-a-job-can-do": "concepts/builds-and-supply-chain#limit-what-a-job-can-do",
+        "pin-what-runs": "concepts/builds-and-supply-chain#pin-what-runs",
+        "pinning-isnt-the-whole-answer": "concepts/builds-and-supply-chain#update-on-purpose",
+        "protect-the-code-that-has-deployment-rights": "concepts/builds-and-supply-chain#protect-code-that-has-deployment-rights",
+        "trust-the-runner-carefully": "concepts/builds-and-supply-chain#trust-the-runner",
+        "what-to-protect": "concepts/builds-and-supply-chain#protect-code-that-has-deployment-rights",
+        "when-the-hosted-image-changes": "concepts/builds-and-supply-chain#what-you-cant-pin"
+      }
+    },
+    "repository-structure": {
+      "to": "concepts/source-control#what-belongs-in-git"
+    },
+    "scaling-across-repositories": {
+      "to": "concepts/why-alm4dataverse#run-it-across-many-repositories",
+      "sections": {
+        "making-it-work": "concepts/why-alm4dataverse#run-it-across-many-repositories",
+        "share-a-base-solution-between-repositories": "concepts/why-alm4dataverse#share-a-base-solution",
+        "what-scales-instead": "concepts/why-alm4dataverse#run-it-across-many-repositories",
+        "when-one-repository-cant-move": "concepts/why-alm4dataverse#run-it-across-many-repositories",
+        "why-copied-pipelines-stop-scaling": "concepts/why-alm4dataverse#what-building-your-own-costs"
+      }
+    },
+    "security-governance": {
+      "to": "concepts/builds-and-supply-chain#protect-code-that-has-deployment-rights"
+    },
+    "settings-and-secrets": {
+      "to": "concepts/settings-and-connections",
+      "sections": {
+        "common-ways-connections-go-wrong": "concepts/settings-and-connections#recognize-common-connection-problems",
+        "connections": "concepts/settings-and-connections#understand-connections-and-connection-references",
+        "deployment-settings-files": "setup/dataverse-runtime-values",
+        "follow-one-setting-to-the-running-flow": "concepts/settings-and-connections#follow-a-setting-to-the-running-flow",
+        "prepare-the-target-connection": "concepts/settings-and-connections#prepare-the-target-connection",
+        "secrets-and-evidence": "concepts/settings-and-connections#protect-secrets",
+        "validate-before-you-import": "concepts/settings-and-connections#check-values-before-import",
+        "which-values-change-and-where-they-live": "concepts/settings-and-connections#decide-where-each-value-lives"
+      }
+    },
+    "solution-layers": {
+      "to": "concepts/solution-layers",
+      "sections": {
+        "how-layers-stack": "concepts/solution-layers#how-layers-stack",
+        "stop-unmanaged-changes-before-they-start": "concepts/solution-layers#block-direct-changes",
+        "what-a-component-brings-with-it": "concepts/solution-layers#include-only-what-you-own",
+        "what-each-deployment-action-does": "concepts/solution-layers#what-each-action-does-to-the-stack",
+        "what-to-inspect-before-promoting": "concepts/solution-layers#what-to-inspect",
+        "when-somebody-edits-test-or-production": "concepts/solution-layers#when-someone-edits-test-or-production",
+        "who-owns-which-layer": "concepts/solution-layers#decide-who-owns-each-layer",
+        "who-wins-when-the-managed-update-arrives": "concepts/solution-layers#when-someone-edits-test-or-production"
+      }
+    },
+    "solutions": {
+      "to": "concepts/solutions",
+      "sections": {
+        "customising-dynamics-365-apps": "concepts/solutions#customize-dynamics-365-apps",
+        "dependencies-between-solutions": "concepts/solutions#keep-dependencies-pointing-one-way",
+        "install-update-or-upgrade": "concepts/solutions#install-update-or-upgrade",
+        "integrate-in-git-or-in-the-target": "concepts/solutions#choose-the-boundary",
+        "managed-and-unmanaged": "concepts/solutions#use-managed-solutions-outside-development",
+        "moving-an-unmanaged-estate-to-managed": "concepts/solutions#move-an-unmanaged-production-to-managed",
+        "one-solution-or-several": "concepts/solutions#choose-the-boundary",
+        "publisher-and-prefix": "concepts/solutions#create-the-publisher-first",
+        "what-travels-inside-a-solution": "concepts/data-and-migration#separate-configuration-business-data-and-integrations",
+        "when-imports-take-too-long": "concepts/solutions#when-imports-take-too-long",
+        "when-the-tool-picks-the-version": "concepts/solutions#install-update-or-upgrade",
+        "who-owns-removals": "concepts/solutions#agree-who-owns-removals"
+      }
+    },
+    "solutions-and-branching": {
+      "to": "concepts/solutions"
+    },
+    "source-control": {
+      "to": "concepts/source-control",
+      "sections": {
+        "before-you-create-a-repository": "concepts/source-control#one-repository-per-application",
+        "keep-secrets-out": "concepts/source-control#keep-secrets-out",
+        "one-authoritative-source-per-component": "concepts/source-control#one-authoritative-copy-per-component",
+        "protect-the-path-to-production": "concepts/source-control#protect-the-path-to-production",
+        "repository-layout": "concepts/source-control#one-repository-per-application",
+        "review-the-supplier-apps-tree": "concepts/application-repository#who-changes-what",
+        "unpacked-source-and-packed-solutions": "concepts/source-control#unpacked-source-and-packed-solutions",
+        "what-belongs-in-git": "concepts/source-control#what-belongs-in-git",
+        "when-two-people-change-the-same-thing": "concepts/source-control#when-two-people-change-the-same-component",
+        "who-reviews-the-check-itself": "concepts/source-control#who-can-change-the-checks"
+      }
+    },
+    "test-data-and-quality-gates": {
+      "to": "concepts/testing#look-after-test-data-and-shared-environments"
+    },
+    "testing-strategy": {
+      "to": "concepts/testing"
+    },
+    "testing-validation": {
+      "to": "concepts/testing",
+      "sections": {
+        "a-test-portfolio-for-power-platform": "concepts/testing#what-each-check-proves",
+        "choose-checks-for-the-change-in-front-of-you": "concepts/testing#choose-checks-for-the-change-in-front-of-you",
+        "test-data-and-shared-environments": "concepts/testing#look-after-test-data-and-shared-environments",
+        "validation-testing-and-deployment-success": "concepts/testing#what-each-check-proves",
+        "what-testing-cant-tell-you": "concepts/testing#what-each-check-proves",
+        "where-checks-run": "concepts/testing#where-checks-run"
+      }
+    },
+    "tools-and-building-blocks": {
+      "to": "concepts/why-alm4dataverse#what-building-your-own-costs"
+    },
+    "unit-testing-and-static-analysis": {
+      "to": "concepts/testing#test-code-without-dataverse",
+      "sections": {
+        "keeping-the-gate-fast-and-honest": "concepts/testing#keep-the-gate-fast-and-honest",
+        "static-analysis-source-rules-and-package-rules": "concepts/testing#use-analyzers-for-mistakes-you-can-predict",
+        "test-doubles-for-dataverse-code": "concepts/testing#test-code-without-dataverse",
+        "why-code-level-checks-earn-their-keep": "concepts/testing#test-code-without-dataverse"
+      }
+    },
+    "your-own-pipelines": {
+      "to": "concepts/why-alm4dataverse#what-building-your-own-costs",
+      "sections": {
+        "a-worked-release": "usage/deploying#deployment-sequence",
+        "bind-connections-at-import": "concepts/settings-and-connections",
+        "download-the-build-that-was-approved": "usage/deploying#choose-a-build-and-target",
+        "keep-evidence-when-a-check-fails": "usage/deployment-assurance#receipts-and-recovery",
+        "pack-once-and-record-what-you-packed": "usage/building-releases",
+        "prove-your-pipeline-works": "concepts/why-alm4dataverse#what-building-your-own-costs",
+        "put-approval-before-the-deployment": "concepts/approvals-and-releases",
+        "put-each-decision-in-the-right-layer": "usage/deploying#deployment-sequence",
+        "share-it-between-repositories": "concepts/why-alm4dataverse#run-it-across-many-repositories",
+        "snippets-worth-starting-from": "concepts/why-alm4dataverse#what-building-your-own-costs",
+        "tools-youll-probably-use": "concepts/why-alm4dataverse#what-building-your-own-costs",
+        "what-youre-taking-on": "concepts/why-alm4dataverse#what-building-your-own-costs",
+        "when-to-move-a-block-into-a-script": "usage/writing-hooks"
+      }
+    }
+  }
+}

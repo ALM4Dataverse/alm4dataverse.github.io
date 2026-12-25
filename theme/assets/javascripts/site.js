@@ -96,8 +96,7 @@
   }
 
   function initVersionPrompt() {
-    if (currentProjectId() === 'enterprise-alm-for-power-platform' ||
-        pinnedVersionPath.test(window.location.pathname) ||
+    if (pinnedVersionPath.test(window.location.pathname) ||
         wasVersionPromptDismissed()) {
       return;
     }
@@ -409,17 +408,12 @@
     if (!projectMeta) {
       return;
     }
-    var project = projectMeta.getAttribute('content');
-    document.documentElement.classList.add(
-      project === 'enterprise-alm-for-power-platform' ? 'alm-site-enterprise-alm' : 'alm-site-utility'
-    );
+    document.documentElement.classList.add('alm-site-utility');
   }
 
   function initSearchShortcut() {
-    var projectMeta = document.querySelector('meta[name="alm-project"]');
-    var isEnterpriseAlm = projectMeta && projectMeta.getAttribute('content') === 'enterprise-alm-for-power-platform';
     var form = document.querySelector('.md-search__form');
-    if (form && !isEnterpriseAlm && !form.querySelector('.alm-search-hint')) {
+    if (form && !form.querySelector('.alm-search-hint')) {
       var hint = document.createElement('span');
       hint.className = 'alm-search-hint';
       hint.setAttribute('aria-hidden', 'true');
@@ -427,7 +421,7 @@
       form.appendChild(hint);
     }
     var field = document.querySelector('.md-search__input');
-    if (field && !isEnterpriseAlm) {
+    if (field) {
       field.placeholder = 'Search documentation';
       field.setAttribute('aria-label', 'Search documentation');
     }
@@ -460,25 +454,14 @@
         var mermaid = module.default;
         var dark = document.documentElement.getAttribute('data-md-color-scheme') === 'slate'
           || document.body.getAttribute('data-md-color-scheme') === 'slate';
-        var projectMeta = document.querySelector('meta[name="alm-project"]');
-        var isEnterpriseAlm = projectMeta && projectMeta.getAttribute('content') === 'enterprise-alm-for-power-platform';
-        var themeVariables = isEnterpriseAlm
-          ? {
-              primaryColor: '#e3f2ef',
-              primaryTextColor: '#10233f',
-              primaryBorderColor: '#0d7668',
-              lineColor: '#2d3f56',
-              secondaryColor: '#f1f5f4',
-              tertiaryColor: '#ffffff'
-            }
-          : {
-              primaryColor: '#ecfdf5',
-              primaryTextColor: '#134e4a',
-              primaryBorderColor: '#0f766e',
-              lineColor: '#0f766e',
-              secondaryColor: '#f2f4f7',
-              tertiaryColor: '#f9fafb'
-            };
+        var themeVariables = {
+          primaryColor: '#ecfdf5',
+          primaryTextColor: '#134e4a',
+          primaryBorderColor: '#0f766e',
+          lineColor: '#0f766e',
+          secondaryColor: '#f2f4f7',
+          tertiaryColor: '#f9fafb'
+        };
         mermaid.initialize({
           startOnLoad: false,
           theme: dark ? 'dark' : 'base',
