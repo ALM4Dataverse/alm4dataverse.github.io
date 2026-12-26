@@ -759,25 +759,17 @@ def page_banner_html(capabilities_for_page: list[str], compatibility: dict[str, 
         # Capabilities that only exist in a floating profile have no fixed first
         # release to name yet; skip the banner instead of failing the build.
         return ""
-    profiles = compatibility.get("profiles", [])
-    pinned = [profile for profile in profiles if not profile.get("floating")]
     if len(non_core) == 1:
         requirement_text = f"Available in {first_versions[0]} and later."
     else:
         requirement_text = f"{format_list(labels)} are available from {format_list(first_versions)}."
-    unavailable_profiles = [
-        str(profile["label"])
-        for profile in pinned
-        if not all(item["id"] in profile.get("capabilities", []) for item in non_core)
-    ]
-    unavailable_text = f" Not available in {format_list(unavailable_profiles)}." if unavailable_profiles else ""
     link_href = f"{relative_prefix}compatibility/"
     return (
         f'<div class="alm-compat-banner" data-capabilities="{html.escape(",".join(str(item["id"]) for item in non_core))}">\n'
         '  <span class="alm-compat-banner__icon" aria-hidden="true">i</span>\n'
         '  <div class="alm-compat-banner__body">\n'
         f'    <div class="alm-compat-banner__title">Requires ALM4Dataverse {html.escape(highest_first)} or later</div>\n'
-        f'    <div class="alm-compat-banner__text">{html.escape(requirement_text + unavailable_text)} '
+        f'    <div class="alm-compat-banner__text">{html.escape(requirement_text)} '
         f'<a href="{link_href}">See version support</a>.</div>\n'
         "  </div>\n"
         "</div>\n"

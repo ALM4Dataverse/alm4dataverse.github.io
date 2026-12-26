@@ -12,6 +12,8 @@
     "setup/runtime-dependencies.md": ["runtime-dependencies"],
     "setup/sharepoint-pnp.md": ["sharepoint-pnp"],
     "setup/solutions-and-solution-checker.md": ["solutions", "solution-check", "unmanaged-cleanup"],
+    "setup/dataverse-requirement.md": ["dataverse-requirement"],
+    "usage/package-deployer.md": ["package-deployer"],
     "setup/deployment-ordering.md": ["deployment-order"],
     "setup/static-analysis.md": ["static-analysis"],
     "concepts/static-analysis.md": ["static-analysis"],

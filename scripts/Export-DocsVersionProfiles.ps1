@@ -38,8 +38,13 @@ foreach ($profileId in @($catalog.Keys)) {
         Capabilities = @($entry.Capabilities)
     }
     $unsupported = @(Get-AlmVersionProfileUnsupportedFeatures -VersionProfile $supportedProfile)
+    # Newer catalogs state the first release that each profile covers. Older ones
+    # described only the profile's own release.
+    $firstLabel = if ($entry.ContainsKey('FirstVersion')) { "v$($entry.FirstVersion)" } else { [string]$entry.Label }
     $versionProfile = [ordered]@{
         id = [string]$profileId
+        firstLabel = $firstLabel
+        hasFirstVersion = $entry.ContainsKey('FirstVersion')
         label = [string]$entry.Label
         releaseVersion = [string]$entry.ReleaseVersion
         templateVersion = [string]$entry.TemplateVersion
@@ -67,7 +72,10 @@ foreach ($versionProfile in $profiles) {
 
 $capabilities = foreach ($capabilityId in $capabilityIds) {
     $supporting = @($profiles | Where-Object { $_.capabilities -contains $capabilityId } | ForEach-Object { $_.id })
-    $pinnedSupporting = @($pinnedProfiles | Where-Object { $_.capabilities -contains $capabilityId } | ForEach-Object { $_.label })
+    # A floating profile has a first fixed release only when the catalog states one.
+    $firstSupporting = @($orderedProfiles | Where-Object {
+            $_.capabilities -contains $capabilityId -and (-not $_.floating -or $_.hasFirstVersion)
+        } | ForEach-Object { $_.firstLabel })
 
     # Capabilities are introduced additively, so each one is normally a single
     # contiguous range from its first supporting profile to the latest profile.
@@ -81,7 +89,7 @@ $capabilities = foreach ($capabilityId in $capabilityIds) {
         $supports = $versionProfile.capabilities -contains $capabilityId
         if ($supports) {
             if ($null -eq $activeFrom) {
-                $activeFrom = [string]$versionProfile.label
+                $activeFrom = [string]$versionProfile.firstLabel
                 $activeReachesCurrent = $false
             }
             $activeTo = [string]$versionProfile.label
@@ -128,10 +136,10 @@ $capabilities = foreach ($capabilityId in $capabilityIds) {
     [pscustomobject][ordered]@{
         id = $capabilityId
         label = Get-AlmVersionProfileFeatureLabel -Capability $capabilityId
-        firstSupported = if ($pinnedSupporting.Count -gt 0) { [string]$pinnedSupporting[0] } else { $null }
+        firstSupported = if ($firstSupporting.Count -gt 0) { [string]$firstSupporting[0] } else { $null }
         supportedBy = @($supporting)
         ranges = @($ranges)
-        core = ($pinnedSupporting.Count -eq $pinnedProfiles.Count)
+        core = (@($pinnedProfiles | Where-Object { $_.capabilities -notcontains $capabilityId }).Count -eq 0)
     }
 }
 
