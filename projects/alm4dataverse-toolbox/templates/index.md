@@ -93,6 +93,18 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
           <img src="images/xrmtoolbox-wizard.png" alt="The ALM4Dataverse setup wizard embedded in XrmToolBox" loading="lazy">
           <figcaption>Run the setup wizard inside XrmToolBox</figcaption>
         </figure>
+        <!-- if images/setup-create-shared-repository.png -->
+        <figure class="alm-shot-card">
+          <img src="images/setup-create-shared-repository.png" alt="Form for creating a shared ALM4Dataverse repository without setting up an application" loading="lazy">
+          <figcaption>Create a shared repository on its own</figcaption>
+        </figure>
+        <!-- endif -->
+        <!-- if images/setup-update-shared-repository.png -->
+        <figure class="alm-shot-card">
+          <img src="images/setup-update-shared-repository.png" alt="Form for updating a shared ALM4Dataverse repository to a newer release" loading="lazy">
+          <figcaption>Update a shared repository to a newer release</figcaption>
+        </figure>
+        <!-- endif -->
         <figure class="alm-shot-card">
           <img src="images/project-dashboard-preview.png" alt="ALM4Dataverse project dashboard preview showing branch lanes, environments, deployments and approvals" loading="lazy">
           <figcaption>Open the project dashboard for a configured repository</figcaption>
@@ -118,6 +130,13 @@ description: Set up ALM4Dataverse projects and open their project dashboard insi
           <strong>Sideload in Power Platform ToolBox Desktop</strong>
           <span>Coming soon to the marketplace; sideload it while the listing waits for approval.</span>
         </a>
+        <!-- if images/setup-create-shared-repository.png -->
+        <a class="alm-link-card" href="guide/#shared-repository-only">
+          <span class="alm-icon-tile alm-i-layout" aria-hidden="true"></span>
+          <strong>Manage a shared repository</strong>
+          <span>Create your organization's own ALM4Dataverse copy, or update it to a newer release.</span>
+        </a>
+        <!-- endif -->
         <a class="alm-link-card" href="guide/#review-changes-before-applying">
           <span class="alm-icon-tile alm-i-eye" aria-hidden="true"></span>
           <strong>Preview changes first</strong>
