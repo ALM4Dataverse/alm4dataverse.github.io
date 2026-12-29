@@ -274,8 +274,11 @@ jobs:
           root_page = (site / "index.html").read_text(encoding="utf-8")
           assert 'class="alm-root-projects"' in root_page
           assert "Ship Dataverse software with" in root_page
-          for feature in ("alm-root-feature--main", "alm-root-feature--plan", "concepts/why-alm4dataverse/", "concepts/recovery-and-operations/", "getting-started/quickstart-github/", "getting-started/quickstart-azdo/"):
+          for feature in ("alm-root-feature--main", "alm-root-feature--plan", "concepts/why-alm4dataverse/", "concepts/recovery-and-operations/", "getting-started/quickstart-github/", "getting-started/quickstart-azdo/", "getting-started/quickstart-gitlab/"):
               assert feature in root_page, f"missing {feature} on the home page"
+          assert "GitLab CI" in landing
+          assert 'href="getting-started/quickstart-gitlab/"' in landing
+          assert "GitLab CI" in root_page
           assert "Dataverse PowerShell ToolBox" in root_page
           assert "Fake4Dataverse" in root_page
           assert 'class="alm-redirect' not in root_page

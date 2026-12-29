@@ -1,5 +1,10 @@
 {
   "pages": {
+    "getting-started/quickstart-gitlab.md": ["gitlab"],
+    "setup/gitlab-setup.md": ["gitlab"],
+    "setup/gitlab-manual-setup.md": ["gitlab"],
+    "setup/gitlab-variables.md": ["gitlab"],
+    "config/gitlab-variables.md": ["gitlab"],
     "setup/advanced-settings.md": ["runner-configuration"],
     "setup/assets-and-hooks.md": ["assets", "hooks"],
     "setup/authentication-options.md": ["environments-identities"],

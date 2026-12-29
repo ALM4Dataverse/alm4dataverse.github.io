@@ -1,5 +1,5 @@
 site_name: ALM4Dataverse
-site_description: Source-controlled application lifecycle management for Microsoft Dataverse with Azure DevOps or GitHub Actions.
+site_description: Source-controlled application lifecycle management for Microsoft Dataverse with Azure DevOps, GitHub Actions or GitLab CI.
 site_url: https://alm4dataverse.github.io/alm4dataverse/
 repo_url: https://github.com/ALM4Dataverse/ALM4Dataverse
 repo_name: ALM4Dataverse/ALM4Dataverse

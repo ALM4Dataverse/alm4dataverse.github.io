@@ -89,8 +89,8 @@ PROJECTS: dict[str, dict[str, Any]] = {
         "has_compatibility": True,
         "logo_path": "logo.png",
         "logo_wordmark": True,
-        "seo_title": "ALM4Dataverse documentation - Dataverse ALM with GitHub Actions or Azure DevOps",
-        "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.",
+        "seo_title": "ALM4Dataverse documentation - Dataverse ALM with GitHub Actions, Azure DevOps or GitLab CI",
+        "seo_description": "Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps, GitHub Actions or GitLab CI.",
         "seo_operating_system": "Windows, Linux, macOS",
     },
     "powershell": {
@@ -1483,7 +1483,7 @@ def build_alm4dataverse_reader_nav(staged_docs: Path) -> list[Any]:
         group(
             "Is it right for you?",
             labelled("Compare your options", "concepts/why-alm4dataverse.md"),
-            labelled("GitHub or Azure DevOps", "setup/platform-limitations.md"),
+            labelled("Choose a platform", "setup/platform-limitations.md"),
             labelled("Costs and limits", "setup/platform-pricing-and-limits.md"),
             labelled("What stays your job", "concepts/responsibilities.md"),
             labelled("Preview features", "usage/preview-features.md"),
@@ -1495,11 +1495,14 @@ def build_alm4dataverse_reader_nav(staged_docs: Path) -> list[Any]:
             labelled("1. Prepare", "getting-started/prepare.md"),
             labelled("2. Quickstart: GitHub Actions", "getting-started/quickstart-github.md"),
             labelled("2. Quickstart: Azure DevOps", "getting-started/quickstart-azdo.md"),
+            labelled("2. Quickstart: GitLab CI", "getting-started/quickstart-gitlab.md"),
             group(
                 "Other ways to set up",
                 labelled("Run the setup script", "setup/run-setup-script.md"),
                 labelled("GitHub by hand", "setup/github-manual-setup.md"),
                 labelled("Azure DevOps by hand", "setup/azdo-manual-setup.md"),
+                labelled("GitLab CI setup", "setup/gitlab-setup.md"),
+                labelled("GitLab CI by hand", "setup/gitlab-manual-setup.md"),
                 labelled("Azure DevOps permissions", "setup/azdo-organisation-requirements.md"),
             ),
         ),
@@ -1637,12 +1640,14 @@ def build_alm4dataverse_reader_nav(staged_docs: Path) -> list[Any]:
             labelled("Setup script parameters", "config/setup-script-parameters.md"),
             labelled("Running the scripts directly", "config/direct-powershell.md"),
             group(
-                "GitHub and Azure DevOps settings",
+                "Platform settings",
                 pages(
                     "setup/github-variables.md",
                     "config/github-secrets.md",
                     "config/azdo-environment-service-connection.md",
                     "config/azdo-environment-variable-group.md",
+                    "setup/gitlab-variables.md",
+                    "config/gitlab-variables.md",
                     "config/git-tags.md",
                 ),
             ),
@@ -1682,7 +1687,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
         used.add("setup-walkthrough.md")
     getting_started = group(
         "Getting started",
-        pages("getting-started/quickstart-github.md", "getting-started/quickstart-azdo.md"),
+        pages("getting-started/quickstart-github.md", "getting-started/quickstart-azdo.md", "getting-started/quickstart-gitlab.md"),
         # Releases before the planning pages kept their few concept pages here.
         group("Concepts", pages(*CORE_CONCEPT_PAGES))
         if not has_planning_pages
@@ -1744,6 +1749,10 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
                 "setup/azdo-manual-setup.md",
                 "setup/azdo-organisation-requirements.md",
             ),
+        ),
+        group(
+            "GitLab CI",
+            pages("setup/gitlab-setup.md", "setup/gitlab-manual-setup.md", "setup/gitlab-variables.md"),
         ),
         group(
             "Authentication and platforms",
@@ -1858,6 +1867,7 @@ def build_alm4dataverse_nav(staged_docs: Path) -> list[Any]:
             "config/github-secrets.md",
             "config/azdo-environment-service-connection.md",
             "config/azdo-environment-variable-group.md",
+            "config/gitlab-variables.md",
             "config/example-hooks/data-import-export.md",
             "config/example-hooks/deployment-smoke-test.md",
             "setup/platform-pricing-and-limits.md",
@@ -2123,19 +2133,26 @@ def build_site(args: argparse.Namespace) -> None:
         for unpublished in UNPUBLISHED_PAGES.get(project_id, set()):
             (staged_docs / unpublished).unlink(missing_ok=True)
 
+        def apply_version_conditionals(text: str) -> str:
+            return re.sub(
+                r"[ \t]*<!-- if (\S+) -->\n(.*?)[ \t]*<!-- endif -->\n\n?",
+                lambda match: match[2] + "\n" if (staged_docs / match[1]).is_file() else "",
+                text,
+                flags=re.DOTALL,
+            )
+
         walkthrough_template = project_dir / "templates/setup-walkthrough.md"
         if project_id == "alm4dataverse" and walkthrough_template.is_file():
             walkthrough_page = staged_docs / "setup-walkthrough.md"
             if not walkthrough_page.exists():
-                shutil.copy2(walkthrough_template, walkthrough_page)
+                walkthrough_page.write_text(
+                    apply_version_conditionals(walkthrough_template.read_text(encoding="utf-8")),
+                    encoding="utf-8",
+                    newline="\n",
+                )
 
         # Landing sections about pages that this version of the documentation doesn't have.
-        template_index = re.sub(
-            r"[ \t]*<!-- if (\S+) -->\n(.*?)[ \t]*<!-- endif -->\n\n?",
-            lambda match: match[2] + "\n" if (staged_docs / match[1]).is_file() else "",
-            template_index,
-            flags=re.DOTALL,
-        )
+        template_index = apply_version_conditionals(template_index)
 
         assets_dir = staged_docs / "assets"
         shutil.copytree(site_root / "theme/assets", assets_dir, dirs_exist_ok=True)
@@ -2665,6 +2682,7 @@ def _home_features_html(output_dir: Path, manifests: dict[str, Any]) -> str:
             for style, page, label in (
                 ("light", "getting-started/quickstart-github/", "Start with GitHub Actions"),
                 ("light", "getting-started/quickstart-azdo/", "Start with Azure DevOps"),
+                ("light", "getting-started/quickstart-gitlab/", "Start with GitLab CI"),
             )
             if (output_dir / base / page).exists()
         )
