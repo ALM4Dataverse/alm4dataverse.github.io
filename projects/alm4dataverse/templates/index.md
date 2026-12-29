@@ -4,7 +4,7 @@ hide:
   - toc
   - path
 title: ALM4Dataverse
-description: Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps or GitHub Actions.
+description: Source-controlled application lifecycle management for Microsoft Dataverse, using Azure DevOps, GitHub Actions or GitLab CI.
 ---
 
 <div class="alm-home">
@@ -15,15 +15,17 @@ description: Source-controlled application lifecycle management for Microsoft Da
         <h1>Build once. Promote with <span class="alm-hero__accent">confidence</span>.</h1>
         <p class="alm-hero__lead">
           Save your Power Platform changes in Git, turn them into one numbered package, and send
-          that same package to test and then production. Guided setup creates the GitHub Actions
-          or Azure DevOps automation for you.
+          that same package to test and then production. Guided setup creates the automation for you.
         </p>
         <div class="alm-hero__actions">
           <a class="alm-btn alm-btn--primary" href="getting-started/quickstart-github/"><span class="alm-glyph alm-i-github" aria-hidden="true"></span>GitHub Actions quickstart</a>
           <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-azdo/"><span class="alm-glyph alm-i-azdo" aria-hidden="true"></span>Azure DevOps quickstart</a>
+<!-- if getting-started/quickstart-gitlab.md -->
+          <a class="alm-btn alm-btn--ghost" href="getting-started/quickstart-gitlab/"><span class="alm-glyph alm-i-gitlab" aria-hidden="true"></span>GitLab CI quickstart</a>
+<!-- endif -->
         </div>
         <p class="alm-hero__faq">
-          <a href="faqs/#should-i-use-azure-devops-or-github">Compare GitHub and Azure DevOps</a>
+          <a href="setup/platform-limitations/">Compare your platform options</a>
           if you haven't chosen.
         </p>
         <div class="alm-hero__meta">
@@ -85,7 +87,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>How it works</h2>
-        <p>Makers keep building in Power Apps, Power Automate and Copilot Studio. These four jobs do the rest, and you run them from GitHub, Azure DevOps or the dashboard (preview).</p>
+        <p>Makers keep building in Power Apps, Power Automate and Copilot Studio. These four jobs do the rest, and you run them from your repository's automation or the dashboard (preview).</p>
       </div>
       <div class="alm-steps">
         <article class="alm-step">
@@ -228,7 +230,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner">
       <div class="alm-section__header">
         <h2>Choose your platform</h2>
-        <p>Both platforms share the same setup flow, release process and deployment automation.</p>
+        <p>Each platform uses the same setup flow, release process and deployment automation.</p>
       </div>
       <div class="alm-platform-grid">
         <article class="alm-platform">
@@ -247,6 +249,16 @@ description: Source-controlled application lifecycle management for Microsoft Da
             <a class="alm-link-arrow" href="setup/azdo-manual-setup/">Manual setup</a>
           </div>
         </article>
+<!-- if getting-started/quickstart-gitlab.md -->
+        <article class="alm-platform">
+          <h3><span class="alm-glyph alm-i-gitlab" aria-hidden="true"></span>GitLab CI</h3>
+          <p>Guided setup creates GitLab CI pipelines with project variables, protected environments and approval gates.</p>
+          <div class="alm-platform__links">
+            <a class="alm-btn alm-btn--dark" href="getting-started/quickstart-gitlab/">GitLab CI quickstart</a>
+            <a class="alm-link-arrow" href="setup/gitlab-manual-setup/">Manual setup</a>
+          </div>
+        </article>
+<!-- endif -->
       </div>
     </div>
   </section>
@@ -255,7 +267,11 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner alm-showcase">
       <div class="alm-showcase__copy">
         <h2>Set up your workflows or pipelines automatically</h2>
-        <p>Guided setup walks through the choices for GitHub Actions or Azure DevOps, previews the files it will create or update, and generates the workflows or pipelines your application needs. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code> to use the terminal menu instead.</p>
+        <p>Guided setup walks through the choices for your platform, previews the files it will create or update, and generates the workflows or pipelines your application needs. Run <code>.\setup-github.ps1 -Console</code> or <code>.\setup-azdo.ps1 -Console</code>
+<!-- if getting-started/quickstart-gitlab.md -->
+        or <code>.\setup-gitlab.ps1 -Console</code>
+<!-- endif -->
+        to use the terminal menu instead.</p>
         <ul class="alm-checklist">
           <li>Some creation prompts take effect immediately. Check what has already been applied before you cancel.</li>
           <li>Works with new and existing repositories</li>
@@ -273,7 +289,7 @@ description: Source-controlled application lifecycle management for Microsoft Da
     <div class="alm-section__inner alm-showcase">
       <div class="alm-showcase__copy">
         <h2>Project dashboard</h2>
-        <p><strong>PREVIEW.</strong> Check the underlying runs: results may be incomplete or incorrect. Running <code>.\setup-github.ps1 -Dashboard</code> or <code>.\setup-azdo.ps1 -Dashboard</code> directly gives a read-only view. Open the dashboard from guided setup to take action.</p>
+        <p><strong>PREVIEW.</strong> Check the underlying runs: results may be incomplete or incorrect. Running setup with <code>-Dashboard</code> directly gives a read-only view. Open the dashboard from guided setup to take action.</p>
         <ul class="alm-checklist">
           <li>Review pending approvals and start read-only COMPARE runs (PREVIEW)</li>
           <li>Promote a selected build. Redeploying an older build does not undo data changes.</li>

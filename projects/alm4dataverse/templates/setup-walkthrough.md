@@ -1,11 +1,14 @@
 ---
-description: Watch the ALM4Dataverse guided setup walkthrough in short or detailed form, then follow the setup guide for GitHub Actions or Azure DevOps.
+description: Watch the ALM4Dataverse guided setup walkthrough in short or detailed form, then follow the setup guide for your platform.
 ---
 
 # ALM4Dataverse setup walkthrough
 
 Watch guided setup take an application from its prerequisites to ready-to-run
 workflows or pipelines in XrmToolBox, for **Azure DevOps** or **GitHub Actions**.
+<!-- if getting-started/quickstart-gitlab.md -->
+GitLab CI uses the same guided setup flow.
+<!-- endif -->
 
 ## Short walkthrough (1:01)
 
@@ -51,4 +54,7 @@ workflows or pipelines in XrmToolBox, for **Azure DevOps** or **GitHub Actions**
 - [Automated setup](setup/automated-setup.md) - run the guided setup for your own application.
 - [GitHub Actions quickstart](getting-started/quickstart-github.md) - go from an empty repository to a first deployment.
 - [Azure DevOps quickstart](getting-started/quickstart-azdo.md) - do the same with Azure Pipelines.
-- [Frequently asked questions](faqs.md) - choose between Azure DevOps and GitHub, and understand responsibilities.
+<!-- if getting-started/quickstart-gitlab.md -->
+- [GitLab CI quickstart](getting-started/quickstart-gitlab.md) - do the same with GitLab CI.
+<!-- endif -->
+- [Frequently asked questions](faqs.md) - choose a platform and understand responsibilities.

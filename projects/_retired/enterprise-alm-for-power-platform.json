@@ -211,11 +211,11 @@
       "to": "concepts/why-alm4dataverse"
     },
     "choosing-azure-devops-or-github": {
-      "to": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+      "to": "setup/platform-limitations#choosing-between-github-azure-devops-and-gitlab",
       "sections": {
-        "choosing-between-them": "setup/platform-limitations#choosing-between-github-and-azure-devops",
-        "the-two-limits-people-miss": "setup/platform-limitations#choosing-between-github-and-azure-devops",
-        "what-differs-in-practice": "setup/platform-limitations#choosing-between-github-and-azure-devops",
+        "choosing-between-them": "setup/platform-limitations#choosing-between-github-azure-devops-and-gitlab",
+        "the-two-limits-people-miss": "setup/platform-limitations#choosing-between-github-azure-devops-and-gitlab",
+        "what-differs-in-practice": "setup/platform-limitations#choosing-between-github-azure-devops-and-gitlab",
         "what-the-platform-decides": "concepts/responsibilities"
       }
     },
