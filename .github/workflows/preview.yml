@@ -152,7 +152,7 @@ jobs:
           ALM_REF: ${{ inputs.alm_ref }}
 
       - name: Upload version manifests
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docs-manifests
           path: manifests/
@@ -254,7 +254,7 @@ jobs:
           python scripts/build.py "${args[@]}"
 
       - name: Upload built version
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docs-version-${{ matrix.project }}-${{ matrix.version }}
           path: site/
@@ -296,7 +296,7 @@ jobs:
             --site-url https://alm4dataverse.github.io/
 
       - name: Upload assembled preview site artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docs-preview-${{ inputs.preview_name }}
           path: _site/
